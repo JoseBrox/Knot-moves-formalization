@@ -30,3 +30,16 @@ A [general geometric full-twist absorption lemma](../docs/TWIST.md) is proved on
 ## 2026-12-05 — challenge tracking (prompt 2)
 
 README now includes the originating challenge link, the two cumulative prompt counts, and an explicit per-panel status. See [PROMPTS.md](PROMPTS.md). Figure 2 remains the priority; no completion claim has been made.
+
+## 2026-12-05 — prompt 2: all integer exponents for panel D
+
+[Review commit ca26f00](https://github.com/JoseBrox/Knot-moves-formalization/commit/ca26f00ec42ac6cd1dcc2b7610ea68a06ee4465c) passed [Actions run 47449613622](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47449613622), job 145447748922, using Lean 4.19.0. The log reports:
+
+```text
+'KnotMoves.Figure2.plus_certificate' does not depend on any axioms
+'KnotMoves.Figure2.cancellation_certificate' does not depend on any axioms
+'KnotMoves.Figure2.arbitrary_twist' depends on axioms: [propext]
+'KnotMoves.Figure2.final_panel_reduces' depends on axioms: [propext]
+```
+
+P3's **combinatorial** theorem is now kernel checked, with an explicit signed braid evaluation, local open-tangle face moves (including inverses), and induction over all integer exponents. The formal theorem reduces a closed signed Gauss diagram, not a smooth embedding. Its closure at zero agrees with the previous 23-crossing word. The independent Python checker for the new certificate is included; its full CI output is to be recorded below. No mathlib or new axioms were added.

@@ -56,9 +56,9 @@ The candidate has V=23, E=46, F=25, so the connected orientable ribbon graph has
 
 A monogon permits type I; a bigon with opposite handedness and consistent over/under levels permits type II; a triangle with three distinct crossings, six different visits and one each of the top/top, bottom/bottom, and mixed edges permits type III. A certificate lists the number of face edges and a starting dart. The remaining face darts are reconstructed by the successor permutation. These are the combinatorial rules being checked; formal geometric soundness is still outstanding.
 
-## Parameter approach (not formalized)
+## Parameter approach (combinatorial certificate verified)
 
-The three box strands and the single upper horizontal strand cross a prospective separating sphere. A general explicit ambient-isotopy lemma for this situation is proved in [TWIST.md](TWIST.md). Applying the lemma here requires independent confirmation that the box is a full twist of these three strands, and that the fourth strand and tangle satisfy the collar hypotheses. Framing is transported, not identified with writhe. This does not yet give a kernel-checked result for D at nonzero m.
+The three box strands and the single upper horizontal strand cross a prospective separating sphere. A general explicit ambient-isotopy lemma is proved in [TWIST.md](TWIST.md). Independently of that lemma, [Lean/Figure2.lean](../Lean/Figure2.lean) now gives a kernel-checked combinatorial reduction for every integer exponent. Its right tangle uses precisely the crossings H,I,J,K,L, with the three box endpoints and the upper horizontal endpoint. The published journal figure was reinspected and corroborates the four-end cut; external independent visual review and the formal geometric soundness of the calculus remain open. Framing is transported, not identified with writhe.
 
 ## Remaining visual work
 

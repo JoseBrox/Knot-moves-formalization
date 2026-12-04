@@ -12,8 +12,8 @@ Use three layers: **visual specification**, **combinatorial calculus**, and **ge
 | --- | --- | --- |
 | P0 | Locate the original source; state the correct category and scope; initialize repository | Complete |
 | P1 | Transcribe final panel at m=0 with signs, rotation system and auditable coordinates | Candidate; planarity checked |
-| P2 | Certify m=0 reduction by elementary moves in a small Lean checker | Python checked; Lean candidate |
-| P3 | Establish the twist-box convention and eliminate the parameter uniformly in m, not by finite testing | Open; geometric approach below |
+| P2 | Certify m=0 reduction by elementary moves in a small Lean checker | Kernel checked; Python cross-check passed |
+| P3 | Establish the twist-box convention and eliminate the parameter uniformly in m, not by finite testing | General geometric lemma proved on paper; figure identification and Lean bridge open |
 | P4 | Transcribe bottom-left and middle panels as oriented framed links, including red component | Open |
 | P5 | Give explicit isotopy certificate middle to bottom-left; track framing | Open |
 | P6 | Give explicit +1 blow-down certificate bottom-left to final; verify unknot of the removed component, twist sign, linking and framing change | Open |
@@ -29,7 +29,7 @@ Use oriented signed Gauss words for connected diagrams: labels with over/under v
 
 For Reidemeister I/II/III, specify actual disk faces in the rotation system, not just matching substrings. The checker currently uses a one-component word with fixed signs; it removes crossings or reverses the order of the three local pairs at a triangle. The geometric soundness of these rules is a separate theorem. For general framed isotopy, track framing under R1 (surgery coefficient is preserved as the transported framing, not necessarily blackboard writhe).
 
-For symbolic twists, identify a ball meeting the final diagram in four ends (the three strands of the twist box and the horizontal return strand). If the box means full twists on those three ends, the circle enclosing them also encloses the complementary single marked point on the sphere from the other side. Its Dehn twist is isotopic to the identity relative to marked points. This suggests an unframed tangle isotopy absorbing arbitrary full twists, with framing transported separately. Prove the exact collar/ball isotopy, verify the identification of the twist box, and formalize it or supply an explicit parametric Reidemeister sequence. Do not infer this from m=0.
+For symbolic twists, identify a ball meeting the final diagram in four ends (the three strands of the twist box and the horizontal return strand). [TWIST.md](TWIST.md) proves a general geometric lemma by an explicit compactly supported rotation of a cylinder. If the box means full twists on those three ends, this lemma removes every integer exponent uniformly, with framing transported separately. Verify the identification of the twist box and the collar hypotheses, and formalize the lemma or supply an explicit parametric Reidemeister sequence. Do not infer the result from m=0.
 
 For blow-down, use an explicit crossing-disk or surgery description. If the removed component has framing +1, the other coefficient changes from f to f − lk². This arithmetic is necessary, not sufficient; the knot type and sign of the inserted full twist must also be verified.
 
@@ -37,4 +37,4 @@ For blow-down, use an explicit crossing-disk or surgery description. If the remo
 
 The final statement should quantify over every integer m and relate explicitly encoded source and target panels by independently defined, geometrically sound moves. Ideally prove an actual boundary diffeomorphism to S³ with audited semantic infrastructure; if only combinatorial calculus is formalized, state that scope explicitly. No source-specific move constructors that simply assert the desired transitions; no assumptions equivalent to the target, no proof placeholders or extra axioms.
 
-The present implementation is intentionally a small starting point, not a full framework for four-dimensional topology. First finish P1/P2 verification; then P3, P4–P7, and the semantic bridge.
+The present implementation is intentionally a small starting point, not a full framework for four-dimensional topology. First obtain independent P1 transcription review; P2 is kernel checked for that candidate. Then finish P3, P4–P7, and the semantic bridge.

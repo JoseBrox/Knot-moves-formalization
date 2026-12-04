@@ -10,13 +10,13 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 - [Figure 2 transcription](docs/FIGURE2.md) — source, crossing labels, orientation convention, and outstanding ambiguities.
 - [Maintenance and publication workflow](WORKFLOW.md) — required procedure for all updates.
 - [Results ledger](results/STATUS.md) — what has actually been checked.
-- [Lean certificate](Lean/KnotMoves.lean) and [independent Python checker](code/check_certificate.py) — the proposed combinatorial verification of the lower-right panel at zero twist.
+- [Lean certificate](Lean/KnotMoves.lean) and [independent Python checker](code/check_certificate.py) — the kernel-checked combinatorial verification of the lower-right panel at zero twist.
 
 ## Current milestone
 
-A candidate signed Gauss word for the final panel with the twist box set to zero has 23 crossings. Its rotation system is planar (25 faces). A sequence of 43 local moves reduces it to the crossing-free circle: 5 type I, 9 type II, 29 type III. The independent computation checks the local face conditions, not just a sequence of alleged equivalent words. The diagram transcription still needs independent visual review. The all-integer twist argument, remaining panels and topology-to-combinatorics bridge are open.
+A candidate signed Gauss word for the final panel with the twist box set to zero has 23 crossings. Its rotation system is planar (25 faces). A sequence of 43 local moves reduces it to the crossing-free circle: 5 type I, 9 type II, 29 type III. The independent computation checks the local face conditions, not just a sequence of alleged equivalent words. The diagram transcription still needs independent visual review. A [uniform twist-removal lemma](docs/TWIST.md) has a direct geometric proof; its identification with the source box and formalization remain open, as do the earlier panel moves and the semantic bridge.
 
-The Lean code is an **unverified candidate** until its build and axiom report succeed. No claim of a completed Lean formalization of Figure 2 is made.
+**Kernel checked:** Lean 4.19.0 accepts `zeroTwist_certificate` with no axioms and `zeroTwist_reduces` with `propext` only. The independent Python replay and axiom whitelist also passed ([CI evidence](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47446597691)). This is a result about the explicitly defined combinatorial move calculus; no claim of a completed geometric formalization of Figure 2 is made.
 
 ## Reproduce
 

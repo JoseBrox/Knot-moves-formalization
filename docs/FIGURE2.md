@@ -58,7 +58,7 @@ A monogon permits type I; a bigon with opposite handedness and consistent over/u
 
 ## Parameter approach (not formalized)
 
-The three box strands and the single upper horizontal strand cross a prospective separating sphere. The tangle on the right is contained in a ball with four boundary points. A full twist on three points of the sphere is the Dehn twist around their enclosing curve. The other complementary disk has only one marked point, so this Dehn twist is isotopic to the identity relative to the marked points (for unframed strands, not pointwise-fixed framed disks). An appropriate collar/ball isotopy should absorb the full twists independently of their exponent; alternatively, use the naturality of the twist in the tangle category and remove resulting one-strand curls. This requires an explicit verification of the box convention, tangle boundary, and isotopy, and separate treatment of framing. It does not yet certify D for nonzero m.
+The three box strands and the single upper horizontal strand cross a prospective separating sphere. A general explicit ambient-isotopy lemma for this situation is proved in [TWIST.md](TWIST.md). Applying the lemma here requires independent confirmation that the box is a full twist of these three strands, and that the fourth strand and tangle satisfy the collar hypotheses. Framing is transported, not identified with writhe. This does not yet give a kernel-checked result for D at nonzero m.
 
 ## Remaining visual work
 

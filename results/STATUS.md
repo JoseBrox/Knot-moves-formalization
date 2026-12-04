@@ -42,4 +42,13 @@ README now includes the originating challenge link, the two cumulative prompt co
 'KnotMoves.Figure2.final_panel_reduces' depends on axioms: [propext]
 ```
 
-P3's **combinatorial** theorem is now kernel checked, with an explicit signed braid evaluation, local open-tangle face moves (including inverses), and induction over all integer exponents. The formal theorem reduces a closed signed Gauss diagram, not a smooth embedding. Its closure at zero agrees with the previous 23-crossing word. The independent Python checker for the new certificate is included; its full CI output is to be recorded below. No mathlib or new axioms were added.
+P3's **combinatorial** theorem is now kernel checked, with an explicit signed braid evaluation, local open-tangle face moves (including inverses), and induction over all integer exponents. The formal theorem reduces a closed signed Gauss diagram, not a smooth embedding. Its closure at zero agrees with the previous 23-crossing word. The independent Python checker for the new certificate was also verified by the successful follow-up [CI run 47450406418](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47450406418), job 145450414465. No mathlib or new axioms were added.
+
+```text
+Positive full twist: 24 local moves verified {('fwd', 1): 2, ('fwd', 2): 4, ('fwd', 3): 14, ('rev', 1): 4}
+Inverse cancellation: 6 R2 moves verified
+Zero-twist closure matches original signed word
+Five representative closed diagrams are planar
+```
+
+The second CI run repeated the same Lean axiom audit successfully. The five planar examples are smoke tests only; the Lean induction is the proof for all integers.

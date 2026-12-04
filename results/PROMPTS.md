@@ -1,0 +1,10 @@
+# Prompt ledger
+
+The challenge was identified by the project owner as [this X post](https://x.com/nihilunbounded/status/2128972850984038840). The post text could not be retrieved in the current environment; no wording is attributed to it beyond the owner's description.
+
+Count each human task prompt in this project once, including follow-up instructions. Do not count assistant turns, internal computation, tools, commits, CI retries, or ordinary repository inspection. The Figure 2 count freezes once its plan acceptance criteria are met. The paper count is cumulative from the first prompt, not reset when the second phase starts. The number of post-Figure-2 prompts is reported separately. Descriptions are public task summaries, not conversation transcripts.
+
+| Prompt | Phase | Public task summary | Cumulative figure prompts | Cumulative paper prompts |
+| ---: | --- | --- | ---: | ---: |
+| 1 | Figure 2 | Initialize the experiment, assess difficulty, and begin formalizing the supplied image. | 1 | 1 |
+| 2 | Figure 2 | Add challenge attribution and public prompt counts; continue Figure 2; proceed to full paper if Figure 2 is complete. | 2 | 2 |

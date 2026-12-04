@@ -1,8 +1,32 @@
 # Knot moves formalization
 
-A public, incremental experiment in formalizing **Figure 2** of Selman Akbulut, *Cappell–Shaneson homotopy spheres are standard*, Annals of Mathematics **171** (2010), 2171–2175.
+A public experiment motivated by [the challenge posted by @nihilunbounded on X](https://x.com/nihilunbounded/status/2128972850984038840), as identified by the project owner. The challenge here is to formalize **Figure 2** of Selman Akbulut, *Cappell–Shaneson homotopy spheres are standard*, Annals of Mathematics **171** (2010), 2171–2175, using as few human prompts as possible. After Figure 2, the goal is to formalize the entire paper, again minimizing prompts. The linked post is the motivation; the paper is the mathematical source.
 
 The picture is a calculation with framed links and Kirby calculus, not just ordinary knot isotopy. The intended endpoint is a `−1`-framed unknot; the intermediate operations preserve the **surgery boundary**, not necessarily the four-dimensional handlebody.
+
+## Challenge scorecard
+
+| Target | Human prompts so far | Completion |
+| --- | ---: | --- |
+| First image — Figure 2 | **2** | In progress |
+| Entire paper (cumulative, including Figure 2) | **2** | In progress; Figure 2 first |
+| Additional prompts after completing Figure 2 | 0 | Paper phase not started |
+
+Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
+
+## At a glance — what is formalized?
+
+| Figure 2 obligation | Status |
+| --- | --- |
+| Final panel D, m = 0 | **Lean verified: combinatorial unknot reduction** (candidate transcription) |
+| Final panel D, arbitrary integer m | Geometric twist-absorption lemma proposed for the box; formal certificate not yet verified |
+| C → D: +1 blow-down | Open |
+| B → C: isotopy | Open |
+| A → B: interior surgery / cancellation | Open |
+| Geometric interpretation and boundary diffeomorphism | Open |
+| Full paper theorem for every m | Open |
+
+The whole picture is **not yet formalized**, even for m = 0. The first Lean result is a reduction of the bottom-right panel's candidate signed Gauss word, not a proof of all the arrows or of the topological semantics.
 
 ## Start here
 

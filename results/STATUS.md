@@ -26,3 +26,7 @@ Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 The CI proof audit passed. These two theorems are now **kernel checked** for the combinatorial model. The geometric soundness of the move calculus and transcription fidelity are not formalized. The Lean source and certificate are unchanged in the documentation update.
 
 A [general geometric full-twist absorption lemma](../docs/TWIST.md) is proved on paper, conditional on its explicit cylinder/collar setup; its application to Figure 2 and its Lean formalization remain open. Next: independent visual review of P1 and P3, then formalize the parametric move and transcribe the preceding panels.
+
+## 2026-12-05 — challenge tracking (prompt 2)
+
+README now includes the originating challenge link, the two cumulative prompt counts, and an explicit per-panel status. See [PROMPTS.md](PROMPTS.md). Figure 2 remains the priority; no completion claim has been made.

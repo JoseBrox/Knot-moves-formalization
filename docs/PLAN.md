@@ -2,7 +2,7 @@
 
 ## Scope
 
-Input: the four panels of Akbulut's Figure 2, for every integer m, with the printed framings and twist conventions. The target is a faithful certificate of the displayed moves and the assertion that the final component is the unknot, with framing −1. With geometric soundness established this identifies the relevant boundary as S³. Formalizing the whole Cappell–Shaneson theorem, Figure 1's identification with the mapping-torus construction, and Figures 3–4 is out of scope unless explicitly added.
+Input: the four panels of Akbulut's Figure 2, for every integer m, with the printed framings and twist conventions. The target is a faithful certificate of the displayed moves and the assertion that the final component is the unknot, with framing −1. With geometric soundness established this identifies the relevant boundary as S³. The challenge is to complete Figure 2 with as few human prompts as possible, then extend the effort to the whole paper (Theorem 1 for the specific matrix family). Figure 1's identification with the mapping-torus construction and Figures 3–4 are subsequent obligations; Figure 2 retains priority. The prompt ledger records both phase and cumulative counts. The paper's Remark 1 does not claim the result for all Cappell–Shaneson matrices; do not strengthen the target silently.
 
 Use three layers: **visual specification**, **combinatorial calculus**, and **geometric semantics**. A theorem about a signed Gauss word is not, without a verified transcription and soundness theorem, a theorem about the original picture.
 

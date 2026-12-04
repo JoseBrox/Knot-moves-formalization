@@ -2,6 +2,7 @@
 
 This is a public research experiment, not a finished proof. Keep the default branch readable at every commit.
 
+0. Maintain the [prompt ledger](results/PROMPTS.md) and README scorecard: increment once per human task prompt, including continuation/correction requests, not per tool call, commit, or CI run. The whole-paper total includes Figure 2 prompts. Freeze the Figure 2 count only when its completion criteria in the plan are met. Preserve an append-only count history; do not reproduce private conversation or add unrelated messages. Mark each result's exact scope and update the status table when evidence changes.
 1. Read the README, master plan and status ledger before changing anything. Follow the first unsatisfied prerequisite of the milestone being pursued; if a different approach is needed, document why in the plan.
 2. Keep original-source references, provisional observations, definitions, calculations, and proved statements distinct. All nontrivial visual interpretations must have coordinates or a precise diagram specification; require a second independent trace or expert review before declaring transcription settled. Do not copy copyrighted figures or private conversation into the repository.
 3. Commit coherent changes atomically or use a review branch. Preserve history; do not rewrite shared history or change licensing, visibility, or permissions without explicit authorization. Avoid publishing personal data, credentials, raw scratch work, bulky build outputs, or speculative claims as results.

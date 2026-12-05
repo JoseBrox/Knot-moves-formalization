@@ -8,13 +8,13 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **13** | In progress |
-| Entire paper (cumulative, including Figure 2) | **13** | In progress; Figure 2 first |
+| First image — Figure 2 | **14** | In progress |
+| Entire paper (cumulative, including Figure 2) | **14** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 13):** 105 audited geometric declarations integrated, including 22 recovered reviews. Actual geometric midpoint meridian degree, extension of the black character to its spherical complement, puncture-perimeter homotopies, and all-integer smooth overlap formulas are verified. The actual source normalization, reciprocal red degree, complete relative replacements, and global smooth realization remain open. See the [current proof plan](docs/PLAN.md#prompt-13--checkpoint-and-immediate-dependencies).
+**Latest checkpoint (prompt 14):** actual black reference meridian and preferred boundary, punctured source grid, and smooth quotient patch overlaps are now verified. Reciprocal degree, full source replacements and global smooth realization remain open.
 
 ## At a glance — what is formalized?
 
@@ -363,3 +363,7 @@ The project deliberately separates the original geometric statement, its human t
 **Next proof order.** (1) Audit the actual source black tube normalization, then use the compactified character and consistent simultaneous coordinate/character orientation reversal to obtain a normalized spherical boundary character. Complete the red puncture grid and use the accepted shrinking and circulation theorems to identify the three signed local meridians, compare the outer perimeter with the oriented red core, and prove the reciprocal degree (do not substitute an assumed linking symmetry). (2) Apply the resulting actual character formulas to the verified relative exterior twist and filling construction. Complete the blue bridge cancellation and checker-context identification with the source panels. (3) Audit the actual three-patch smooth overlap system, assemble a genuine charted smooth manifold, extend to the actual multi-component filling maps and smooth realizations of the all-integer source families, and prove uniform geometric soundness. Only after these and source fidelity are established may Figure 2 be declared complete and the paper phase begin.
 
 Figure 2 and the full paper remain incomplete. Both prompt counts remain 13. No new assumptions about linking or smooth filling soundness have been promoted to axioms.
+
+## Prompt 14 — recovered clean geometry audits
+
+The three corrected review modules are now accepted and integrated: [BlackMeridianBoundary](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47569444827) (10 declarations, actual meridional degree +1 and integral preferred-longitude normalization of the panel-C reference tube), [RedPunctureGrid](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47569691478) (9 declarations, exact punctures and their three-cell grid), and [ActualSmoothPatches](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47569799049) (16 declarations, actual partial homeomorphisms covering the quotient, with smooth forward and inverse overlap maps). All 35 end-declaration axiom reports inspected; only propext, Classical.choice, Quot.sound. The previous checkpoint's review queue is historical. The punctured-tube candidate failed on a parser ambiguity and dependent rewriting; corrected on review/punctured-tube-character at 5a8a5a5, not yet accepted. Both counts advance to 14. Reciprocal degree, full source comparison and global smooth manifold construction remain open.

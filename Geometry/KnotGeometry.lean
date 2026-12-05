@@ -59,3 +59,6 @@ import KnotGeometry.CompactBlackCharacter
 import KnotGeometry.PolygonMeridian
 import KnotGeometry.PerimeterHomotopy
 import KnotGeometry.RectangleShrink
+import KnotGeometry.BlackMeridianBoundary
+import KnotGeometry.RedPunctureGrid
+import KnotGeometry.ActualSmoothPatches

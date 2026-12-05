@@ -1,0 +1,52 @@
+name: Actual relative checker match audit
+on:
+  push:
+    paths:
+      - 'Geometry/**'
+      - 'Lean/**'
+      - 'code/check_realized_disks.py'
+      - '.github/workflows/verify-source-checker-match.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check realized crossing-disk controls
+        run: python3 code/check_realized_disks.py
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error \
+            https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst \
+            --output "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Obtain pinned mathlib and its cache
+        working-directory: Geometry
+        run: |
+          lake update
+          lake build DiagramCore KnotGeometry.RedMeridianArc KnotGeometry.CheckerExteriorTwist KnotGeometry.MovingPunctures
+      - name: Check geometry and axioms
+        working-directory: Geometry
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean KnotGeometry/SourceCheckerMatch.lean 2>&1 | tee "$RUNNER_TEMP/geometry-report.txt"
+          python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
+          import re, sys
+          report = open(sys.argv[1], encoding="utf-8").read()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in ("strict_cap", "center_injective", "center_inner", "small_arc", "displacement_continuous", "checkerScale_value", "match_exists", "replacement_seam", "replacement_fixed", "exact_replacement_fibre", "relative_replacement", "sourceReplacementFilling"):
+              pattern = (r"^'[^'\n]+\." + re.escape(name) +
+                         r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
+              matches = list(re.finditer(pattern, report, re.MULTILINE))
+              assert len(matches) == 1, (name, len(matches))
+              m = matches[0]
+              if m.group(2) is not None:
+                  assert {x.strip() for x in m.group(2).split(",")} <= allowed, m.group(0)
+          PY

@@ -10,7 +10,8 @@ noncomputable section
 namespace KnotGeometry.CompactBlackCharacter
 open Set PolygonCycle PolygonRealization QuaternionCharacter QuaternionFarField
 open RedExteriorIdentification StereographicExterior RedRoundCoordinates
-open GraphMeridian (blackIndex BlackDomain) Figure2Realizations
+open GraphMeridian (blackIndex BlackDomain)
+open Figure2Realizations
 open scoped Quaternion Topology
 
 abbrev P : Polygon := panelC.get blackIndex
@@ -60,7 +61,7 @@ def finiteComp (p : SComp) (hp : p.val≠north) : Complement P :=
     rw [blackSphere_value,hq,finitePoint_inverse]⟩
 
 theorem source_finite (p : SComp) (hp : p.val≠north) :
-    sourceComp (finiteComp p hp)=p := Subtype.ext (finitePoint_inverse _ _)
+    sourceComp (finiteComp p hp)=p := Subtype.ext (finitePoint_inverse p.val hp)
 
 def finiteSet : Set SComp := {p | p.val≠north}
 
@@ -120,7 +121,7 @@ theorem finite_outside_bound (R : ℝ) (p : SComp) (hp : p.val≠north)
   by_contra hn
   push_neg at hn
   apply h
-  refine ⟨(finiteComp p hp).val,?_,finitePoint_inverse _ _⟩
+  refine ⟨(finiteComp p hp).val,?_,finitePoint_inverse p.val hp⟩
   rw [Metric.mem_closedBall,dist_zero_right]
   exact (pure_norm_bounds _).trans hn
 

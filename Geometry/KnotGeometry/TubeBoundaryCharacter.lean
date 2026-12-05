@@ -1,6 +1,7 @@
 import KnotGeometry.RedExteriorIdentification
 import KnotGeometry.GlobalFraming
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
+import Mathlib.Topology.UniformSpace.Compact
 
 /-!
 Derive the boundary character of a continuous map defined on an
@@ -16,7 +17,8 @@ noncomputable section
 namespace KnotGeometry.TubeBoundaryCharacter
 open Set GlobalFraming FramingWinding FramingCoordinates
 open GraphPhaseComparison
-open SphericalRedTube RedExteriorIdentification GraphMeridian (BlackDomain blackLoop)
+open SphericalRedTube RedExteriorIdentification
+open GraphMeridian (BlackDomain blackLoop)
 
 abbrev I := ↥(Icc (0:ℝ) 1)
 
@@ -84,7 +86,8 @@ theorem homotopy_correction {X : Type*} [MetricSpace X] [CompactSpace X]
         (hG _) (hG _) (he j hj')
       refine ⟨fun x => a x+b x,ha.add hb,?_⟩
       intro x
-      rw [hb' x,ha' x,unitExp_add,mul_assoc]
+      have hb'' : G (j+1) x=G j x*unitExp (b x) := hb' x
+      rw [hb'' ,ha' x,unitExp_add,mul_assoc]
   obtain ⟨a,ha,ha'⟩ := hex N le_rfl
   refine ⟨a,ha,?_⟩
   intro x
@@ -134,7 +137,7 @@ def param : AddCircle (1:ℝ) ≃ₜ Circle :=
   AddCircle.homeomorphCircle (by norm_num)
 
 theorem param_value (s : ℝ) : param (s:AddCircle (1:ℝ))=Circle.exp (2*Real.pi*s) := by
-  unfold param
+  change AddCircle.homeomorphCircle (by norm_num : (1:ℝ) ≠ 0) (s:AddCircle (1:ℝ)) = _
   rw [AddCircle.homeomorphCircle_apply,AddCircle.toCircle_apply_mk]
   congr 1
   ring
@@ -163,7 +166,9 @@ theorem core_character (F : Circle → Circle)
     change AddCircle.liftIco (1:ℝ) 0 g (param.symm w)=_
     rw [← he]
     exact AddCircle.liftIco_zero_coe_apply hs
-  rw [← hw,param_value,← unitExp_zpow,← unitExp_add]
+  rw [← hw,param_value]
+  change F (unitExp (2*Real.pi*s)) = (unitExp (2*Real.pi*s))^k * unitExp (b (unitExp (2*Real.pi*s)))
+  rw [← unitExp_zpow,← unitExp_add]
   rw [show (b (Circle.exp (2*Real.pi*s)))=g s by rw [← param_value,hw,hb']]
   have hangle := l.covers s ⟨hs.1,hs.2.le⟩
   change F (Circle.exp (2*Real.pi*s))=Circle.exp ((k:ℝ)*(2*Real.pi*s)+g s)

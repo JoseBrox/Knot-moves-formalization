@@ -10,3 +10,4 @@ import KnotGeometry.PolygonRealization
 import KnotGeometry.Figure2Realizations
 import KnotGeometry.ReidemeisterModels
 import KnotGeometry.DiskTwistRealization
+import KnotGeometry.DiskTwistTurn

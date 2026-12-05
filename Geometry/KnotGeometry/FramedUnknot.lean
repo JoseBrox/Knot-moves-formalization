@@ -189,8 +189,18 @@ def reflection : Torus ≃ₜ Torus where
     rw [Complex.norm_conj]; exact diskNorm t.1),t.2)
   invFun := fun t => (diskOf (conj (t.1 : ℂ)) (by
     rw [Complex.norm_conj]; exact diskNorm t.1),t.2)
-  left_inv := by intro t; apply Prod.ext; · apply Subtype.ext; simp [diskOf]; · rfl
-  right_inv := by intro t; apply Prod.ext; · apply Subtype.ext; simp [diskOf]; · rfl
+  left_inv := by
+    intro t
+    apply Prod.ext
+    · apply Subtype.ext
+      simp [diskOf]
+    · rfl
+  right_inv := by
+    intro t
+    apply Prod.ext
+    · apply Subtype.ext
+      simp [diskOf]
+    · rfl
   continuous_toFun :=
     ((Complex.continuous_conj.comp (continuous_subtype_val.comp continuous_fst)).subtype_mk _).prodMk continuous_snd
   continuous_invFun :=
@@ -223,7 +233,9 @@ def pieceHomeo : Piece Unit ≃ₜ Torus where
   left_inv := by rintro ⟨⟨⟩,t⟩; rfl
   right_inv := by intro t; rfl
   continuous_toFun := continuous_sigma (fun _ => continuous_id)
-  continuous_invFun := continuous_sigmaMk
+  continuous_invFun := by
+    change Continuous (@Sigma.mk Unit (fun _ => Torus) ())
+    exact continuous_sigmaMk
 
 theorem outside_boundary (b : Port Unit) :
     (exteriorHomeo.trans twist.symm) (minusTube.surgeryAttach b) =
@@ -241,7 +253,13 @@ theorem outside_boundary (b : Port Unit) :
 theorem inside_boundary (b : Port Unit) :
     (pieceHomeo.trans fillingReparam) (pieceInclusion b) =
       fillingInclusion (portReparam b) := by
-  apply Prod.ext <;> apply Subtype.ext <;> rfl
+  rcases b with ⟨i,v,u⟩
+  cases i
+  apply Prod.ext
+  · apply Subtype.ext
+    change (u : ℂ) * conj (v : ℂ) = (u : ℂ) * conj (v : ℂ)
+    rfl
+  · rfl
 
 /-- The actual tube surgery, not a separate formal slope quotient, is
 homeomorphic to the meridional filling. -/

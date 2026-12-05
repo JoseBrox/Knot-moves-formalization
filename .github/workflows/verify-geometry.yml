@@ -57,7 +57,7 @@ jobs:
                        "rotationDiffeomorph", "cylinderTwist", "cylinderTwist_joint", "cylinderTwist_start",
                        "cylinderTwist_fixed_axis", "cylinderTwist_fixed_outside", "cylinderTwist_core",
                        "cylinderTwist_strand", "domainHomeo", "vertex_injective", "check_good", "pair_hit", "projection_collision",
-                       "linkMap_injective", "linkHomeo", "signed_crossings",
+                       "linkMap_injective", "linkHomeo", "signed_crossings", "crossing_straight", "crossing_height_sign",
                        "panelA_realized", "panelB_realized", "panelC_realized", "panelD_realized",
                        "twistedC_realized", "commonBC_realized"):
               matches = [line for line in report.splitlines()

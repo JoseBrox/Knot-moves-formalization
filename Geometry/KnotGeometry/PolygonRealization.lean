@@ -272,7 +272,10 @@ theorem lerp_injective {a b : ℝ} (h : a ≠ b) :
     Function.Injective (fun t : Time => lerp a b t.val) := by
   intro t u he
   apply Subtype.ext
-  have hz : (t.val-u.val)*(b-a) = 0 := by unfold lerp at he; nlinarith
+  change lerp a b t.val = lerp a b u.val at he
+  have hz : (t.val-u.val)*(b-a) = 0 := by
+    unfold lerp at he
+    linear_combination he
   rcases mul_eq_zero.mp hz with ht | ht
   · exact sub_eq_zero.mp ht
   · exact False.elim (h (sub_eq_zero.mp ht).symm)
@@ -350,9 +353,12 @@ theorem vertex_spatial_injective (L : Link) (h : Good L) :
   by_contra hn
   have hp := (h.pair e f hn).2.1
   rcases hp with hx | hy | hz
-  · exact hx (by exact_mod_cast congrArg Prod.fst he)
-  · exact hy (by exact_mod_cast congrArg (fun p : R3 => p.2.1) he)
-  · exact hz (by exact_mod_cast congrArg (fun p : R3 => p.2.2) he)
+  · have h' : ((start L e).x : ℝ) = ((start L f).x : ℝ) := congrArg Prod.fst he
+    exact hx (by exact_mod_cast h')
+  · have h' : ((start L e).y : ℝ) = ((start L f).y : ℝ) := congrArg (fun p : R3 => p.2.1) he
+    exact hy (by exact_mod_cast h')
+  · have h' : ((start L e).z : ℝ) = ((start L f).z : ℝ) := congrArg (fun p : R3 => p.2.2) he
+    exact hz (by exact_mod_cast h')
 
 /-- Every distinct projected coincidence of actual curve points is at
     two distinct marked vertices. This is a geometric theorem about
@@ -380,8 +386,9 @@ theorem projection_collision (L : Link) (h : Good L) {x y : Parameter L}
   subst t
   subst u
   rw [segment_zero,segment_zero] at he
-  exact ⟨e,f,hef,rfl,rfl,⟨by exact_mod_cast congrArg Prod.fst he,
-    by exact_mod_cast congrArg Prod.snd he⟩⟩
+  have hx : ((start L e).x : ℝ) = ((start L f).x : ℝ) := congrArg Prod.fst he
+  have hy : ((start L e).y : ℝ) = ((start L f).y : ℝ) := congrArg Prod.snd he
+  exact ⟨e,f,hef,rfl,rfl,⟨by exact_mod_cast hx,by exact_mod_cast hy⟩⟩
 
 /-- The exact integer certificate proves the actual spatial map is injective. -/
 theorem linkMap_injective (L : Link) (h : Good L) :
@@ -394,8 +401,15 @@ theorem linkMap_injective (L : Link) (h : Good L) :
 
 /-- Disjoint union of actual ordinary circles, independent of the
     polygon coordinates. -/
-def parameterCircles (L : Link) : Parameter L ≃ₜ (Σ _ : Component L, Circle) :=
-  Homeomorph.sigmaCongrRight (fun i => domainHomeo (L.get i).n)
+def parameterCircles (L : Link) : Parameter L ≃ₜ (Σ _ : Component L, Circle) where
+  toFun := fun q => ⟨q.1,domainHomeo (L.get q.1).n q.2⟩
+  invFun := fun q => ⟨q.1,(domainHomeo (L.get q.1).n).symm q.2⟩
+  left_inv := by rintro ⟨i,q⟩; simp
+  right_inv := by rintro ⟨i,q⟩; simp
+  continuous_toFun := continuous_sigma (fun i =>
+    continuous_sigmaMk.comp (domainHomeo (L.get i).n).continuous)
+  continuous_invFun := continuous_sigma (fun i =>
+    continuous_sigmaMk.comp (domainHomeo (L.get i).n).symm.continuous)
 
 /-- An actual embedding of the disjoint union of circles as a compact
     subspace of R³. The output is not a diagram-equivalence class. -/
@@ -427,7 +441,57 @@ theorem signed_crossings (L : Link) (h : Good L) (x y : Parameter L) :
     refine ⟨fun he => hef (vertexLink_injective L he),?_⟩
     have hxy := (h.pair e f hef).2.2.2.1.mpr ⟨ha,hb⟩
     rw [vertex_value,vertex_value]
+    change (((start L e).x : ℝ),((start L e).y : ℝ)) =
+      (((start L f).x : ℝ),((start L f).y : ℝ))
     exact Prod.ext (by exact_mod_cast hxy.1) (by exact_mod_cast hxy.2)
+
+/-! The integer determinants in the checker are the actual determinants
+of the outgoing planar tangent vectors. At each crossing the incoming
+and outgoing projected directions are positively collinear. -/
+def tangent (a b : V) : R2 := ((b.x : ℝ)-a.x,(b.y : ℝ)-a.y)
+def realDet (u v : R2) : ℝ := u.1*v.2-u.2*v.1
+def realDot (u v : R2) : ℝ := u.1*v.1+u.2*v.2
+
+theorem cast_det (a b c d : V) :
+    (det a b c d : ℝ) = realDet (tangent a b) (tangent c d) := by
+  simp [det,realDet,tangent]
+
+theorem cast_dot (a b c d : V) :
+    (dot a b c d : ℝ) = realDot (tangent a b) (tangent c d) := by
+  simp [dot,realDot,tangent]
+
+theorem crossing_straight (L : Link) (h : Good L) (e : E L)
+    (hv : (finish L e).visit ≠ 0) :
+    realDet (tangent (start L e) (finish L e))
+      (tangent (finish L e) (finish L (nextE e))) = 0 ∧
+    0 < realDot (tangent (start L e) (finish L e))
+      (tangent (finish L e) (finish L (nextE e))) := by
+  have hp := (h.single e).2.2 hv
+  rw [← cast_det,← cast_dot]
+  exact ⟨by exact_mod_cast hp.1,by exact_mod_cast hp.2⟩
+
+theorem crossing_height_sign (L : Link) (h : Good L) (e f : E L) (hne : e ≠ f)
+    (hv : sameXY (start L e) (start L f)) :
+    let a := start L e
+    let b := finish L e
+    let c := start L f
+    let d := finish L f
+    (a.visit > 0 ↔ (a.z : ℝ) > c.z) ∧
+    realDet (tangent a b) (tangent c d) ≠ 0 ∧
+    (a.positive = true ↔
+      0 < (if a.visit > 0 then realDet (tangent a b) (tangent c d)
+           else -realDet (tangent a b) (tangent c d))) := by
+  dsimp
+  have hp := (h.pair e f hne).2.2.2.2 hv
+  refine ⟨?_,?_,?_⟩
+  · rw [hp.2.1]
+    exact Int.cast_lt.symm
+  · rw [← cast_det]
+    exact_mod_cast hp.2.2.1
+  · rw [hp.2.2.2.2]
+    unfold orientedDet
+    rw [← cast_det]
+    split <;> push_cast <;> norm_cast
 
 def words (L : Link) : List (List Int) :=
   L.map fun p => (p.vertices.filter (fun v => v.visit != 0)).map V.visit
@@ -442,5 +506,7 @@ def positiveLabels (L : Link) : List Nat :=
 #print axioms linkMap_injective
 #print axioms linkHomeo
 #print axioms signed_crossings
+#print axioms crossing_straight
+#print axioms crossing_height_sign
 
 end KnotGeometry.PolygonRealization

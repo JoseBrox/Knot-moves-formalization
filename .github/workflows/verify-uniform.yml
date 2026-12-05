@@ -51,7 +51,9 @@ jobs:
           lean -o Lean/UniformFamilies.olean Lean/UniformFamilies.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
           lean -o Lean/UniformMoves.olean Lean/UniformMoves.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
           lean -o Lean/NamedSurgery.olean Lean/NamedSurgery.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
-          lean Lean/UniformSurgery.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
+          lean -o Lean/UniformSurgery.olean Lean/UniformSurgery.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
+          lean Lean/ExportUniform.lean > "$RUNNER_TEMP/uniform-words.txt"
+          python3 code/check_uniform.py "$RUNNER_TEMP/uniform-words.txt"
           python3 - "$RUNNER_TEMP/lean-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()

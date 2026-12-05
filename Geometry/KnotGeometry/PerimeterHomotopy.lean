@@ -110,7 +110,7 @@ structure Loop4Homotopy where
   tl : ∀ s, top.map (s,lo)=left.map (s,hi)
   lb : ∀ s, left.map (s,lo)=bottom.map (s,lo)
 
-def at (H : Loop4Homotopy) (s : Interval) : Loop4 where
+def loopAt (H : Loop4Homotopy) (s : Interval) : Loop4 where
   bottom := atTime H.bottom s
   right := atTime H.right s
   top := atTime H.top s
@@ -124,7 +124,7 @@ def at (H : Loop4Homotopy) (s : Interval) : Loop4 where
   tl := H.tl s
   lb := H.lb s
 
-theorem loop_homotopy (H : Loop4Homotopy) : loopChange (at H hi)=loopChange (at H lo) := by
+theorem loop_homotopy (H : Loop4Homotopy) : loopChange (loopAt H hi)=loopChange (loopAt H lo) := by
   have hB := square_change H.bottom
   have hR := square_change H.right
   have hT := square_change H.top
@@ -148,7 +148,7 @@ theorem exp_loop_zero (a b c d : Interval → ℝ)
     phaseChange (fun t => unitExp (b t)) (unitExp_continuous.comp hb)-
     phaseChange (fun t => unitExp (c t)) (unitExp_continuous.comp hc)-
     phaseChange (fun t => unitExp (d t)) (unitExp_continuous.comp hd)=0 := by
-  rw [phaseChange_exp,phaseChange_exp,phaseChange_exp,phaseChange_exp]
+  rw [phaseChange_exp a ha,phaseChange_exp b hb,phaseChange_exp c hc,phaseChange_exp d hd]
   linarith
 
 #print axioms phaseChange_congr

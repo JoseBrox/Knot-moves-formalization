@@ -81,7 +81,8 @@ theorem score_phase_first (a : ℝ) (ha : 0 ≤ a) (hb : a ≤ Real.pi/2) :
   have hs : 0 ≤ Real.sin a :=
     Real.sin_nonneg_of_nonneg_of_le_pi ha (by linarith [Real.pi_pos])
   have hu : Real.sin a ^ 2 + Real.cos a ^ 2 = 1 := Real.sin_sq_add_cos_sq a
-  simp [score,phase,Complex.exp_mul_I,Complex.mul_re,Complex.mul_im]
+  simp [score,phase,Complex.exp_mul_I,Complex.mul_re,Complex.mul_im,
+    Complex.cos_ofReal_re,Complex.sin_ofReal_re]
   by_contra hn
   have hc' : Real.cos a = 0 := by linarith
   have hs' : Real.sin a = 0 := by linarith
@@ -100,13 +101,17 @@ theorem phase_three_quarters : phase (3*Real.pi/2) = -Complex.I := by
   rw [show 3*Real.pi/2 = Real.pi + Real.pi/2 by ring,phase_add,phase_half,phase_quarter]
   ring
 
+theorem score_phase_interval (z a : ℝ) (h : a ≤ z) (h' : z ≤ a+1) :
+    0 < score 1 (phase (Real.pi/2*(z-a))) := by
+  apply score_phase_first
+  · exact mul_nonneg (by positivity) (sub_nonneg.mpr h)
+  · simpa only [mul_one] using
+      mul_le_mul_of_nonneg_left (show z-a ≤ 1 by linarith) (show 0 ≤ Real.pi/2 by positivity)
+
 theorem uniform_score_first {z : ℝ} (h : 1 ≤ z) (h' : z ≤ 2) :
     0 < score 1 (uniformFactor z) := by
   rw [uniformFactor_middle h (by linarith)]
-  apply score_phase_first
-  · exact mul_nonneg (by positivity) (by linarith)
-  · nlinarith [Real.pi_pos, mul_nonneg (show 0 ≤ Real.pi by positivity)
-      (show 0 ≤ 2-z by linarith)]
+  exact score_phase_interval z 1 h (by linarith)
 
 theorem uniform_score_second {z : ℝ} (h : 2 ≤ z) (h' : z ≤ 3) :
     0 < score (-Complex.I) (uniformFactor z) := by
@@ -114,22 +119,14 @@ theorem uniform_score_second {z : ℝ} (h : 2 ≤ z) (h' : z ≤ 3) :
     show Real.pi/2*(z-1)=Real.pi/2+Real.pi/2*(z-2) by ring,phase_add,phase_quarter]
   have he : (-Complex.I)*Complex.I = 1 := by rw [neg_mul,Complex.I_mul_I,neg_neg]
   simp only [score,← mul_assoc,he]
-  have hh := score_phase_first (Real.pi/2*(z-2))
-    (mul_nonneg (by positivity) (by linarith))
-    (by nlinarith [Real.pi_pos, mul_nonneg (show 0 ≤ Real.pi by positivity)
-      (show 0 ≤ 3-z by linarith)])
-  simpa only [score] using hh
+  exact score_phase_interval z 2 h (by linarith)
 
 theorem uniform_score_third {z : ℝ} (h : 3 ≤ z) (h' : z ≤ 4) :
     0 < score (-1) (uniformFactor z) := by
   rw [uniformFactor_middle (by linarith) (by linarith),
     show Real.pi/2*(z-1)=Real.pi+Real.pi/2*(z-3) by ring,phase_add,phase_half]
   simp only [score,← mul_assoc,neg_one_mul,neg_neg]
-  have hh := score_phase_first (Real.pi/2*(z-3))
-    (mul_nonneg (by positivity) (by linarith))
-    (by nlinarith [Real.pi_pos, mul_nonneg (show 0 ≤ Real.pi by positivity)
-      (show 0 ≤ 4-z by linarith)])
-  simpa only [score,one_mul] using hh
+  simpa only [score,one_mul] using score_phase_interval z 3 h (by linarith)
 
 theorem uniform_score_fourth {z : ℝ} (h : 4 ≤ z) (h' : z ≤ 5) :
     0 < score Complex.I (uniformFactor z) := by
@@ -137,21 +134,17 @@ theorem uniform_score_fourth {z : ℝ} (h : 4 ≤ z) (h' : z ≤ 5) :
     show Real.pi/2*(z-1)=3*Real.pi/2+Real.pi/2*(z-4) by ring,phase_add,phase_three_quarters]
   have he : Complex.I*(-Complex.I) = 1 := by rw [mul_neg,Complex.I_mul_I,neg_neg]
   simp only [score,← mul_assoc,he]
-  have hh := score_phase_first (Real.pi/2*(z-4))
-    (mul_nonneg (by positivity) (by linarith))
-    (by nlinarith [Real.pi_pos, mul_nonneg (show 0 ≤ Real.pi by positivity)
-      (show 0 ≤ 5-z by linarith)])
-  simpa only [score] using hh
+  exact score_phase_interval z 4 h (by linarith)
 
 def homFactor (t z : ℝ) : ℂ := mix (factor z) (uniformFactor z) t
 
 theorem homFactor_left (t : ℝ) {z : ℝ} (h : z ≤ 1) : homFactor t z = 1 := by
   rw [homFactor,factor_left h,uniformFactor_left h]
-  simp [mix] <;> push_cast <;> ring
+  simp [mix]
 
 theorem homFactor_right (t : ℝ) {z : ℝ} (h : 5 ≤ z) : homFactor t z = 1 := by
   rw [homFactor,factor_right h,uniformFactor_right h]
-  simp [mix] <;> push_cast <;> ring
+  simp [mix]
 
 /-- At each quarter interval the two factors have positive value under
     the same linear functional. Thus the whole straight-line homotopy

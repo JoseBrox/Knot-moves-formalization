@@ -48,7 +48,9 @@ jobs:
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for name in ("b_key", "c_key", "blown_key", "left_key", "bc", "blown_to_old"):
+          for name in ("b_key", "c_key", "blown_key", "left_key", "bc", "blown_to_old",
+                       "sweep_keys", "one_slide", "slide_all", "old_to_layers", "right_block_key",
+                       "layers_to_printed", "absorb_all", "blown_to_unknot"):
               matches = [line for line in report.splitlines()
                          if re.search(r"\." + re.escape(name) + r"\x27", line) and ("axioms" in line)]
               assert len(matches) == 1, (name, matches)

@@ -51,7 +51,11 @@ jobs:
           lake env lean KnotGeometry/ReidemeisterModels.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/FramedUnknot.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/DiskTwistRealization.olean KnotGeometry/DiskTwistRealization.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
-          lake env lean KnotGeometry/DiskTwistTurn.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/DiskTwistTurn.olean KnotGeometry/DiskTwistTurn.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/GraphDisks.olean KnotGeometry/GraphDisks.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/PanelDisks.olean KnotGeometry/PanelDisks.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean KnotGeometry/PanelDiskData.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/SolidTorusExtension.olean KnotGeometry/SolidTorusExtension.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -80,7 +84,12 @@ jobs:
                        "base_middle_segment", "twist_middle_segments", "baseSystem_injective",
                        "twistSystem_injective", "baseEmbedding", "twistEmbedding",
                        "homFactor_nonzero", "turnHomotopy", "turnHomotopy_joint",
-                       "turnHomotopy_fixed", "turnHomotopy_start", "turnHomotopy_end"):
+                       "turnHomotopy_fixed", "turnHomotopy_start", "turnHomotopy_end", "graphHomeo", "graph_range", "flatten", "flatten_graph", "height_affine",
+                       "Piece.sound", "edge_sound", "panelA_disk_check", "panelC_disk_check",
+                       "panelA_intersections", "panelC_intersections", "panelA_disk_boundary", "panelC_disk_boundary",
+                       "radial_inverse", "radialTorus", "extend", "extend_core", "extend_boundary",
+                       "meridianParam_coord", "circleFactor_value", "continuous_circleFactor", "circleFactor_nonzero",
+                       "circleFactor_start", "circleFactor_end", "torusTurn", "torusTurn_end"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

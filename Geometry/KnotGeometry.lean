@@ -12,3 +12,5 @@ import KnotGeometry.ReidemeisterModels
 import KnotGeometry.FramedUnknot
 import KnotGeometry.DiskTwistRealization
 import KnotGeometry.DiskTwistTurn
+import KnotGeometry.PanelDiskData
+import KnotGeometry.SolidTorusExtension

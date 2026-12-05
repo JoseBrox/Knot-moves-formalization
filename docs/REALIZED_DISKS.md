@@ -1,6 +1,6 @@
 # Actual rectangle crossing-disk controls
 
-**Status:** exact rational geometric control of the fixed (m=0) polygon realizations, not a Lean theorem about their spanning disks or Kirby surgery. The polygon embeddings themselves and their signed crossings have already passed the Lean kernel audit. This control uses those actual integer coordinates, rather than a new source transcription.
+**Status:** the exact rational control below is now supplemented by kernel-checked real-parameter graph-disk theorems. The surgery moves and marked collars are still open. The polygon embeddings themselves and their signed crossings have already passed the Lean kernel audit. This control uses those actual integer coordinates, rather than a new source transcription.
 
 ## Explicit disk graphs
 
@@ -50,4 +50,6 @@ The computation reads the kernel-checked declarations in [PolygonData.lean](../G
 
 ## Remaining formal obligations
 
-Turn this calculation into a small real-parameter Lean disk checker (piecewise affine restrictions of the bilinear interpolation, clipping by grid-line parameters, boundary coverage), give the disk graphs marked bicollars or smooth equivalents, identify the twist and bridge replacements in these coordinates, and relate the marked box collars to every integer exponent. Then transport the actual tube parametrizations and compute their integer framings. The present disk calculation is source-specific geometric evidence; it does not supply those formal soundness or surgery equivalence theorems.
+The graph-disk checker is now implemented and verified in [GraphDisks.lean](../Geometry/KnotGeometry/GraphDisks.lean), [PanelDisks.lean](../Geometry/KnotGeometry/PanelDisks.lean), and [PanelDiskData.lean](../Geometry/KnotGeometry/PanelDiskData.lean). Each ramp product is affine on the certified rectilinear pieces, and exact rational endpoint/root checks prove the full real-parameter intersection theorem. The actual graph perimeters equal the designated component images, in both directions. The actual ambient flattening is a homeomorphism; [the Lean audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47477566644) passed with the three permitted axioms. Root claims check the signs of the endpoint height differences and their affine restriction; no smooth transversality at a nonsmooth grid disk is inferred.
+
+Remaining: construct marked bicollars or smooth equivalents, identify the twist and bridge replacements in these coordinates, relate the marked box collars to every integer exponent, and transport the actual tube parametrizations and compute their integer framings. Neither the independent Python calculation nor the new exact Lean graph-disk theorems alone supplies the surgery equivalence theorem.

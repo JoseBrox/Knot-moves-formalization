@@ -26,7 +26,6 @@ jobs:
         working-directory: Geometry
         run: |
           lake update
-          lake exe cache get Mathlib/Analysis/Complex/Basic.lean Mathlib/Analysis/Calculus/ContDiff/Operations.lean Mathlib/Analysis/Normed/Module/FiniteDimension.lean Mathlib/Topology/Separation/Hausdorff.lean Mathlib/Tactic/NormNum.lean Mathlib/Tactic/FunProp.lean
       - name: Check geometry and axioms
         working-directory: Geometry
         shell: bash

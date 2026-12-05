@@ -11,3 +11,5 @@ Count each human task prompt in this project once, including follow-up instructi
 | 3 | Figure 2 | Display all Gauss codes and independent control redraws; compare with source and continue the proof plan. | 3 | 3 |
 | 4 | Figure 2 | Resolve B49, establish relative B-to-C isotopy, finish the disk-twist Lean audit, and establish surgery soundness. | 4 | 4 |
 | 5 | Figure 2 | Compose the closed diagram families uniformly and develop formal geometric surgery semantics. | 5 | 5 |
+
+**Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. Both cumulative counts remain five.

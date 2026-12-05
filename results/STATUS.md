@@ -141,3 +141,20 @@ These are actual topological spaces with metric subspace and quotient topologies
 ### Prompt 5 continuation: actual smooth ambient cylinder diffeomorphisms
 
 [Commit f53044d](https://github.com/JoseBrox/Knot-moves-formalization/commit/f53044d6f0b041680dd54c2c523b1129c81d1c8c) passed [geometric filling audit 47469274005](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47469274005). The eight new audited declarations `rotationDiffeomorph`, `cylinderTwist`, `cylinderTwist_joint`, `cylinderTwist_start`, `cylinderTwist_fixed_axis`, `cylinderTwist_fixed_outside`, `cylinderTwist_core`, and `cylinderTwist_strand` all use exactly the three permitted axioms. The standard smooth vector-space structure on ℂ × ℝ is used. This is a family of actual smooth ambient diffeomorphisms with explicit inverse, not merely a continuous map on an abstract word. The cutoff and height profile are explicit; the time-one map fixes the core for every integer exponent. Its application to the exact Gauss diagrams, geometric Reidemeister/detour soundness, and smooth surgery filling semantics remain open. No extra prompt counted.
+
+### Prompt 5 continuation: complete uniform closed-word surgery certificate
+
+[Commit 447c376](https://github.com/JoseBrox/Knot-moves-formalization/commit/447c3762c0a652c09adec9cebf69c5adf377f069) passed [uniform closed-family audit 47469040695](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47469040695), job 145512856175, with Lean 4.19.0. Earlier failed candidate audits were rejected; strict-implicit label injectivity, record-update syntax, and literal connector/reversal identities were repaired before acceptance. The independent export controls ran successfully after compilation. The accepted axiom reports are:
+
+| Declarations | Dependencies |
+| --- | --- |
+| b_key, c_key, blown_key, left_key, sweep_keys, right_block_key, disk_checked | none |
+| blown_to_old | propext |
+| bc, one_slide, slide_all, old_to_layers, layers_to_printed, absorb_all, blown_to_unknot, block_mixed_zero, bundle_mixed_zero, bridge_mixed_zero, A_to_B, C_to_blown, figure2_closed | propext, Quot.sound |
+
+```text
+m=-3 through m=3: eleven exported closed words and signed rotation systems agree (each m)
+77 closed-family controls passed (finite diagnostic checks, not the uniform proof).
+```
+
+The theorem `KnotMoves.Figure2.Uniform.figure2_closed (m : Int)` composes the explicit closed framed families and the two independently defined local surgery templates. The input is the full A word with evaluated braid slots; the target is the empty component word with framing −1. Every integer is covered by the block induction. See [ASSEMBLY.md](../docs/ASSEMBLY.md) for precise scope and limitations. All verified uniform files are promoted to main. No new source transcription is claimed, and the previously checked six redraws remain unchanged. Actual geometric surgery spaces and ambient maps are now defined in the separate mathlib project, but the soundness theorem connecting the word calculus with these geometric objects is still open, as is the smooth filling comparison and independent source review. The challenge counts remain five, not six. Figure 2's geometric acceptance criterion is not met; the full-paper phase is not started.

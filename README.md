@@ -20,13 +20,14 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 | --- | --- |
 | Final panel D, m = 0 | **Lean verified: combinatorial unknot reduction** (candidate transcription) |
 | Final panel D, arbitrary integer m | **Lean verified: uniform combinatorial unknot reduction** (candidate transcription) |
-| C → D: +1 blow-down | **Lean verified:** explicit disk-twist projection, framing −1, seven relative moves and all-integer box transfer; closed-family assembly and geometric Lean semantics remain |
-| B → C: isotopy | **Lean verified:** 23 + 21 relative moves to a common 22-crossing tangle, glued with any pure braid, including every integer full-twist power |
-| A → B: interior surgery / cancellation | **Lean verified:** local word reconnection for arbitrary slots, zero-twist framed output, blue disk pattern; [geometric argument on paper](docs/SOUNDNESS.md) |
+| C → D: +1 blow-down | **Lean verified:** explicit disk-twist projection, framing −1, seven relative moves, and all-integer closed-family box transfer; geometric surgery soundness remains |
+| B → C: isotopy | **Lean verified:** 23 + 21 relative moves to a common 22-crossing tangle, glued into the explicit closed family for every integer m |
+| A → B: interior surgery / cancellation | **Lean verified:** uniform framed word splice, all-integer mixed crossing sum zero, blue disk pattern; geometric cancellation remains |
+| Complete diagrammatic chain A → B → C → D → −1 circle, every integer m | **Lean verified:** `figure2_closed`, in the explicit closed-word surgery calculus |
 | Geometric interpretation and boundary diffeomorphism | **Lean verified:** actual solid-torus twists, quotient gluing, and ±1 unknot filling homeomorphisms to S³; transport of other filling attachments, actual framed-tube filling invariance under ambient homeomorphism, isotopy of compatible height lifts, and actual smooth ambient cylinder twist diffeomorphisms also verified; diagram-to-manifold and smooth filling soundness open |
 | Full paper theorem for every m | Open |
 
-The whole picture is **not yet formalized**, even for m = 0. The verified uniform reduction of D concerns a candidate signed Gauss diagram, not all the arrows or the topological semantics. All four panel transcriptions and two derived diagrams have independent Spherogram redraws below. The geometric round trips passed; independent external review of the source crossing data remains necessary.
+**The entire diagrammatic chain is now kernel checked for every integer m**, including both surgery templates. This is a formal theorem in an explicit combinatorial surgery calculus for the candidate transcriptions. It is not yet a formal theorem about the surgery manifolds or their diffeomorphism types: realization and geometric soundness remain open, even at m=0. All four panel transcriptions and two derived diagrams have independent Spherogram redraws below. The geometric round trips passed; independent external review of the source crossing data remains necessary.
 
 ## Start here
 
@@ -36,6 +37,7 @@ The whole picture is **not yet formalized**, even for m = 0. The verified unifor
 - [Disk-twist construction and box transfer](docs/BLOWDOWN.md) — checked projection and relative move certificates.
 - [Relative B-to-C isotopy](docs/DETOUR.md) — the 44-move certificate and geometric detour lemma.
 - [Geometric surgery arguments](docs/SOUNDNESS.md) — the boundary-preserving moves, their hypotheses and the remaining formal semantic bridge.
+- [Uniform closed-family assembly](docs/ASSEMBLY.md) — the composed all-integer theorem, its precise meaning, and the independent controls.
 - [Geometric Lean module](Geometry/README.md) — actual topological fillings and audited smooth coordinate maps.
 - [Maintenance and publication workflow](WORKFLOW.md) — required procedure for all updates.
 - [Results ledger](results/STATUS.md) — what has actually been checked.
@@ -43,7 +45,7 @@ The whole picture is **not yet formalized**, even for m = 0. The verified unifor
 
 ## Current milestone
 
-A candidate signed Gauss word for the final panel with the twist box set to zero has 23 crossings. Its rotation system is planar (25 faces). A sequence of 43 local moves reduces it to the crossing-free circle: 5 type I, 9 type II, 29 type III. The independent computation checks the local face conditions, not just a sequence of alleged equivalent words. The diagram transcription still needs independent visual review. A 24-move open-tangle certificate removes one full twist; six additional R2 moves cancel a full twist against its inverse. The all-integer result follows by induction using the explicit pure-braid gluing operation. See [the twist proof](docs/TWIST.md). For the earlier panels, the local bridge word splice is certified, including arbitrary words in the twist slots; the candidate A, B, C linking matrices and the +1 blow-down coefficient are kernel checked at m=0. The local geometric justification is now written; the formal semantic bridge and closed-family assembly remain open.
+A candidate signed Gauss word for the final panel with the twist box set to zero has 23 crossings. Its rotation system is planar (25 faces). A sequence of 43 local moves reduces it to the crossing-free circle: 5 type I, 9 type II, 29 type III. The independent computation checks the local face conditions, not just a sequence of alleged equivalent words. The diagram transcription still needs independent visual review. A 24-move open-tangle certificate removes one full twist; six additional R2 moves cancel a full twist against its inverse. The all-integer result follows by induction using the explicit pure-braid gluing operation. See [the twist proof](docs/TWIST.md). For the earlier panels, the local bridge word splice is certified, including arbitrary words in the twist slots; the candidate A, B, C linking matrices and the +1 blow-down coefficient are kernel checked at m=0. The local geometric arguments are written, and the closed-family diagrammatic assembly is now checked; the formal semantic bridge remains open.
 
 **Kernel checked:** Lean 4.19.0 accepts `zeroTwist_certificate` with no axioms and `zeroTwist_reduces` with `propext` only. The independent Python replay and axiom whitelist also passed ([CI evidence](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47446597691)). The new theorem `final_panel_reduces (m : Int)` uses only `propext`, and the two finite twist certificates have no axioms ([CI evidence](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47449613622)). These results are about the explicitly defined combinatorial move calculus; no claim of a completed geometric formalization of Figure 2 is made.
 
@@ -51,7 +53,9 @@ A candidate signed Gauss word for the final panel with the twist box set to zero
 
 The ten new Lean statements in [Figure2Panels.lean](Lean/Figure2Panels.lean) passed the [kernel and axiom audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47451351527): nine use no axioms and one uses only `propext`. See [the results ledger](results/STATUS.md) for precise limitations.
 
-**Prompt 5 (geometry):** [Geometric filling audit 47465091579](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47465091579) passed. The pinned mathlib project under `Geometry/` proves actual homeomorphisms of the ±1 solid-torus fillings with the Euclidean unit sphere in ℂ², and smoothness of the disk-twist coordinate extensions. This is not yet a theorem about diffeomorphisms of the four panel surgery manifolds. The follow-up [audit 47467882781](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47467882781) also verifies actual complement and filling transport with other attachments, and an isotopy through embeddings for two compatible lifts of a fixed planar projection. The [framed-tube audit 47468666022](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47468666022) verifies an independent geometric definition of framed-link filling and homeomorphism under ambient transport of the parametrized tubes. The [ambient rotation audit 47469274005](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47469274005) additionally verifies a compactly supported smooth family of actual diffeomorphisms of ℂ × ℝ for every integer twist exponent, with explicit support and fixed-axis/core properties. The closed-family composition is being developed on a review branch. See [Geometry/README.md](Geometry/README.md) for precise statements and remaining hypotheses.
+**Prompt 5 (geometry):** [Geometric filling audit 47465091579](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47465091579) passed. The pinned mathlib project under `Geometry/` proves actual homeomorphisms of the ±1 solid-torus fillings with the Euclidean unit sphere in ℂ², and smoothness of the disk-twist coordinate extensions. This is not yet a theorem about diffeomorphisms of the four panel surgery manifolds. The follow-up [audit 47467882781](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47467882781) also verifies actual complement and filling transport with other attachments, and an isotopy through embeddings for two compatible lifts of a fixed planar projection. The [framed-tube audit 47468666022](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47468666022) verifies an independent geometric definition of framed-link filling and homeomorphism under ambient transport of the parametrized tubes. The [ambient rotation audit 47469274005](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47469274005) additionally verifies a compactly supported smooth family of actual diffeomorphisms of ℂ × ℝ for every integer twist exponent, with explicit support and fixed-axis/core properties. The uniform closed-family composition has also passed its audit and is now on main. See [Geometry/README.md](Geometry/README.md) for precise statements and remaining hypotheses.
+
+**Prompt 5 (uniform composition):** [audit 47469040695](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47469040695) passed. The theorem `KnotMoves.Figure2.Uniform.figure2_closed (m : Int)` proves a surgery chain from the explicit closed A family to the crossing-free circle with framing −1, for every integer m, using only `propext` and `Quot.sound`. The two non-isotopy rules are generic finite local templates: the capped bridge splice and a checked polygonal disk twist. The actual topological soundness of these rules remains to be formalized. All 77 finite diagnostic comparisons (11 closed presentations for m from −3 to 3) against independent slot insertion, signed Gauss-word normalization, planarity and framings passed. See [the assembly](docs/ASSEMBLY.md).
 
 ## The exact Gauss codes and recovered control diagrams
 
@@ -193,13 +197,20 @@ lean -o Lean/Figure2Panels.olean Lean/Figure2Panels.lean
 lean -o Lean/Relative.olean Lean/Relative.lean
 lean -o Lean/DiskProjection.olean Lean/DiskProjection.lean
 lean -o Lean/Figure2Blowdown.olean Lean/Figure2Blowdown.lean
-lean Lean/Figure2Slide.lean
+lean -o Lean/Figure2Slide.olean Lean/Figure2Slide.lean
 lean -o Lean/Detour.olean Lean/Detour.lean
 lean -o Lean/Figure2Isotopy.olean Lean/Figure2Isotopy.lean
-lean Lean/SurgeryAlgebra.lean
+lean -o Lean/SurgeryAlgebra.olean Lean/SurgeryAlgebra.lean
+lean -o Lean/NamedDiagrams.olean Lean/NamedDiagrams.lean
+lean -o Lean/UniformFamilies.olean Lean/UniformFamilies.lean
+lean -o Lean/UniformMoves.olean Lean/UniformMoves.lean
+lean -o Lean/NamedSurgery.olean Lean/NamedSurgery.lean
+lean -o Lean/UniformSurgery.olean Lean/UniformSurgery.lean
+lean Lean/ExportUniform.lean > /tmp/uniform-words.txt
+python3 code/check_uniform.py /tmp/uniform-words.txt
 ```
 
-The Lean file uses Lean's own libraries, no mathlib. The checker uses only the Python standard library. The Lean files are the source of truth for the words, braids and certificates; Python independently reconstructs rotation systems and replays the finite certificates.
+The diagrammatic Lean files use Lean's own libraries, no mathlib. For the separate actual geometry project, see [Geometry/README.md](Geometry/README.md). The checker uses only the Python standard library. The Lean files are the source of truth for the words, braids and certificates; Python independently reconstructs rotation systems and replays the finite certificates.
 
 The published paper is linked rather than copied: [author's preprint, Figure 2 (p. 4)](https://www.selmanakbulut.com/papers/cs.pdf), [journal version, Figure 2 (p. 2173)](https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n3-p18-p.pdf). The supplied scan is not redistributed.
 
@@ -208,7 +219,8 @@ The published paper is linked rather than copied: [author's preprint, Figure 2 (
 | Path | Purpose |
 | --- | --- |
 | `docs/` | Mathematical specification, source transcription and plan |
-| `Lean/` | Small, auditable certificate checker and formal statements |
+| `Lean/` | Auditable certificate checkers and uniform diagrammatic formal statements |
+| `Geometry/` | Pinned mathlib project for actual geometric topology and smooth maps |
 | `code/` | Independent reproducibility and drawing tools |
 | `data/redraws/` | Generated control SVGs from the actual Gauss codes |
 | `results/` | Evidence and status, including unresolved obligations |

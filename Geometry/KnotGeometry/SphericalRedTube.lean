@@ -41,10 +41,14 @@ def swapSphere : Sphere3 ≃ₜ Sphere3 where
   invFun := fun p => ⟨(p.val.2,p.val.1),by simpa [sumSq,add_comm] using p.property⟩
   left_inv := by intro p; exact Subtype.ext rfl
   right_inv := by intro p; exact Subtype.ext rfl
-  continuous_toFun := ((continuous_snd.comp continuous_subtype_val).prodMk
-    (continuous_fst.comp continuous_subtype_val)).subtype_mk _
-  continuous_invFun := ((continuous_snd.comp continuous_subtype_val).prodMk
-    (continuous_fst.comp continuous_subtype_val)).subtype_mk _
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact (continuous_snd.comp continuous_subtype_val).prodMk
+      (continuous_fst.comp continuous_subtype_val)
+  continuous_invFun := by
+    apply Continuous.subtype_mk
+    exact (continuous_snd.comp continuous_subtype_val).prodMk
+      (continuous_fst.comp continuous_subtype_val)
 
 def tubeMap (R : Radii) (t : Torus) : Sphere3 :=
   swapSphere (capFrom R.s R.s_pos R.s_lt t).val

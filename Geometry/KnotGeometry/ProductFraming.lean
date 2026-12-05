@@ -18,9 +18,11 @@ open FramingWinding
 
 def constPairLift (a b : ℂ) (h : a ≠ b) :
     AngleLift (pairPhase (fun _ => a) (fun _ => b) (fun _ => h)) where
-  angle := fun _ => Complex.arg (phase (a-b) (sub_ne_zero.mpr h)).val
+  angle := fun _ => Complex.arg (FramingWinding.phase (a-b) (sub_ne_zero.mpr h)).val
   continuous_angle := continuous_const.continuousOn
-  covers := by intro t ht; exact Circle.exp_arg _
+  covers := by
+    intro t ht
+    exact Circle.exp_arg (FramingWinding.phase (a-b) (sub_ne_zero.mpr h))
 
 theorem constant_increment (a b : ℂ) (h : a ≠ b) :
     increment (constPairLift a b h) = 0 := by

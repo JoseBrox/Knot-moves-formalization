@@ -84,7 +84,9 @@ theorem continuous_polygonMap (p : Polygon) : Continuous (polygonMap p) := by
     ((1-s.2.val)*(point (p.at s.1)).1+s.2.val*(point (p.at (next s.1))).1,
      (1-s.2.val)*(point (p.at s.1)).2.1+s.2.val*(point (p.at (next s.1))).2.1,
      (1-s.2.val)*(point (p.at s.1)).2.2+s.2.val*(point (p.at (next s.1))).2.2))
-  fun_prop
+  exact (((continuous_const.sub ht).mul ha.fst).add (ht.mul hb.fst)).prodMk
+    ((((continuous_const.sub ht).mul ha.snd.fst).add (ht.mul hb.snd.fst)).prodMk
+      (((continuous_const.sub ht).mul ha.snd.snd).add (ht.mul hb.snd.snd)))
 
 def linkMap (L : Link) (q : Parameter L) : R3 :=
   polygonMap (L.get q.1) q.2
@@ -123,7 +125,7 @@ theorem halfOpenLink (L : Link) (q : Parameter L) :
 def disjointIntervals (a b c d : Int) : Prop :=
   max a b < min c d ∨ max c d < min a b
 instance (a b c d : Int) : Decidable (disjointIntervals a b c d) :=
-  inferInstanceAs (Decidable (_ ∨ _))
+  by unfold disjointIntervals; infer_instance
 
 /-- The two coordinate ranges touch in a single value at an endpoint
     of the first edge, and that edge varies in this coordinate. -/
@@ -132,22 +134,24 @@ def endpointInterval (a b c d : Int) : Prop :=
   max (min a b) (min c d) = min (max a b) (max c d) ∧
   (max (min a b) (min c d) = a ∨ max (min a b) (min c d) = b)
 instance (a b c d : Int) : Decidable (endpointInterval a b c d) :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ (_ ∨ _)))
+  by unfold endpointInterval; infer_instance
 
 def nondegenerate (a b : V) : Prop := a.x ≠ b.x ∨ a.y ≠ b.y
-instance (a b : V) : Decidable (nondegenerate a b) :=
-  inferInstanceAs (Decidable (_ ∨ _))
+instance (a b : V) : Decidable (nondegenerate a b) := by
+  unfold nondegenerate
+  infer_instance
 
 def edgeEndpoint (a b c d : V) : Prop :=
   endpointInterval a.x b.x c.x d.x ∨ endpointInterval a.y b.y c.y d.y
-instance (a b c d : V) : Decidable (edgeEndpoint a b c d) :=
-  inferInstanceAs (Decidable (_ ∨ _))
+instance (a b c d : V) : Decidable (edgeEndpoint a b c d) := by
+  unfold edgeEndpoint
+  infer_instance
 
 def edgePair (a b c d : V) : Prop :=
   disjointIntervals a.x b.x c.x d.x ∨ disjointIntervals a.y b.y c.y d.y ∨
     (edgeEndpoint a b c d ∧ edgeEndpoint c d a b)
 instance (a b c d : V) : Decidable (edgePair a b c d) :=
-  inferInstanceAs (Decidable (_ ∨ _ ∨ (_ ∧ _)))
+  by unfold edgePair; infer_instance
 
 def det (a b c d : V) : Int :=
   (b.x-a.x)*(d.y-c.y)-(b.y-a.y)*(d.x-c.x)
@@ -157,7 +161,7 @@ def dot (a b c d : V) : Int :=
 
 def sameXY (a b : V) : Prop := a.x = b.x ∧ a.y = b.y
 instance (a b : V) : Decidable (sameXY a b) :=
-  inferInstanceAs (Decidable (_ ∧ _))
+  by unfold sameXY; infer_instance
 
 def orientedDet (a b c d : V) : Int :=
   if a.visit > 0 then det a b c d else -det a b c d
@@ -175,13 +179,13 @@ def vertexPair (a b c d : V) : Prop :=
     det a b c d ≠ 0 ∧ a.positive = c.positive ∧
     (a.positive = true ↔ orientedDet a b c d > 0))
 instance (a b c d : V) : Decidable (vertexPair a b c d) :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
+  by unfold vertexPair; infer_instance
 
 def singleEdge (a b c : V) : Prop :=
   nondegenerate a b ∧ (a.x=b.x ∨ a.y=b.y) ∧
   (b.visit ≠ 0 → det a b b c = 0 ∧ dot a b b c > 0)
 instance (a b c : V) : Decidable (singleEdge a b c) :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
+  by unfold singleEdge; infer_instance
 
 def edgeList (L : Link) : List (E L) :=
   (List.finRange L.length).flatMap fun i =>
@@ -211,10 +215,10 @@ theorem recAt_mem (L : Link) (e : E L) : recAt L e ∈ records L :=
 def check (L : Link) : Bool :=
   let rs := records L
   rs.all fun r =>
-    decide (singleEdge r.a r.b r.c) &&
-    (r.a.visit == 0 || rs.any (fun s => s.a.visit == -r.a.visit)) &&
+    (decide (singleEdge r.a r.b r.c) &&
+    (r.a.visit == 0 || rs.any (fun s => s.a.visit == -r.a.visit))) &&
     rs.all (fun s =>
-      if r.e == s.e then true
+      if r.e = s.e then true
       else decide (edgePair r.a r.b s.a s.b ∧ vertexPair r.a r.b s.a s.b))
 
 /-- The exact checker supplies separate local geometric hypotheses,
@@ -244,7 +248,7 @@ theorem check_good (L : Link) (h : check L = true) : Good L := by
     have hr := row e
     simp only [Bool.and_eq_true] at hr
     have ha := hr.1.2
-    have hb : (start L e).visit == 0 = false := by simp [he]
+    have hb : ((start L e).visit == 0) = false := by simp [he]
     simp only [recAt,hb,Bool.false_or] at ha
     obtain ⟨s,hs,hv⟩ := List.any_eq_true.mp ha
     obtain ⟨f,_,rfl⟩ := List.mem_map.mp hs
@@ -276,7 +280,8 @@ theorem lerp_injective {a b : ℝ} (h : a ≠ b) :
 theorem interval_bounds (a b : Int) (t : Time) :
     ((min a b : Int) : ℝ) ≤ lerp a b t.val ∧
     lerp a b t.val ≤ ((max a b : Int) : ℝ) := by
-  exact_mod_cast lerp_bounds (a : ℝ) (b : ℝ) t
+  rw [Int.cast_min,Int.cast_max]
+  exact lerp_bounds (a : ℝ) (b : ℝ) t
 
 theorem disjoint_no_hit {a b c d : Int} (h : disjointIntervals a b c d)
     (t u : Time) : lerp a b t.val ≠ lerp c d u.val := by
@@ -298,11 +303,11 @@ theorem endpoint_hit {a b c d : Int} (h : endpointInterval a b c d)
   have hl : v ≤ lerp a b t.val := by
     dsimp [v]
     rw [Int.cast_max]
-    exact max_le ht.1 (he ▸ hu.1)
+    exact max_le ht.1 (he.symm ▸ hu.1)
   have hh : lerp a b t.val ≤ v := by
     dsimp [v]
     rw [h.2.1,Int.cast_min]
-    exact le_min ht.2 (he ▸ hu.2)
+    exact le_min ht.2 (he.symm ▸ hu.2)
   have hv := le_antisymm hh hl
   have hab : (a : ℝ) ≠ (b : ℝ) := by exact_mod_cast h.1
   rcases h.2.2 with ha | hb

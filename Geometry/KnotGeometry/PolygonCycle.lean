@@ -3,8 +3,7 @@ import KnotGeometry.HeightIsotopy
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Omega
-import Mathlib.Tactic.Positivity
+import Mathlib.Tactic
 
 /-!
 The domain of a polygonal circle is independently the quotient of
@@ -71,6 +70,7 @@ theorem time_seam {n : Nat} (i : Edge n) :
   · rename_i h
     have e : i.val+1 = n+1 := by omega
     have e' : (i.val : ℝ)+1 = period n := by
+      unfold period
       exact_mod_cast e
     simpa [timeCoord,oneTime,zeroTime,e'] using
       (AddCircle.coe_period (p := period n))
@@ -92,6 +92,7 @@ theorem time_mem {n : Nat} (i : Edge n) (t : Time) (ht : t.val < 1) :
     timeCoord i t ∈ Ico 0 (0+period n) := by
   have hi : (i.val : ℝ)+1 ≤ period n := by
     have : i.val+1 ≤ n+1 := i.isLt
+    unfold period
     exact_mod_cast this
   have hnon : 0 ≤ (i.val : ℝ) := by positivity
   unfold timeCoord
@@ -102,11 +103,11 @@ theorem time_inj {n : Nat} {i j : Edge n} {t u : Time}
     i = j ∧ t = u := by
   have hij : i.val = j.val := by
     rcases lt_trichotomy i.val j.val with hlt | he | hgt
-    · have h' : (i.val : ℝ)+1 ≤ j.val := by exact_mod_cast hlt
+    · have h' : (i.val : ℝ)+1 ≤ j.val := by exact_mod_cast Nat.succ_le_of_lt hlt
       unfold timeCoord at h
       linarith [u.property.1]
     · exact he
-    · have h' : (j.val : ℝ)+1 ≤ i.val := by exact_mod_cast hgt
+    · have h' : (j.val : ℝ)+1 ≤ i.val := by exact_mod_cast Nat.succ_le_of_lt hgt
       unfold timeCoord at h
       linarith [t.property.1]
   have e : i = j := Fin.ext hij
@@ -129,7 +130,9 @@ theorem toAddCircle_surjective (n : Nat) : Function.Surjective (toAddCircle n) :
   obtain ⟨a,ha,he⟩ := AddCircle.eq_coe_Ico x
   have hf₀ : 0 ≤ ⌊a⌋ := Int.floor_nonneg.mpr ha.1
   have hf : (⌊a⌋ : ℝ) < period n := (Int.floor_le a).trans_lt ha.2
-  have hf' : ⌊a⌋ < (n+1 : Nat) := by exact_mod_cast hf
+  have hf' : ⌊a⌋ < (n+1 : Nat) := by
+    unfold period at hf
+    exact_mod_cast hf
   let i : Edge n := ⟨⌊a⌋.toNat,by omega⟩
   have hi : (i.val : ℝ) = (⌊a⌋ : ℝ) := by
     change (↑(⌊a⌋.toNat) : ℝ) = _

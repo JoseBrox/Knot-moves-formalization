@@ -31,14 +31,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          lake env lean KnotGeometry/Surgery.lean 2>&1 | tee "$RUNNER_TEMP/geometry-report.txt"
+          mkdir -p .lake/build/lib/lean/KnotGeometry
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/Surgery.olean KnotGeometry/Surgery.lean 2>&1 | tee "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean KnotGeometry/SphereFilling.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name in ("twist", "twist_smooth_extension", "untwist_smooth_extension",
                        "changeGluing", "plus_coordinates", "minus_coordinates",
-                       "plusOneFillingHomeo", "minusOneFillingHomeo"):
+                       "plusOneFillingHomeo", "minusOneFillingHomeo", "meridionalBidisk",
+                       "radialHomeo", "meridionalSphere", "plusOneSphere", "minusOneSphere"):
               matches = [line for line in report.splitlines()
                          if re.search(r"\." + re.escape(name) + r"\x27", line) and "axioms" in line]
               assert len(matches) == 1, (name, matches)

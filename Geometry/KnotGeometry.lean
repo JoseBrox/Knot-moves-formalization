@@ -41,3 +41,5 @@ import KnotGeometry.TubeBoundaryCharacter
 import KnotGeometry.SourceCheckerMatch
 import KnotGeometry.MiterEdge
 import KnotGeometry.MiterTube
+import KnotGeometry.RectilinearFrames
+import KnotGeometry.BlackSourceTube

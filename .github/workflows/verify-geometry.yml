@@ -83,6 +83,8 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/SourceCheckerMatch.olean KnotGeometry/SourceCheckerMatch.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/MiterEdge.olean KnotGeometry/MiterEdge.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/MiterTube.olean KnotGeometry/MiterTube.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/RectilinearFrames.olean KnotGeometry/RectilinearFrames.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlackSourceTube.olean KnotGeometry/BlackSourceTube.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -147,7 +149,8 @@ jobs:
                        "homotopy_correction", "shrink_continuous", "tube_core_correction", "core_character", "boundary_from_core", "red_on_source_tube",
                        "strict_cap", "center_injective", "center_inner", "small_arc", "displacement_continuous", "checkerScale_value", "match_exists", "replacement_seam", "replacement_fixed", "exact_replacement_fibre", "relative_replacement", "sourceReplacementFilling",
                        "den_pos", "inverse_forward", "forward_inverse", "MiterEdge.Data.chart", "forward_injectiveOn", "join_face", "join_plane", "adjacent_disjoint", "edge_open_patch", "vertex_open_patch",
-                       "next_prev", "sample_incidence", "small_parameter", "field_continuous", "spatial_sample", "tube_joint", "tube_core", "separate_distant", "tube_injective", "tube_interior_blocks", "tube_interior_open", "framed_tube_exists"):
+                       "next_prev", "sample_incidence", "small_parameter", "field_continuous", "spatial_sample", "tube_joint", "tube_core", "separate_distant", "tube_injective", "tube_interior_blocks", "tube_interior_open", "framed_tube_exists",
+                       "RectilinearFrames.check_sound", "RectilinearFrames.edgeData_core", "RectilinearFrames.edgeData_join", "RectilinearFrames.frames", "RectilinearFrames.black_check", "RectilinearFrames.blackFrames", "RectilinearFrames.black_polygon_injective", "RectilinearFrames.black_reference_tube", "BlackSourceTube.sourceSphere_openMap", "BlackSourceTube.sourceTube_joint", "BlackSourceTube.disjoint_tube_exists", "BlackSourceTube.exteriorTube_injective", "BlackSourceTube.exteriorTube_interior_open", "BlackSourceTube.exteriorTube_core", "BlackSourceTube.actual_black_red_character"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

@@ -87,6 +87,8 @@ The preceding main integration [audit 47517092296](https://github.com/JoseBrox/K
 
 [MiterTube.lean](Geometry/KnotGeometry/MiterTube.lean) assembles the actual rational-inverse miter edge charts into an embedded product tube for any embedded polygon with certified shared transverse sections. Compact separation handles all nonadjacent pairs, the common miter planes handle adjacent pairs, and the explicit inverse handles points on one edge. The tube interior is proved open, including at the vertices; its core has exactly the original polygon parameter. All twelve declarations passed [47538507461](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47538507461). This is a general reference-tube existence theorem in the topological category, not yet a preferred framing or a source-specific tube certificate.
 
+[RectilinearFrames.lean](Geometry/KnotGeometry/RectilinearFrames.lean) certifies the actual panel-C black polygon's integer miter frames and instantiates the global reference-tube theorem. [BlackSourceTube.lean](Geometry/KnotGeometry/BlackSourceTube.lean) transports a sufficiently small such tube through the independently constructed red-exterior chart, proves its disjointness and open interior, and establishes the red character on its boundary. All 15 end declarations passed [frame audit 47541993442](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47541993442) and [actual black tube audit 47541997602](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47541997602), with only permitted axioms. This is the actual m=0 black reference tube, not yet its preferred-longitude normalization.
+
 ## Start here
 
 - [Master proof plan](docs/PLAN.md) — scope, proof obligations and acceptance criteria.

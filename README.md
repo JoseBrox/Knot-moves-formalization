@@ -8,8 +8,8 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **5** | In progress |
-| Entire paper (cumulative, including Figure 2) | **5** | In progress; Figure 2 first |
+| First image — Figure 2 | **6** | In progress |
+| Entire paper (cumulative, including Figure 2) | **6** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.

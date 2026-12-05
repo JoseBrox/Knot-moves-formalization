@@ -158,3 +158,7 @@ m=-3 through m=3: eleven exported closed words and signed rotation systems agree
 ```
 
 The theorem `KnotMoves.Figure2.Uniform.figure2_closed (m : Int)` composes the explicit closed framed families and the two independently defined local surgery templates. The input is the full A word with evaluated braid slots; the target is the empty component word with framing −1. Every integer is covered by the block induction. See [ASSEMBLY.md](../docs/ASSEMBLY.md) for precise scope and limitations. All verified uniform files are promoted to main. No new source transcription is claimed, and the previously checked six redraws remain unchanged. Actual geometric surgery spaces and ambient maps are now defined in the separate mathlib project, but the soundness theorem connecting the word calculus with these geometric objects is still open, as is the smooth filling comparison and independent source review. The challenge counts remain five, not six. Figure 2's geometric acceptance criterion is not met; the full-paper phase is not started.
+
+## 2026-12-05 — prompt 6: geometric realization and local soundness
+
+The full merged uniform diagrammatic audit passed again on `main` ([run 47469791503](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47469791503)). The next milestone is the independent geometric realization and local-move semantics, not an additional diagram-equivalence axiom. The prompt counter is six. Review-branch work will be promoted only after its kernel and axiom audits pass.

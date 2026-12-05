@@ -13,3 +13,4 @@ Count each human task prompt in this project once, including follow-up instructi
 | 5 | Figure 2 | Compose the closed diagram families uniformly and develop formal geometric surgery semantics. | 5 | 5 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. Both cumulative counts remain five.
+| 6 | Figure 2 | Develop formal geometric realization and soundness of the diagrammatic surgery calculus. | 6 | 6 |

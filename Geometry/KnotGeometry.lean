@@ -28,3 +28,5 @@ import KnotGeometry.GraphMeridian
 import KnotGeometry.TorusSeamAtlas
 import KnotGeometry.StereographicExterior
 import KnotGeometry.SphericalRedTube
+import KnotGeometry.RedRoundCoordinates
+import KnotGeometry.GraphPhaseComparison

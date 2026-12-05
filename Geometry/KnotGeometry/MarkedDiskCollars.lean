@@ -25,7 +25,8 @@ def bicollar (g : Rectangle) (d : ℝ) :
     p.2.val + heightR g.terms p.1.val),by
       refine ⟨p.1.property,?_⟩
       change -d ≤ p.2.val + heightR g.terms p.1.val - heightR g.terms p.1.val ∧ _
-      simpa [Rectangle.diffR,projection] using p.2.property⟩
+      rw [add_sub_cancel_right]
+      exact p.2.property⟩
   invFun := fun x => (⟨projection x.val,x.property.1⟩,⟨g.diffR x.val,x.property.2⟩)
   left_inv := by
     intro p

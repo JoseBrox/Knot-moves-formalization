@@ -44,6 +44,7 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PolygonData.olean KnotGeometry/PolygonData.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/Figure2Realizations.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/SlabMoves.olean KnotGeometry/SlabMoves.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean KnotGeometry/FramedUnknot.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -63,7 +64,8 @@ jobs:
                        "twistedC_realized", "commonBC_realized",
                        "warp_inverse", "vertical", "vertical_graph", "vertical_fixed",
                        "horizontal", "horizontal_joint", "horizontal_fixed", "graphMotion_graph",
-                       "graphMotion_fixed", "graphMotion_filling"):
+                       "graphMotion_fixed", "graphMotion_filling", "changeGluingBoth", "minusTube",
+                       "minusTube_coordinates", "exteriorHomeo", "minusTubeFilling", "minusUnknotSphere"):
               matches = [line for line in report.splitlines()
                          if re.search(r"\." + re.escape(name) + r"\x27", line) and "axioms" in line]
               assert len(matches) == 1, (name, matches)

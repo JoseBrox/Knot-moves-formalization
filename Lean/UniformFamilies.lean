@@ -66,29 +66,27 @@ theorem bc_relative (g : PureBraid) (ks : List Nat) : Iso (B g ks) (CRev g ks) :
   rw [b_key,c_key]
   exact Isotopy.middle_to_bottom_relative
 
-/-- Reversing both components preserves all crossing signs. The start
-    point of the reversed black component moves past the top braid. -/
+/-- Reversing all components, with an explicit cyclic rebase, matches
+    the opposite orientation of the three box passages. -/
+theorem reverse_three (g : PureBraid) (ks : List Nat) (a b c d : LWord) :
+    Iso (plug (bcContext g ks) 0 ⟨[c.reverse,b.reverse,a.reverse],[d.reverse]⟩)
+      (plug (oldContext g ks 0 [1]) 0 ⟨[a,b,c],[d]⟩) := by
+  apply Iso.trans (Iso.reverse _)
+  simpa [reverseAll,plug,bcContext,oldContext,Chunk.render,
+    List.reverse_append,List.append_assoc] using
+    Iso.rotate (bundle g ks 0).reverse
+      (inst 0 a ++ (bundle g ks 1).reverse ++ inst 0 b ++ bundle g ks 2 ++ inst 0 c)
+      [inst 0 d] [0,1]
+
 set_option maxRecDepth 20000 in
 theorem C_orientation (g : PureBraid) (ks : List Nat) :
     Iso (CRev g ks) (C g ks) := by
-  let a := inst 0 (cLocal.arcs.getD 0 [])
-  let b := inst 0 (cLocal.arcs.getD 1 [])
-  let c := inst 0 (cLocal.arcs.getD 2 [])
-  let d := inst 0 (cLocal.cycles.getD 0 [])
-  have hC : C g ks =
-      ⟨[a ++ (bundle g ks 1).reverse ++ b ++ bundle g ks 2 ++ c ++
-        (bundle g ks 0).reverse,d],[0,1]⟩ := by
-    simp [C,plug,oldContext,a,b,c,d,Chunk.render,List.append_assoc] <;> rfl
-  have hRev : CRev g ks =
-      ⟨[c.reverse ++ (bundle g ks 2).reverse ++ b.reverse ++ bundle g ks 1 ++
-        a.reverse ++ bundle g ks 0,d.reverse],[0,1]⟩ := by
-    simp [CRev,plug,bcContext,cRevLocal,a,b,c,d,Chunk.render,List.append_assoc]
-    <;> rfl
-  rw [hRev,hC]
-  apply Iso.trans (Iso.reverse _)
-  simpa [reverseAll,List.reverse_append,List.append_assoc] using
-    Iso.rotate (bundle g ks 0).reverse
-      (a ++ (bundle g ks 1).reverse ++ b ++ bundle g ks 2 ++ c) [d] [0,1]
+  have hc : cLocal =
+      ⟨[cLocal.arcs.getD 0 [],cLocal.arcs.getD 1 [],cLocal.arcs.getD 2 []],
+        [cLocal.cycles.getD 0 []]⟩ := by decide +kernel
+  unfold CRev C cRevLocal
+  rw [hc]
+  exact reverse_three g ks _ _ _ _
 
 theorem bc (g : PureBraid) (ks : List Nat) : Iso (B g ks) (C g ks) :=
   .trans (bc_relative g ks) (C_orientation g ks)

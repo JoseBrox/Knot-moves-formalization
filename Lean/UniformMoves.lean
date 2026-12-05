@@ -190,24 +190,25 @@ def printedTail (g : PureBraid) (ks : List Nat) : GWord :=
 set_option maxRecDepth 20000 in
 theorem layers_to_printed (g : PureBraid) (ks : List Nat) :
     Iso (Dlayers g [] ks) (Dprinted g ks) := by
-  -- Keep the finite connector equalities separate from the variable braid.
-  have h₁ : fixed positive Slide.top ++ fixed positive Slide.connector1 =
-      fixed positive outsideB ++ fixed positive rightA := by
-    rw [← fixed_append,← fixed_append,right_connectors.1]
-  have h₂ : fixed positive Slide.middle ++ fixed positive Slide.connector2 ++
-      fixed positive Slide.diagonal ++ fixed positive Slide.connector3 ++ fixed positive Slide.bottom =
-      fixed positive outsideA := by
-    simp only [← fixed_append]
-    rw [right_connectors.2.1]
+  have h₁ := congrArg (fixed positive) right_connectors.1
+  have h₂ := congrArg (fixed positive) right_connectors.2.1
   have h₃ := congrArg (fixed positive) right_connectors.2.2
-  -- Rewrite the two constant subwords before reassociating the exterior.
-  simp only [Dlayers,plug,sweepContext,sweepLocal,Dprinted,rightContext,rightLocal,
-    List.zip, List.flatMap, List.map, List.getD, inst_fixedL, Chunk.render,lit_render,
-    bundle_nil,List.reverse_nil,List.nil_append,List.append_nil, Bool.false_eq_true,
-    ↓reduceIte]
-  -- The exact fixed word identities are definitional after reducing the literal lists.
-  simpa [printedTail,List.append_assoc] using
-    Iso.rotate (fixed positive outsideB) (printedTail g ks) [] [-1]
+  simp only [fixed_append] at h₁ h₂
+  have h₁' (w : GWord) : fixed positive Slide.top ++ (fixed positive Slide.connector1 ++ w) =
+      fixed positive outsideB ++ (fixed positive rightA ++ w) := by
+    simpa [List.append_assoc] using congrArg (fun z => z ++ w) h₁
+  have h₂' (w : GWord) :
+      fixed positive Slide.middle ++ (fixed positive Slide.connector2 ++
+      (fixed positive Slide.diagonal ++ (fixed positive Slide.connector3 ++
+      (fixed positive Slide.bottom ++ w)))) = fixed positive outsideA ++ w := by
+    simpa [List.append_assoc] using congrArg (fun z => z ++ w) h₂
+  have hs : Dlayers g [] ks = ⟨[fixed positive outsideB ++ printedTail g ks],[-1]⟩ := by
+    simp [Dlayers,plug,sweepContext,sweepLocal,Chunk.render,printedTail,List.append_assoc,
+      h₁',h₂',h₃]
+  have ht : Dprinted g ks = ⟨[printedTail g ks ++ fixed positive outsideB],[-1]⟩ := by
+    simp [Dprinted,plug,rightContext,rightLocal,Chunk.render,printedTail,List.append_assoc]
+  rw [hs,ht]
+  exact Iso.rotate _ _ [] [-1]
 
 set_option maxRecDepth 20000 in
 theorem right_plug (g : PureBraid) (ks : List Nat) (k : Nat) :
@@ -229,7 +230,7 @@ theorem one_absorb (s : Bool) (ks : List Nat) (k : Nat) (hk : k ∉ ks) :
     · intro _
       simpa [Context.copies,rightContext,Chunk.copies,lit,hk]
   · exact ⟨rfl,fun h => by contradiction⟩
-  · decide
+  · cases s <;> decide +kernel
   · rfl
   · exact right_equiv s
 

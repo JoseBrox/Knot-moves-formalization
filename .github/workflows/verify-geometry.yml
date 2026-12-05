@@ -35,9 +35,10 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/Surgery.olean KnotGeometry/Surgery.lean 2>&1 | tee "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/SphereFilling.olean KnotGeometry/SphereFilling.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/LinkFilling.olean KnotGeometry/LinkFilling.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
-          lake env lean KnotGeometry/HeightIsotopy.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/HeightIsotopy.olean KnotGeometry/HeightIsotopy.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/FramedFilling.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/AmbientRotation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/PolygonCycle.olean KnotGeometry/PolygonCycle.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -51,7 +52,7 @@ jobs:
                        "boundary_avoids", "filledPush", "restoreMap_injective", "restoredHomeo",
                        "rotationDiffeomorph", "cylinderTwist", "cylinderTwist_joint", "cylinderTwist_start",
                        "cylinderTwist_fixed_axis", "cylinderTwist_fixed_outside", "cylinderTwist_core",
-                       "cylinderTwist_strand"):
+                       "cylinderTwist_strand", "domainHomeo", "vertex_injective"):
               matches = [line for line in report.splitlines()
                          if re.search(r"\." + re.escape(name) + r"\x27", line) and "axioms" in line]
               assert len(matches) == 1, (name, matches)

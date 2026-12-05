@@ -73,7 +73,7 @@ theorem localized_seam (a : Circle → ℝ) (ha : Continuous a) (b : Boundary) :
 theorem asDisk_closedEmbedding : Topology.IsClosedEmbedding asDisk :=
   .of_continuous_injective_isClosedMap
     (continuous_subtype_val.subtype_mk _)
-    (fun _ _ h => Subtype.ext (congrArg Subtype.val h))
+    (fun _ _ h => Subtype.ext (congrArg (fun z : Disk => z.val) h))
     (continuous_subtype_val.subtype_mk _).isClosedMap
 
 /-- The extension is required on the filling disk alone, not on both

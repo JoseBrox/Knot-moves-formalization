@@ -38,9 +38,16 @@ theorem first_rotation_smooth (n : ℤ) :
     ContMDiff BoundaryModel (𝓡 1) ∞ (fun b : Boundary => b.2^n*b.1) := by
   have hc : ContMDiff (𝓡 1) (𝓘(ℝ,ℂ)) ∞ ((↑) : Circle → ℂ) :=
     contMDiff_coe_sphere
+  have hmultiply : ContMDiff ((𝓘(ℝ,ℂ)).prod (𝓘(ℝ,ℂ))) (𝓘(ℝ,ℂ)) ∞
+      (fun z : ℂ × ℂ => z.1*z.2) := by
+    rw [contMDiff_iff]
+    exact ⟨continuous_mul, fun x y => contDiff_mul.contDiffOn⟩
+  have hpair : ContMDiff BoundaryModel ((𝓘(ℝ,ℂ)).prod (𝓘(ℝ,ℂ))) ∞
+      (fun b : Boundary => (((b.2^n : Circle) : ℂ),b.1.val)) :=
+    (hc.comp ((power_smooth n).comp contMDiff_snd)).prodMk (hc.comp contMDiff_fst)
   have h : ContMDiff BoundaryModel (𝓘(ℝ,ℂ)) ∞
       (fun b : Boundary => ((b.2^n : Circle) : ℂ)*b.1.val) :=
-    (hc.comp ((power_smooth n).comp contMDiff_snd)).mul (hc.comp contMDiff_fst)
+    hmultiply.comp hpair
   have hm (b : Boundary) : ((b.2^n : Circle) : ℂ)*b.1.val ∈ Metric.sphere (0 : ℂ) 1 :=
     (b.2^n*b.1).property
   exact h.codRestrict_sphere (n := 1) hm

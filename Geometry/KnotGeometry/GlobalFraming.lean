@@ -195,8 +195,11 @@ def corrected_red {U : Set Torus} (h : ∀ b, meridional b ∉ U)
     have he := c.formula (v,v*u)
     change F (oldRedCut U h (v,v*u)) =
       v^(0:ℤ)*(v*u)^k*unitExp (c.correction (v,v*u)) at he
-    rw [he,zpow_zero,one_mul,mul_zpow,zpow_neg]
-    group
+    rw [he,zpow_zero,one_mul,mul_zpow]
+    calc
+      v^k*u^k*unitExp (c.correction (v,v*u))*v^(-k) =
+          (v^k*v^(-k))*(u^k*unitExp (c.correction (v,v*u))) := by ac_rfl
+      _ = _ := by rw [← zpow_add, add_neg_cancel, zpow_zero, one_mul]
 
 /-- On the surviving black tube the red character has meridian degree
     zero and longitude degree k. The correction changes its integer
@@ -220,8 +223,9 @@ def corrected_black {U : Set Torus} (F : Cut U → Circle) (K : Boundary → Cut
     rw [show (k * -k : ℤ) = -(k*k) by ring, ← unitExp_zpow]
     rw [show c.correction (u,v)-(k : ℝ)*d.correction (u,v) =
         c.correction (u,v)+((-k : ℤ) : ℝ)*d.correction (u,v) by push_cast; ring,
-        unitExp_add,zpow_sub]
-    group
+        unitExp_add]
+    rw [show f-k*k = f + -(k*k) by ring, zpow_add v f (-(k*k))]
+    ac_rfl
 
 abbrev PlusComplement (U : Set Torus) (h : ∀ b, meridional b ∉ U) :=
   Glued (plusCut U (plusAvoid U h)) fillingInclusion

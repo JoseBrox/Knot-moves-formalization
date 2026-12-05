@@ -94,11 +94,21 @@ def reframe (L : FramedTubes X ι) (n : ι → ℤ) : FramedTubes X ι where
 
 theorem reframe_removed (L : FramedTubes X ι) (n : ι → ℤ) :
     (reframe L n).removed = L.removed := by
-  unfold FramedTubes.removed
-  congr 1
-  funext i
-  change (L.tube i ∘ rotation (n i)) '' tubeInterior = L.tube i '' tubeInterior
-  rw [Set.image_comp,rotation_interior]
+  ext x
+  rw [FramedTubes.mem_removed, FramedTubes.mem_removed]
+  constructor
+  · rintro ⟨i,t,ht,he⟩
+    refine ⟨i,rotation (n i) t,?_,he⟩
+    change ‖(rotation (n i) t).1.val‖<1
+    rw [rotation_norm]
+    exact ht
+  · rintro ⟨i,t,ht,he⟩
+    refine ⟨i,(rotation (n i)).symm t,?_,?_⟩
+    · change ‖((rotation (n i)).symm t).1.val‖<1
+      rw [← rotation_norm (n i) ((rotation (n i)).symm t),(rotation (n i)).apply_symm_apply]
+      exact ht
+    · change L.tube i (rotation (n i) ((rotation (n i)).symm t))=x
+      rw [(rotation (n i)).apply_symm_apply,he]
 
 theorem reframe_core (L : FramedTubes X ι) (n : ι → ℤ) (i : ι) (w : Circle) :
     (reframe L n).tube i (zeroDisk,w) = L.tube i (zeroDisk,w) := by
@@ -113,10 +123,6 @@ theorem reframe_attach (L : FramedTubes X ι) (n : ι → ℤ) (i : ι) (v u : C
       L.tube i (asDisk (v^(n i)*u),v) := by
   change L.tube i (rotation (n i) (asDisk u,v)) = _
   congr 1
-  apply Prod.ext
-  · apply Subtype.ext
-    rfl
-  · rfl
 
 /-- Polynomial ambient extension of the integer normal rotation,
     using conjugation for negative powers. -/

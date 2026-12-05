@@ -112,7 +112,8 @@ theorem radial_inverse (a b : ℝ) (ha : 0 < a) (ha' : a < 1)
     calc
       _ = scale b a (warp a b ‖z.val‖)*(scale a b ‖z.val‖*‖z.val‖) := by ring
       _ = _ := by rw [h₁,h₂,one_mul]
-  unfold radialMap
+  change (scale b a ‖radialMap a b z.val‖ : ℂ)*
+    ((scale a b ‖z.val‖ : ℂ)*z.val)=z.val
   rw [hn,← mul_assoc,← Complex.ofReal_mul,hprod]
   simp
 
@@ -205,7 +206,7 @@ theorem extend_core (a : ℝ) (ha : 0<a) (ha' : a<1) (c : Circle → ℂ)
   rw [scale_small ha ha' hr]
   have h : a*‖c x.2‖/a = ‖c x.2‖ := by field_simp [ha.ne']
   rw [h]
-  field_simp [Complex.ofReal_ne_zero.mpr (norm_pos_iff.mpr (hn x.2)).ne']
+  field_simp [Complex.ofReal_ne_zero.mpr (norm_pos_iff.mpr (hn x.2)).ne'] <;> ring
 
 theorem scale_boundary {a b : ℝ} (ha : 0<a) (ha' : a<1) :
     scale a b 1 = 1 := by
@@ -261,12 +262,12 @@ theorem circleFactor_value (t : Time) (s : ℝ) (h : s ∈ Ico (0:ℝ) 4) :
   exact AddCircle.liftIco_zero_coe_apply h
 
 theorem continuous_circleFactor (t : Time) : Continuous (circleFactor t) := by
-  unfold circleFactor
-  apply Continuous.comp _ meridianParam.symm.continuous
-  apply AddCircle.liftIco_zero_continuous
-  · rw [homFactor_left _ (by norm_num : (1:ℝ)+0≤1),
-      homFactor_right _ (by norm_num : (5:ℝ)≤1+4)]
-  · exact ((homFactor_continuous t.val).comp (continuous_const.add continuous_id)).continuousOn
+  have hc : Continuous (AddCircle.liftIco (4:ℝ) 0 (fun s => homFactor t.val (1+s))) := by
+    apply AddCircle.liftIco_zero_continuous
+    · rw [homFactor_left _ (by norm_num : (1:ℝ)+0≤1),
+        homFactor_right _ (by norm_num : (5:ℝ)≤1+4)]
+    · exact ((homFactor_continuous t.val).comp (continuous_const.add continuous_id)).continuousOn
+  exact hc.comp meridianParam.symm.continuous
 
 theorem circleFactor_nonzero (t : Time) (w : Circle) : circleFactor t w ≠ 0 := by
   obtain ⟨s,hs,he⟩ := AddCircle.eq_coe_Ico (meridianParam.symm w)

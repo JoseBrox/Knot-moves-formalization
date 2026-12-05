@@ -30,7 +30,7 @@ jobs:
         working-directory: Geometry
         run: |
           lake update
-          lake build DiagramCore KnotGeometry.StraightenedRegions
+          lake build DiagramCore KnotGeometry.StraightenedRegions KnotGeometry.Figure2Realizations
       - name: Check geometry and axioms
         working-directory: Geometry
         shell: bash

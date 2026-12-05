@@ -50,7 +50,8 @@ theorem tent_upper {a z : ℝ} (ha : 0 < a) (ha' : a < 1)
   have hc : (1-z)/(1-a) ≤ z/a := by
     apply (div_le_div_iff₀ (sub_pos.mpr ha') ha).2
     nlinarith
-  simp [tent,min_eq_right hc,max_eq_right (div_nonneg (by linarith) (by linarith))]
+  have hn : 0 ≤ (1-z)/(1-a) := div_nonneg (sub_nonneg.mpr hz') (sub_nonneg.mpr ha'.le)
+  simp [tent,min_eq_right hc,max_eq_right hn]
 
 theorem warp_below {a b z : ℝ} (ha : 0 < a) (hz : z ≤ 0) :
     warp a b z = z := by simp [warp,tent_below ha hz]
@@ -93,7 +94,7 @@ theorem warp_inverse {a b : ℝ} (ha : 0 < a) (ha' : a < 1)
         b/a*z ≤ b/a*a := mul_le_mul_of_nonneg_left hza (div_nonneg hb.le ha.le)
         _ = b := by field_simp [ha.ne']
     rw [warp_lower hb hb' hy₀ hy₁]
-    field_simp [ha.ne',hb.ne']
+    field_simp [ha.ne',hb.ne'] <;> ring
   · have haz : a ≤ z := le_of_lt (lt_of_not_ge hza)
     have hda : 0 < 1-a := sub_pos.mpr ha'
     have hdb : 0 < 1-b := sub_pos.mpr hb'
@@ -150,7 +151,8 @@ theorem vertical_fixed (a b : Plane → ℝ) (ha : Continuous a) (hb : Continuou
     (hₐ : ∀ p, 0 < a p ∧ a p < 1) (hᵦ : ∀ p, 0 < b p ∧ b p < 1)
     (p : Plane) (z : ℝ) (hz : z ≤ 0 ∨ 1 ≤ z) :
     vertical a b ha hb hₐ hᵦ (p,z) = (p,z) := by
-  apply Prod.ext rfl
+  change (p,warp (a p) (b p) z) = (p,z)
+  refine Prod.ext rfl ?_
   rcases hz with h | h
   · exact warp_below (hₐ p).1 h
   · exact warp_above (hₐ p).2 h

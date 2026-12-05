@@ -290,7 +290,7 @@ theorem vertex_open_patch {F : Data} (h : Join E F)
     · right
       have ha := mul_pos (sub_pos.mpr (lt_of_not_ge hside)) (E.den_pos _ (hVs hq))
       have hb : 0<r.1 := by
-        apply pos_of_mul_pos_right (show 0<r.1*F.den r.2.1 by linarith)
+        apply pos_of_mul_pos_left (show 0<r.1*F.den r.2.1 by linarith)
           (F.den_pos _ (hWs hr)).le
       exact ⟨r,⟨hb.le,hr.1.le,hr.2⟩,hr'⟩
 

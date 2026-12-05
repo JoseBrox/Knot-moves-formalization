@@ -53,3 +53,4 @@ import KnotGeometry.PuncturedGridDegree
 import KnotGeometry.QuaternionMeridian
 import KnotGeometry.QuaternionMeridianFamily
 import KnotGeometry.QuaternionFarField
+import KnotGeometry.SmoothFillingTransitions

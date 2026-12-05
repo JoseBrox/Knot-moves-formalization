@@ -331,3 +331,5 @@ The published paper is linked rather than copied: [author's preprint, Figure 2 (
 | `.github/workflows/` | Automated verification, when enabled |
 
 The project deliberately separates the original geometric statement, its human transcription, the combinatorial certificate, and the formal semantic bridge. See the [status ledger](results/STATUS.md) before citing any result.
+
+[SmoothFillingTransitions.lean](Geometry/KnotGeometry/SmoothFillingTransitions.lean) proves smooth polar overlap maps and both inverse extensions for the actual independently defined signed seam and both solid-torus interiors. For every integer (n), the actual interior rotation is the restriction of a smooth diffeomorphism of `ℂ × Circle`, and the earlier signed seam identity applies. Its 17 declarations passed [47567442095](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47567442095) at `675d328` (job 145822308567); all reports contain only the allowed axioms. The independently defined full quotient atlas must still be assembled from these charts; arbitrary exterior/multi-component and smooth PL realization comparisons remain open.

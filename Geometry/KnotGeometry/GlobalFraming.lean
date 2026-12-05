@@ -16,51 +16,62 @@ noncomputable section
 namespace KnotGeometry.GlobalFraming
 open Set FramingCoordinates FramingWinding
 
+abbrev unitExp (a : ℝ) : Circle := Circle.exp a
+
+theorem unitExp_add (a b : ℝ) : unitExp (a+b) = unitExp a * unitExp b :=
+  Circle.exp_add a b
+
+theorem unitExp_zpow (a : ℝ) (n : ℤ) : unitExp ((n : ℝ)*a) = unitExp a ^ n :=
+  exp_zpow a n
+
+theorem unitExp_continuous : Continuous unitExp := Circle.exp.continuous
+
 /-- Two integer angular degrees, with a continuous real correction. -/
 structure BoundaryCharacter (F : Boundary → Circle) (a b : ℤ) where
   correction : Boundary → ℝ
   continuous_correction : Continuous correction
-  formula : ∀ x : Boundary, F x = x.1^a*x.2^b*Circle.exp (correction x)
+  formula : ∀ x : Boundary, F x = x.1^a*x.2^b*unitExp (correction x)
 
-theorem slope_continuous (p q : ℤ) : Continuous (slope p q) :=
+theorem slope_continuous (p q : ℤ) : Continuous (FramingCoordinates.slope p q) :=
   (Circle.exp.continuous.comp (by fun_prop : Continuous (fun t : ℝ => (p : ℝ)*(2*Real.pi*t)))).prodMk
     (Circle.exp.continuous.comp (by fun_prop : Continuous (fun t : ℝ => (q : ℝ)*(2*Real.pi*t))))
 
-theorem slope_endpoints (p q : ℤ) : slope p q 0 = slope p q 1 := by
+theorem slope_endpoints (p q : ℤ) : FramingCoordinates.slope p q 0 = FramingCoordinates.slope p q 1 := by
   apply Prod.ext
-  · simp [slope,Circle.exp_int_mul_two_pi]
-  · simp [slope,Circle.exp_int_mul_two_pi]
+  · simp [FramingCoordinates.slope,Circle.exp_int_mul_two_pi]
+  · simp [FramingCoordinates.slope,Circle.exp_int_mul_two_pi]
 
 theorem slope_powers (a b p q : ℤ) (t : ℝ) :
-    (slope p q t).1^a*(slope p q t).2^b =
-      Circle.exp (((a*p+b*q : ℤ) : ℝ)*(2*Real.pi*t)) := by
+    (FramingCoordinates.slope p q t).1^a*(FramingCoordinates.slope p q t).2^b =
+      unitExp (((a*p+b*q : ℤ) : ℝ)*(2*Real.pi*t)) := by
   change (Circle.exp ((p : ℝ)*(2*Real.pi*t)))^a*
-    (Circle.exp ((q : ℝ)*(2*Real.pi*t)))^b = _
+    (Circle.exp ((q : ℝ)*(2*Real.pi*t)))^b = Circle.exp (((a*p+b*q : ℤ) : ℝ)*(2*Real.pi*t))
   rw [← exp_zpow,← exp_zpow,← Circle.exp_add]
   congr 1
   push_cast
   ring
 
-/-- The character evaluated on a genuine slope loop has an explicit
+/-- The character evaluated on a genuine FramingCoordinates.slope loop has an explicit
     continuous argument lift. -/
 def slopeLift {F : Boundary → Circle} {a b : ℤ}
     (c : BoundaryCharacter F a b) (p q : ℤ) :
-    AngleLift (fun t => F (slope p q t)) where
-  angle := fun t => (((a*p+b*q : ℤ) : ℝ)*(2*Real.pi*t)) + c.correction (slope p q t)
+    AngleLift (fun t => F (FramingCoordinates.slope p q t)) where
+  angle := fun t => (((a*p+b*q : ℤ) : ℝ)*(2*Real.pi*t)) + c.correction (FramingCoordinates.slope p q t)
   continuous_angle := by
     apply Continuous.continuousOn
     exact (by fun_prop : Continuous (fun t : ℝ => (((a*p+b*q : ℤ) : ℝ)*(2*Real.pi*t)))).add
       (c.continuous_correction.comp (slope_continuous p q))
   covers := by
     intro t ht
-    rw [Circle.exp_add,c.formula,slope_powers]
+    change unitExp ((((a*p+b*q : ℤ) : ℝ)*(2*Real.pi*t)) + c.correction (FramingCoordinates.slope p q t)) = _
+    rw [unitExp_add,c.formula,slope_powers]
 
 theorem slope_degree {F : Boundary → Circle} {a b : ℤ}
     (c : BoundaryCharacter F a b) (p q : ℤ) :
     increment (slopeLift c p q) = ((a*p+b*q : ℤ) : ℝ) := by
   unfold increment
-  change ((((a*p+b*q : ℤ) : ℝ)*(2*Real.pi*1)) + c.correction (slope p q 1) -
-      ((((a*p+b*q : ℤ) : ℝ)*(2*Real.pi*0)) + c.correction (slope p q 0))) /
+  change ((((a*p+b*q : ℤ) : ℝ)*(2*Real.pi*1)) + c.correction (FramingCoordinates.slope p q 1) -
+      ((((a*p+b*q : ℤ) : ℝ)*(2*Real.pi*0)) + c.correction (FramingCoordinates.slope p q 0))) /
       (2*Real.pi) = _
   rw [slope_endpoints p q]
   field_simp [Real.pi_ne_zero]
@@ -68,7 +79,7 @@ theorem slope_degree {F : Boundary → Circle} {a b : ℤ}
 
 theorem slope_degree_any {F : Boundary → Circle} {a b : ℤ}
     (c : BoundaryCharacter F a b) (p q : ℤ)
-    (l : AngleLift (fun t => F (slope p q t))) :
+    (l : AngleLift (fun t => F (FramingCoordinates.slope p q t))) :
     increment l = ((a*p+b*q : ℤ) : ℝ) :=
   (increment_unique l (slopeLift c p q)).trans (slope_degree c p q)
 
@@ -93,7 +104,7 @@ theorem fillingInclusion_continuous : Continuous fillingInclusion := by
 
 theorem fillingInclusion_injective : Function.Injective fillingInclusion := by
   intro a b h
-  exact Prod.ext (Subtype.ext (congrArg (fun x : Torus => x.1.val) h)) (congrArg Prod.snd h)
+  exact Prod.ext (Subtype.ext (congrArg (fun x : Torus => x.1.val) h)) (congrArg (fun x : Torus => x.2) h)
 
 theorem fillingInclusion_closedEmbedding : Topology.IsClosedEmbedding fillingInclusion :=
   .of_continuous_injective_isClosedMap fillingInclusion_continuous fillingInclusion_injective
@@ -113,11 +124,11 @@ theorem extend_zero_meridian {F : Boundary → Circle} {k : ℤ}
     (c : BoundaryCharacter F 0 k) :
     ∃ G : Torus → Circle, Continuous G ∧ ∀ x, G (fillingInclusion x) = F x := by
   obtain ⟨b,hb,hb'⟩ := extend_phase c.correction c.continuous_correction
-  refine ⟨fun x => x.2^k*Circle.exp (b x),?_,?_⟩
-  · exact (continuous_snd.zpow k).mul (Circle.exp.continuous.comp hb)
+  refine ⟨fun x => x.2^k*unitExp (b x),?_,?_⟩
+  · exact (continuous_snd.zpow k).mul (unitExp_continuous.comp hb)
   · intro x
+    change x.2^k*unitExp (b (fillingInclusion x)) = F x
     rw [hb',c.formula,zpow_zero,one_mul]
-    rfl
 
 section GlueCharacter
 variable {E V B : Type*} [TopologicalSpace E] [TopologicalSpace V]
@@ -179,11 +190,11 @@ def corrected_red {U : Set Torus} (h : ∀ b, meridional b ∉ U)
   formula := by
     rintro ⟨v,u⟩
     change F (plusCut U (plusAvoid U h) (v,u))*v^(-k) =
-      v^(0:ℤ)*u^k*Circle.exp (c.correction (v,v*u))
+      v^(0:ℤ)*u^k*unitExp (c.correction (v,v*u))
     rw [plusCut_as_old]
     have he := c.formula (v,v*u)
     change F (oldRedCut U h (v,v*u)) =
-      v^(0:ℤ)*(v*u)^k*Circle.exp (c.correction (v,v*u)) at he
+      v^(0:ℤ)*(v*u)^k*unitExp (c.correction (v,v*u)) at he
     rw [he,zpow_zero,one_mul,mul_zpow,zpow_neg]
     group
 
@@ -201,15 +212,15 @@ def corrected_black {U : Set Torus} (F : Cut U → Circle) (K : Boundary → Cut
     rintro ⟨u,v⟩
     have hc := c.formula (u,v)
     have hd := d.formula (u,v)
-    change F (K (u,v)) = u^(1:ℤ)*v^f*Circle.exp (c.correction (u,v)) at hc
-    change redAngle (K (u,v)) = u^(0:ℤ)*v^k*Circle.exp (d.correction (u,v)) at hd
+    change F (K (u,v)) = u^(1:ℤ)*v^f*unitExp (c.correction (u,v)) at hc
+    change redAngle (K (u,v)) = u^(0:ℤ)*v^k*unitExp (d.correction (u,v)) at hd
     change F (K (u,v))*(redAngle (K (u,v)))^(-k) =
-      u^(1:ℤ)*v^(f-k*k)*Circle.exp (c.correction (u,v)-(k : ℝ)*d.correction (u,v))
+      u^(1:ℤ)*v^(f-k*k)*unitExp (c.correction (u,v)-(k : ℝ)*d.correction (u,v))
     rw [hc,hd,zpow_zero,one_mul,mul_zpow,← zpow_mul]
-    rw [show (k * -k : ℤ) = -(k*k) by ring, ← exp_zpow]
+    rw [show (k * -k : ℤ) = -(k*k) by ring, ← unitExp_zpow]
     rw [show c.correction (u,v)-(k : ℝ)*d.correction (u,v) =
         c.correction (u,v)+((-k : ℤ) : ℝ)*d.correction (u,v) by push_cast; ring,
-        Circle.exp_add,zpow_sub]
+        unitExp_add,zpow_sub]
     group
 
 abbrev PlusComplement (U : Set Torus) (h : ∀ b, meridional b ∉ U) :=

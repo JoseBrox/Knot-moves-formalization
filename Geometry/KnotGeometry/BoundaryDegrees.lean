@@ -14,6 +14,7 @@ noncomputable section
 namespace KnotGeometry.BoundaryDegrees
 open Set GlobalFraming FramingWinding FramingCoordinates
 open TubeBoundaryCharacter
+set_option maxHeartbeats 4000000
 
 def startI : I := ⟨0,by norm_num⟩
 def endI : I := ⟨1,by norm_num⟩
@@ -244,13 +245,15 @@ theorem character_exists (F : Boundary → Circle) (hF : Continuous F) :
       (continuous_subtype_val.comp continuous_fst))).add
       (continuous_const.mul (continuous_const.mul (continuous_subtype_val.comp continuous_snd)))
   have h₁ (s : I) : g (startI,s)=g (endI,s) := by
-    dsimp [g,startI,endI]
+    change a (startI,s)-((p:ℝ)*(2*Real.pi*0)+(q:ℝ)*(2*Real.pi*s.val)) =
+      a (endI,s)-((p:ℝ)*(2*Real.pi*1)+(q:ℝ)*(2*Real.pi*s.val))
     have h := hp s
-    linarith
+    linear_combination -h
   have h₂ (s : I) : g (s,startI)=g (s,endI) := by
-    dsimp [g,startI,endI]
+    change a (s,startI)-((p:ℝ)*(2*Real.pi*s.val)+(q:ℝ)*(2*Real.pi*0)) =
+      a (s,endI)-((p:ℝ)*(2*Real.pi*s.val)+(q:ℝ)*(2*Real.pi*1))
     have h := hq s
-    linarith
+    linear_combination -h
   obtain ⟨b,hb,hb'⟩ := square_descend g hg h₁ h₂
   refine ⟨p,q,⟨⟨b,hb,?_⟩⟩⟩
   intro w
@@ -282,7 +285,7 @@ theorem shear_character {F : Boundary → Circle} {p q : ℤ}
     rw [A.formula]
     change (v^n*u)^p*v^q*unitExp (A.correction (v^n*u,v))=_
     rw [mul_zpow,← zpow_mul,zpow_add]
-    ac_rfl
+    simp only [mul_assoc,mul_left_comm,mul_comm]
 
 /-- Given any genuine normalized meridian character, the unique
 zero-longitudinal-degree integral reframe exists. The frame change

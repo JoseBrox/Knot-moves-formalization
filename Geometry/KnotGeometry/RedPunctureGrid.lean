@@ -11,7 +11,8 @@ of the punctures are a separate step. -/
 noncomputable section
 namespace KnotGeometry.RedPunctureGrid
 open Set PolygonCycle PolygonRealization GraphDisks PanelDisks Figure2Realizations
-open GraphMeridian (blackIndex BlackDomain) QuaternionCharacter
+open GraphMeridian (blackIndex BlackDomain)
+open QuaternionCharacter
 open PuncturedGridDegree BoundaryDegree
 
 abbrev P : Polygon := panelC.get blackIndex
@@ -43,7 +44,7 @@ theorem root_parameters (i : Edge P.n) (t : Time)
     (h : onDisk gridC (polygonMap P (sample i t))) :
     (i.val=58 ∧ t.val=2/5) ∨ (i.val=33 ∧ t.val=1/2) ∨
       (i.val=67 ∧ t.val=1/3) := by
-  have he := (panelC_intersections ⟨blackIndex,i⟩ (by decide) t).mp h
+  have he := (panelC_intersections ⟨blackIndex,i⟩ (by change blackIndex.val ≠ 1; decide) t).mp h
   obtain ⟨a,ha,ht⟩ := he
   change a∈expectedC 0 i.val at ha
   by_cases h0 : i.val=33
@@ -70,7 +71,7 @@ theorem disk_intersections (p : R2) (hp : inRectangle p)
   obtain ⟨i,t,ht,rfl⟩ := halfOpen q
   have hon : onDisk gridC (polygonMap P (sample i t)) := by rw [hq]; exact graphPoint_onDisk p hp
   have hproj := congrArg projection hq
-  change projection (segment (P.at i) (P.at (next i)) t)=p at hproj
+  change projection (PolygonRealization.segment (P.at i) (P.at (next i)) t)=p at hproj
   rcases root_parameters i t hon with ⟨hi,ht'⟩|⟨hi,ht'⟩|⟨hi,ht'⟩
   · have hi' : i=(⟨58,by decide⟩ : Edge P.n) := Fin.ext hi
     subst i
@@ -78,21 +79,21 @@ theorem disk_intersections (p : R2) (hp : inRectangle p)
       show P.at (next ⟨58,by decide⟩)=(⟨40,120,-1,-29,false⟩ : V) from rfl] at hproj
     left
     rw [← hproj]
-    apply Prod.ext <;> norm_num [projection,segment,lerp,ht',puncture]
+    apply Prod.ext <;> norm_num [projection,PolygonRealization.segment,lerp,ht',puncture]
   · have hi' : i=(⟨33,by decide⟩ : Edge P.n) := Fin.ext hi
     subst i
     rw [show P.at ⟨33,by decide⟩=(⟨60,110,0,0,false⟩ : V) from rfl,
       show P.at (next ⟨33,by decide⟩)=(⟨50,110,0,0,false⟩ : V) from rfl] at hproj
     right; left
     rw [← hproj]
-    apply Prod.ext <;> norm_num [projection,segment,lerp,ht',puncture]
+    apply Prod.ext <;> norm_num [projection,PolygonRealization.segment,lerp,ht',puncture]
   · have hi' : i=(⟨67,by decide⟩ : Edge P.n) := Fin.ext hi
     subst i
     rw [show P.at ⟨67,by decide⟩=(⟨70,110,0,0,false⟩ : V) from rfl,
       show P.at (next ⟨67,by decide⟩)=(⟨80,110,1,27,true⟩ : V) from rfl] at hproj
     right; right
     rw [← hproj]
-    apply Prod.ext <;> norm_num [projection,segment,lerp,ht',puncture]
+    apply Prod.ext <;> norm_num [projection,PolygonRealization.segment,lerp,ht',puncture]
 
 def xCut (i : ℕ) : ℝ := if i=0 then 30 else if i=1 then 45 else if i=2 then 65 else 80
 def yCut (j : ℕ) : ℝ := if j=0 then 100 else 120

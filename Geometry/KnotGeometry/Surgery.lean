@@ -21,7 +21,8 @@ abbrev Circle := ↥(Metric.sphere (0 : ℂ) 1)
 abbrev Torus := Disk × Circle
 
 theorem diskNorm (x : Disk) : ‖(x : ℂ)‖ ≤ 1 := by
-  simpa [Metric.mem_closedBall, dist_zero_right] using x.property
+  have h : dist (x : ℂ) 0 ≤ 1 := x.property
+  simpa only [dist_zero_right] using h
 
 theorem circleNorm (x : Circle) : ‖(x : ℂ)‖ = 1 := by
   simpa [Metric.mem_sphere, dist_zero_right] using x.property

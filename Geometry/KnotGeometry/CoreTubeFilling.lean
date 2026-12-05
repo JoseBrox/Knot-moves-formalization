@@ -54,7 +54,8 @@ theorem coreMap_injective (r : ℝ) (hr : 0<r) (hr' : r<1) :
     Function.Injective (coreMap r hr hr') := by
   intro x y he
   have h1 : scaledDisk r hr hr' x.1=scaledDisk r hr hr' y.1 := congrArg (fun z : Torus => z.1) he
-  have h2 : x.2=y.2 := congrArg (fun z : Torus => z.2) he
+  have h2 := congrArg (fun z : Torus => z.2) he
+  change x.2=y.2 at h2
   exact Prod.ext (scaledDisk_injective r hr hr' h1) h2
 
 theorem coreMap_image (r : ℝ) (hr : 0<r) (hr' : r<1) :
@@ -251,9 +252,9 @@ def parallelFilled : Filled (parallelTube r hr hr' H) ≃ₜ Torus :=
 def parallelOuterClass (b : Boundary) : Filled (parallelTube r hr hr' H) :=
   filledPush (coreTube r hr hr') (baseChange H).symm (outerClass r hr hr' b)
 
+include hH in
 /-- A disk change fixing the outer circle preserves the outer
 boundary point represented by the exterior class. -/
-include hH in
 theorem parallelOuter_point (b : Boundary) :
     ∃ x : Exterior (parallelTube r hr hr' H), x.val=fillingInclusion b ∧
       parallelOuterClass r hr hr' H b=Quot.mk _ (.inl x) := by

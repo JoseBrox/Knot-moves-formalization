@@ -46,3 +46,4 @@ import KnotGeometry.BlackSourceTube
 import KnotGeometry.BoundaryDegree
 import KnotGeometry.QuaternionCharacter
 import KnotGeometry.CoreTubeFilling
+import KnotGeometry.ActualFillingCollar

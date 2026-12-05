@@ -89,21 +89,21 @@ theorem mixed_zero [DecidableEq α] (u v : List (Visit α))
 def mapVisit (f : α → β) (x : Visit α) : Visit β := ⟨f x.name,x.over,x.positive⟩
 
 theorem pair_map [DecidableEq α] [DecidableEq β] (f : α → β)
-    (hf : Function.Injective f) (x y : Visit α) :
+    (hf : ∀ ⦃x y⦄, f x = f y → x = y) (x y : Visit α) :
     pairValue (mapVisit f x) (mapVisit f y) = pairValue x y := by
   have he : f x.name = f y.name ↔ x.name = y.name :=
     ⟨hf,fun h => congrArg f h⟩
   simp [pairValue,mapVisit,he]
 
 theorem row_map [DecidableEq α] [DecidableEq β] (f : α → β)
-    (hf : Function.Injective f) (x : Visit α) (v : List (Visit α)) :
+    (hf : ∀ ⦃x y⦄, f x = f y → x = y) (x : Visit α) (v : List (Visit α)) :
     row (mapVisit f x) (v.map (mapVisit f)) = row x v := by
   induction v with
   | nil => rfl
   | cons y ys ih => simp [row,pair_map f hf,ih]
 
 theorem mixed_map [DecidableEq α] [DecidableEq β] (f : α → β)
-    (hf : Function.Injective f) (u v : List (Visit α)) :
+    (hf : ∀ ⦃x y⦄, f x = f y → x = y) (u v : List (Visit α)) :
     mixed (u.map (mapVisit f)) (v.map (mapVisit f)) = mixed u v := by
   induction u with
   | nil => rfl
@@ -273,8 +273,9 @@ def DiskModel.orient (d : DiskModel) (out : Relative.Diagram) : Relative.Diagram
   ⟨tagged.map (fun (w,b) => if b then w.reverse else w),[],p⟩
 
 def DiskModel.after (d : DiskModel) (ctx : Context) : Context :=
-  {ctx with f := FramedLinks.blowDownFraming ctx.f
-    (FramedLinks.linking d.positive d.source.arcs.flatten d.red), fs := []}
+  {ctx with
+    f := FramedLinks.blowDownFraming ctx.f (FramedLinks.linking d.positive d.source.arcs.flatten d.red)
+    fs := []}
 
 /-- The syntactic surgery chain: each surgery has a finite local
     template or an explicit calculated disk twist. The actual

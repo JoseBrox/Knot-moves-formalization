@@ -134,9 +134,10 @@ def pairPhase (a b : ℝ → ℂ) (h : ∀ t, a t ≠ b t) (t : ℝ) : Circle :=
 theorem turn_pairPhase (n : ℤ) (a b : ℝ → ℂ) (h : ∀ t, a t ≠ b t) (t : ℝ) :
     pairPhase (turned n a) (turned n b) (turned_distinct n a b h) t =
       turnUnit n t * pairPhase a b h t := by
-  unfold pairPhase
-  rw [turn_difference]
-  exact phase_mul _ _ (sub_ne_zero.mpr (h t))
+  apply Subtype.ext
+  change (turned n a t - turned n b t) / (‖turned n a t - turned n b t‖ : ℂ) =
+    (turnUnit n t).val * ((a t - b t) / (‖a t - b t‖ : ℂ))
+  rw [turn_difference,norm_mul,circleNorm,one_mul,mul_div_assoc]
 
 /-- The angle lift of the actual difference vector gains the explicit
     full turn, not an asserted numerical framing label. -/

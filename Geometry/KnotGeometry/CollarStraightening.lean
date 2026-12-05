@@ -90,7 +90,11 @@ def xStraight (l u k r b d : ℝ) (h : l < u)
   (xChart l u h).trans
     ((vertical (center b d k r) (fun _ => b) (center_continuous _ _ _ _)
       continuous_const (center_bounds _ _ _ _ hb hb')
-      (by intro; have ha : 0 ≤ |d|/10 := by positivity; constructor <;> linarith)).trans
+      (by
+        intro p
+        have ha : 0 ≤ |d|/10 := by positivity
+        change 0 < b ∧ b < 1
+        constructor <;> linarith)).trans
         (xChart l u h).symm)
 
 theorem xStraight_value (l u k r b d : ℝ) (h : l < u)
@@ -164,11 +168,11 @@ theorem yStraight_fixed (l u k r b d : ℝ) (h : l < u)
 /-- Lateral rectangles are [20,40]×[80,210] (A) and
     [30,80]×[100,120] (C). The supports of the five warps fit
     strictly inside the respective rectangles except at fixed edges. -/
-def ax : R3 ≃ₜ R3 := xStraight 20 40 200 10 (1/2) (1/4) (by norm_num) (by norm_num) (by norm_num)
-def ay : R3 ≃ₜ R3 := yStraight 90 100 30 10 (13/23) (24/23) (by norm_num) (by norm_num) (by norm_num)
-def cx₁ : R3 ≃ₜ R3 := xStraight 50 60 110 10 (1/2) (-1/2) (by norm_num) (by norm_num) (by norm_num)
-def cx₂ : R3 ≃ₜ R3 := xStraight 70 80 110 10 (1/3) (1/3) (by norm_num) (by norm_num) (by norm_num)
-def cy : R3 ≃ₜ R3 := yStraight 100 120 40 5 (2/5) (-1/5) (by norm_num) (by norm_num) (by norm_num)
+def ax : R3 ≃ₜ R3 := xStraight 20 40 200 10 (1/2) (1/4) (by norm_num) (by rw [abs_of_nonneg (by norm_num : 0 ≤ (1/4 : ℝ))]; norm_num) (by rw [abs_of_nonneg (by norm_num : 0 ≤ (1/4 : ℝ))]; norm_num)
+def ay : R3 ≃ₜ R3 := yStraight 90 100 30 10 (13/23) (24/23) (by norm_num) (by rw [abs_of_nonneg (by norm_num : 0 ≤ (24/23 : ℝ))]; norm_num) (by rw [abs_of_nonneg (by norm_num : 0 ≤ (24/23 : ℝ))]; norm_num)
+def cx₁ : R3 ≃ₜ R3 := xStraight 50 60 110 10 (1/2) (-1/2) (by norm_num) (by rw [abs_of_nonpos (by norm_num : (-1/2 : ℝ) ≤ 0)]; norm_num) (by rw [abs_of_nonpos (by norm_num : (-1/2 : ℝ) ≤ 0)]; norm_num)
+def cx₂ : R3 ≃ₜ R3 := xStraight 70 80 110 10 (1/3) (1/3) (by norm_num) (by rw [abs_of_nonneg (by norm_num : 0 ≤ (1/3 : ℝ))]; norm_num) (by rw [abs_of_nonneg (by norm_num : 0 ≤ (1/3 : ℝ))]; norm_num)
+def cy : R3 ≃ₜ R3 := yStraight 100 120 40 5 (2/5) (-1/5) (by norm_num) (by rw [abs_of_nonpos (by norm_num : (-1/5 : ℝ) ≤ 0)]; norm_num) (by rw [abs_of_nonpos (by norm_num : (-1/5 : ℝ) ≤ 0)]; norm_num)
 
 def straightA : R3 ≃ₜ R3 := ax.trans ay
 def straightC : R3 ≃ₜ R3 := cx₁.trans (cx₂.trans cy)

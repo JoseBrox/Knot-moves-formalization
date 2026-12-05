@@ -232,7 +232,7 @@ def bad : Set (ℝ × (Samples P × Samples P)) :=
 
 theorem bad_closed : IsClosed (bad D) := by
   let A : Set (Edge P.n × Edge P.n) := {ij | distant ij.1 ij.2}
-  have hA : IsClosed A := isClosed_discrete
+  have hA : IsClosed A := isClosed_discrete A
   have hp : Continuous (fun x : ℝ × (Samples P × Samples P) =>
       (x.2.1.1.1,x.2.2.1.1)) :=
     (continuous_fst.comp (continuous_fst.comp continuous_snd.fst)).prodMk

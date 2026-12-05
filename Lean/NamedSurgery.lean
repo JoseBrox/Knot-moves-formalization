@@ -167,7 +167,7 @@ theorem mixed_block_bundle (g : PureBraid) (k i j : Nat) (ks : List Nat)
   obtain ⟨l,hl,b,hb⟩ := bundle_support g ks j y hy
   rw [ha,hb]
   intro h
-  exact hk ((Name.block.inj h).1 ▸ hl)
+  exact hk ((Name.block.inj h).1.symm ▸ hl)
 
 theorem mixed_bundle_block (g : PureBraid) (k i j : Nat) (ks : List Nat)
     (hk : k ∉ ks) : mixed (bundle g ks i) (blockWord g k j) = 0 := by

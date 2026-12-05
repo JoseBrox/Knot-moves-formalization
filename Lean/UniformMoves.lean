@@ -203,10 +203,10 @@ theorem layers_to_printed (g : PureBraid) (ks : List Nat) :
       (fixed positive Slide.bottom ++ w)))) = fixed positive outsideA ++ w := by
     simpa [List.append_assoc] using congrArg (fun z => z ++ w) h₂
   have hs : Dlayers g [] ks = ⟨[fixed positive outsideB ++ printedTail g ks],[-1]⟩ := by
-    simp [Dlayers,plug,sweepContext,sweepLocal,Chunk.render,printedTail,List.append_assoc,
+    simp [Dlayers,plug,sweepContext,sweepLocal,Chunk.render,lit,printedTail,List.append_assoc,
       h₁',h₂',h₃]
   have ht : Dprinted g ks = ⟨[printedTail g ks ++ fixed positive outsideB],[-1]⟩ := by
-    simp [Dprinted,plug,rightContext,rightLocal,Chunk.render,printedTail,List.append_assoc]
+    simp [Dprinted,plug,rightContext,rightLocal,Chunk.render,lit,printedTail,List.append_assoc]
   rw [hs,ht]
   exact Iso.rotate _ _ [] [-1]
 

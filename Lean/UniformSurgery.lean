@@ -57,8 +57,7 @@ theorem bridge_mixed_zero (s : Bool) (n : Nat) :
   have h₂ := bundle_mixed_zero s n
   simp only [fixed_append,mixed_append_left,mixed_append_right] at h₁
   simp only [mixed_append_right] at h₂
-  simp [render,upperChunks,lowerChunks,Chunk.render]
-  omega
+  simp [render,upperChunks,lowerChunks,Chunk.render] <;> omega
 
 theorem b_raw :
     Isotopy.bRaw = ⟨[upperPost++lowerPre,lowerMid,lowerPost++upperPre],[redB],positiveB⟩ := by

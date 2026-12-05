@@ -20,7 +20,7 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 | --- | --- |
 | Final panel D, m = 0 | **Lean verified: combinatorial unknot reduction** (candidate transcription) |
 | Final panel D, arbitrary integer m | **Lean verified: uniform combinatorial unknot reduction** (candidate transcription) |
-| C → D: +1 blow-down | **Lean verified: red visit pattern and framing change 0→−1** at m=0; geometric twist / knot equivalence open |
+| C → D: +1 blow-down | **Exact computational certificate:** PL disk-twist projection; 7 relative moves to D with the old box location; 12 R3 per sign to slide the box; new Lean kernel audit pending; Kirby semantics open |
 | B → C: isotopy | Both candidate words transcribed; planar, with matching linking matrices; isotopy certificate open |
 | A → B: interior surgery / cancellation | **Lean verified: local word reconnection for arbitrary twist-slot words**; zero-twist framed word output checked; geometric cancellation open |
 | Geometric interpretation and boundary diffeomorphism | Open |
@@ -33,6 +33,7 @@ The whole picture is **not yet formalized**, even for m = 0. The verified unifor
 - [Master proof plan](docs/PLAN.md) — scope, proof obligations and acceptance criteria.
 - [Figure 2 transcription](docs/FIGURE2.md) — source, crossing labels, orientation convention, and outstanding ambiguities.
 - [Earlier panel transcriptions and partial checks](docs/PANELS.md) — A, B, C, the local bridge pattern and the red component.
+- [Disk-twist construction and box slide](docs/BLOWDOWN.md) — P6's explicit geometric model and combinatorial certificates.
 - [Maintenance and publication workflow](WORKFLOW.md) — required procedure for all updates.
 - [Results ledger](results/STATUS.md) — what has actually been checked.
 - [Lean certificate](Lean/KnotMoves.lean) and [parametric certificate](Lean/Figure2.lean) — kernel-checked combinatorial reductions of the lower-right panel for every integer m.
@@ -42,6 +43,8 @@ The whole picture is **not yet formalized**, even for m = 0. The verified unifor
 A candidate signed Gauss word for the final panel with the twist box set to zero has 23 crossings. Its rotation system is planar (25 faces). A sequence of 43 local moves reduces it to the crossing-free circle: 5 type I, 9 type II, 29 type III. The independent computation checks the local face conditions, not just a sequence of alleged equivalent words. The diagram transcription still needs independent visual review. A 24-move open-tangle certificate removes one full twist; six additional R2 moves cancel a full twist against its inverse. The all-integer result follows by induction using the explicit pure-braid gluing operation. See [the twist proof](docs/TWIST.md). For the earlier panels, the local bridge word splice is certified, including arbitrary words in the twist slots; the candidate A, B, C linking matrices and the +1 blow-down coefficient are kernel checked at m=0. The remaining geometric moves and semantic bridge are open.
 
 **Kernel checked:** Lean 4.19.0 accepts `zeroTwist_certificate` with no axioms and `zeroTwist_reduces` with `propext` only. The independent Python replay and axiom whitelist also passed ([CI evidence](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47446597691)). The new theorem `final_panel_reduces (m : Int)` uses only `propext`, and the two finite twist certificates have no axioms ([CI evidence](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47449613622)). These results are about the explicitly defined combinatorial move calculus; no claim of a completed geometric formalization of Figure 2 is made.
+
+Prompt 3 adds the exact rational disk-twist projection, a seven-move relative certificate, and a 12-move slide for each sign. The independent Python check and all five Gauss-code controls passed. The new Lean files are candidates pending the kernel audit; the geometric surgery interpretation and the all-integer closure identification remain separate obligations.
 
 The ten new Lean statements in [Figure2Panels.lean](Lean/Figure2Panels.lean) passed the [kernel and axiom audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47451351527): nine use no axioms and one uses only `propext`. See [the results ledger](results/STATUS.md) for precise limitations.
 
@@ -130,6 +133,24 @@ positive = [4, 5, 8, 9, 12, 13, 14, 15, 17, 20, 21]
 
 Reproduce the controls with `python -m pip install -r code/requirements-redraw.txt` and `PYTHONHASHSEED=0 python code/redraw.py`. The [control job](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47454462482) produced the checked redraws. Spherogram is a visualization/checking dependency only, **not** a Lean proof dependency.
 
+### Derived intermediate — disk-twisted C, before the relative reduction
+
+This is **not a fifth source panel**. It is the new computational result of applying an explicit polygonal full twist to the three strands meeting the red disk, at m = 0. The framing is the separately calculated −1. Its signed code, including the nine new crossing labels 30–38, is:
+
+```text
+Component 1 (black, framing -1):
+[8, -9, 12, 17, -15, -6, 3, 19, -22, 23, -1, 2, -19, -20, 21, 22,
+  -23, -18, -17, -38, 37, -36, 31, -14, 10, 11, 13, 15, 16, -21, 20, 4,
+  -5, -16, 18, -12, 14, 30, 36, 34, -35, -33, -32, -31, -30, -10,
+  9, -8, -11, -37, -34, 32, 33, 35, 38, -13, -7, 1, -2, -3, -4, 5, 6, 7]
+
+positive = [4, 5, 8, 9, 10, 12, 13, 14, 15, 17, 20, 21, 30, 33, 37, 38]
+```
+
+![Disk-twisted C: independent Gauss-code redraw, m=0](data/redraws/C-twisted.svg)
+
+Spherogram independently reconstructed all 32 crossings and the exact code ([control run 47457166192](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47457166192)). There is no source drawing of this intermediate to compare directly; instead its construction from C and seven-move relative reduction to D are checked separately. See [disk-twist construction and limitations](docs/BLOWDOWN.md).
+
 ## Reproduce
 
 From the repository root, with Python 3 and the Lean version specified in [lean-toolchain](lean-toolchain):
@@ -138,12 +159,17 @@ From the repository root, with Python 3 and the Lean version specified in [lean-
 python3 code/check_certificate.py
 python3 code/check_tangles.py
 python3 code/check_panels.py
+python3 code/check_disk_twist.py
 export LEAN_PATH="$PWD/Lean"
 lean -o Lean/KnotMoves.olean Lean/KnotMoves.lean
 lean -o Lean/Tangles.olean Lean/Tangles.lean
 lean -o Lean/Figure2.olean Lean/Figure2.lean
 lean -o Lean/FramedLinks.olean Lean/FramedLinks.lean
-lean Lean/Figure2Panels.lean
+lean -o Lean/Figure2Panels.olean Lean/Figure2Panels.lean
+lean -o Lean/Relative.olean Lean/Relative.lean
+lean -o Lean/DiskProjection.olean Lean/DiskProjection.lean
+lean -o Lean/Figure2Blowdown.olean Lean/Figure2Blowdown.lean
+lean Lean/Figure2Slide.lean
 ```
 
 The Lean file uses Lean's own libraries, no mathlib. The checker uses only the Python standard library. The Lean files are the source of truth for the words, braids and certificates; Python independently reconstructs rotation systems and replays the finite certificates.

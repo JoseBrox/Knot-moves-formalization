@@ -64,7 +64,7 @@ theorem tubeMap_injective (i : Bool) : Function.Injective (tubeMap i) := by
     · exact leftEmbedding_injective h
     · exact rightEmbedding_injective h
   have h₁ : halfDisk a.1 = halfDisk b.1 := congrArg Prod.fst he
-  have h₂ : a.2=b.2 := congrArg Prod.snd he
+  have h₂ : a.2=b.2 := congrArg (fun x : Torus => x.2) he
   exact Prod.ext (halfDisk_injective h₁) h₂
 
 theorem component_disjoint {i j : Bool} {a b : Torus} (h : tubeMap i a = tubeMap j b) : i=j := by
@@ -286,8 +286,11 @@ def hopf_cancel : Filled hopf ≃ₜ Restored hopf :=
   changeGluingBetween hopf.surgeryAttach hopf.originalAttach pieceInclusion
     hopfExteriorHomeo hopf_seams
 
-def hopfSphere : Filled hopf ≃ₜ Sphere3 :=
-  hopf_cancel.trans ((restoredHomeo hopf).trans radialHomeo)
+def hopfSphere : Filled hopf ≃ₜ Sphere3 := by
+  have h := isCompact_range meridionalBidisk.continuous
+  rw [meridionalBidisk.surjective.range_eq] at h
+  letI : CompactSpace BidiskBoundary := ⟨h⟩
+  exact hopf_cancel.trans ((restoredHomeo hopf).trans radialHomeo)
 
 /-- A tube system in the round sphere, obtained from the explicitly
     embedded standard pair, and its actual surgery space. -/

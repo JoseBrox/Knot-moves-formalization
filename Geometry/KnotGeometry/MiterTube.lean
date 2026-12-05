@@ -13,25 +13,44 @@ noncomputable section
 namespace KnotGeometry.MiterTube
 open Set PolygonCycle PolygonRealization MiterEdge
 open scoped Topology
+set_option maxHeartbeats 4000000
 
 def prev {n : ℕ} (i : Edge n) : Edge n :=
-  if h : 0<i.val then ⟨i.val-1,by omega⟩ else ⟨n,by omega⟩
+  if h : 0 < i.val then ⟨i.val-1,by omega⟩ else ⟨n,by omega⟩
 
 theorem next_prev {n : ℕ} (i : Edge n) : next (prev i)=i := by
   apply Fin.ext
-  by_cases h : 0<i.val
-  · have hh : i.val-1+1<n+1 := by omega
-    simp [prev,h,next,hh,Nat.sub_add_cancel (Nat.succ_le_of_lt h)]
-  · have hi : i.val=0 := by omega
-    simp [prev,h,next,hi]
+  have hi := i.isLt
+  by_cases h : 0 < i.val
+  · have hv : (prev i).val = i.val-1 := by simp [prev,h]
+    have hh : (prev i).val+1 < n+1 := by omega
+    unfold next
+    rw [dif_pos hh]
+    change (prev i).val+1=i.val
+    omega
+  · have hv : (prev i).val=n := by simp [prev,h]
+    have hh : ¬ (prev i).val+1 < n+1 := by omega
+    unfold next
+    rw [dif_neg hh]
+    change 0=i.val
+    omega
 
 theorem prev_next {n : ℕ} (i : Edge n) : prev (next i)=i := by
   apply Fin.ext
-  by_cases h : i.val+1<n+1
-  · have hh : 0<i.val+1 := by omega
-    simp [next,h,prev,hh]
-  · have hi : i.val=n := by omega
-    simp [next,h,prev,hi]
+  have hi := i.isLt
+  by_cases h : i.val+1 < n+1
+  · have hv : (next i).val=i.val+1 := by simp [next,h]
+    have hh : 0 < (next i).val := by omega
+    unfold prev
+    rw [dif_pos hh]
+    change (next i).val-1=i.val
+    omega
+  · have hv : (next i).val=0 := by simp [next,h]
+    have hh : ¬ 0 < (next i).val := by omega
+    unfold prev
+    rw [dif_neg hh]
+    change n=i.val
+    omega
 
 theorem next_injective (n : ℕ) : Function.Injective (@next n) := by
   intro i j h
@@ -174,7 +193,9 @@ theorem spatial_sample (ρ : ℝ) (z : Disk) (i : Edge P.n) (t : Time) :
     · unfold normalSample normalStart normalEnd lerp samplePoint MiterEdge.Data.forward MiterEdge.Data.xi
       dsimp only
       ring
-    · rfl
+    · unfold samplePoint MiterEdge.Data.forward
+      dsimp only
+      ring
 
 def tube (ρ : ℝ) (x : Torus) : R3 :=
   spatial D ρ x.1 ((domainHomeo P.n).symm x.2)
@@ -190,10 +211,9 @@ theorem tube_core (ρ : ℝ) (w : Circle) :
     tube D ρ (FramingCoordinates.zeroDisk,w)=polygonMap P ((domainHomeo P.n).symm w) :=
   spatial_core D ρ _
 
-def Samples (P : Polygon) := Sample P.n × Disk
+abbrev Samples (P : Polygon) := Sample P.n × Disk
 
 local instance samplesCompact : CompactSpace (Samples P) := by
-  unfold Samples Sample
   infer_instance
 
 def evalSample (ρ : ℝ) (s : Samples P) : R3 :=
@@ -299,7 +319,9 @@ theorem disk_of_cross (ρ u v : ℝ) (hρ : 0<ρ) (h : u^2+v^2<ρ^2) :
     ‖(⟨u/ρ,v/ρ⟩:ℂ)‖<1 := by
   have he := Complex.sq_norm (⟨u/ρ,v/ρ⟩:ℂ)
   rw [Complex.normSq_apply] at he
-  change ‖(⟨u/ρ,v/ρ⟩:ℂ)‖^2=(u/ρ)^2+(v/ρ)^2 at he
+  simp only [pow_two] at he
+  have he' : ‖(⟨u/ρ,v/ρ⟩:ℂ)‖^2=(u/ρ)^2+(v/ρ)^2 := by
+    simpa only [pow_two] using he
   have hh : (u/ρ)^2+(v/ρ)^2<1 := by
     rw [div_pow,div_pow,← add_div]
     exact (div_lt_one (sq_pos_of_pos hρ)).mpr h
@@ -343,7 +365,7 @@ theorem tube_interior_open (ρ : ℝ) (hρ : 0<ρ) (hρ' : ρ≤1) :
   intro p hp
   obtain ⟨i,⟨q,hq,rfl⟩⟩ := mem_iUnion.mp hp
   have hmem : (D.edge i).block ρ ⊆ ⋃ j : Edge P.n,(D.edge j).block ρ :=
-    subset_iUnion _ i
+    subset_iUnion (fun j : Edge P.n => (D.edge j).block ρ) i
   rcases lt_or_eq_of_le hq.1 with h0|h0
   · rcases lt_or_eq_of_le hq.2.1 with h1|h1
     · obtain ⟨U,hU,hp,hsub⟩ := (D.edge i).edge_open_patch ρ hρ hρ' q hq.2.2 h0 h1
@@ -352,7 +374,7 @@ theorem tube_interior_open (ρ : ℝ) (hρ : 0<ρ) (hρ' : ρ≤1) :
         q.2.1 q.2.2 hq.2.2
       have he : q=(1,q.2.1,q.2.2) := Prod.ext h1 rfl
       rw [← he] at hp
-      exact mem_nhds_iff.mpr ⟨U,hsub.trans (union_subset hmem (subset_iUnion _ (next i))),hU,hp⟩
+      exact mem_nhds_iff.mpr ⟨U,hsub.trans (union_subset hmem (subset_iUnion (fun j : Edge P.n => (D.edge j).block ρ) (next i))),hU,hp⟩
   · have hj : MiterEdge.Data.Join (D.edge (prev i)) (D.edge i) := by
       simpa only [next_prev] using D.join (prev i)
     obtain ⟨U,hU,hp,hsub⟩ := (D.edge (prev i)).vertex_open_patch hj ρ hρ hρ'
@@ -360,7 +382,7 @@ theorem tube_interior_open (ρ : ℝ) (hρ : 0<ρ) (hρ' : ρ≤1) :
     rw [(D.edge (prev i)).join_face hj] at hp
     have he : q=(0,q.2.1,q.2.2) := Prod.ext h0.symm rfl
     rw [← he] at hp
-    exact mem_nhds_iff.mpr ⟨U,hsub.trans (union_subset (subset_iUnion _ (prev i)) hmem),hU,hp⟩
+    exact mem_nhds_iff.mpr ⟨U,hsub.trans (union_subset (subset_iUnion (fun j : Edge P.n => (D.edge j).block ρ) (prev i)) hmem),hU,hp⟩
 
 /-- A genuine embedded product tube for every polygon with the checked
 miter frames. Its normal framing is a reference framing, not yet the

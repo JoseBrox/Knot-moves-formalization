@@ -23,3 +23,4 @@ import KnotGeometry.SourcePassages
 import KnotGeometry.CollarStraightening
 import KnotGeometry.ProductFraming
 import KnotGeometry.GlobalFraming
+import KnotGeometry.StraightenedRegions

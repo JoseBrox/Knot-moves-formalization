@@ -69,6 +69,7 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/GraphMeridian.olean KnotGeometry/GraphMeridian.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/TorusSeamAtlas.olean KnotGeometry/TorusSeamAtlas.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/StereographicExterior.olean KnotGeometry/StereographicExterior.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/SphericalRedTube.olean KnotGeometry/SphericalRedTube.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -119,7 +120,8 @@ jobs:
                        "A_inside", "C_inside", "chartA_box", "chartC_box", "A_complete_image", "C_complete_image", "A_exact_region", "C_exact_region", "exact_decomposition", "A_relative", "C_relative",
                        "margin_zero_boundary", "flatPoint", "flatPhase_continuous", "graphPhase_continuous", "graphPhase_outside", "flatPhase_inside", "blackCut", "blackCharacter_continuous", "phase0_passage", "phase1_passage", "phase2_passage", "black_other", "black_character_lift", "blackLoop_value", "blackLoop_param", "blackAngleLift", "red_character_degree",
                        "power_smooth", "boundaryRotation", "boundarySwap", "rotation_on_boundary", "plus_one_boundary", "signedRotation", "signed_coordinates", "seamChartedSpace", "seamChart_transition", "seamManifold",
-                       "stereo", "sphereEmbed_continuous", "sphereEmbed_injective", "coordinate_core", "coordinate_core_image", "sphere_first_lt", "capFrom_to", "capTo_from", "StereographicExterior.exteriorHomeo", "exterior_angle", "compact_in_cap"):
+                       "stereo", "sphereEmbed_continuous", "sphereEmbed_injective", "coordinate_core", "coordinate_core_image", "sphere_first_lt", "capFrom_to", "capTo_from", "StereographicExterior.exteriorHomeo", "exterior_angle", "compact_in_cap",
+                       "radii", "productTube", "exterior_criterion", "plusExterior", "tube_boundary", "preferredDisk_continuous", "preferredDisk_injective", "preferredDisk_boundary", "natural_plus_coordinates", "fillingChange_boundary", "plusOne_reparam", "plusTubeFilling", "plusTubeSphere"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

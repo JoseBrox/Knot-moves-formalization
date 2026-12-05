@@ -27,3 +27,4 @@ import KnotGeometry.StraightenedRegions
 import KnotGeometry.GraphMeridian
 import KnotGeometry.TorusSeamAtlas
 import KnotGeometry.StereographicExterior
+import KnotGeometry.SphericalRedTube

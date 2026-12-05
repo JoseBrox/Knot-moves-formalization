@@ -39,3 +39,4 @@ import KnotGeometry.RedMeridianArc
 import KnotGeometry.MovingPunctures
 import KnotGeometry.TubeBoundaryCharacter
 import KnotGeometry.SourceCheckerMatch
+import KnotGeometry.MiterEdge

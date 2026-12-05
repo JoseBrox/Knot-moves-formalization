@@ -78,7 +78,8 @@ theorem scalar_pure_norm {w : Q} (hw : PureUnit w) (a b : ℝ)
 
 theorem normalize_pos_smul {q : Q} (hq : ‖q‖=1) {c : ℝ} (hc : 0<c) :
     normalize (c • q)=q := by
-  rw [normalize,norm_smul,Real.norm_of_nonneg hc.le,hq,mul_one,
+  unfold QuaternionCharacter.normalize
+  rw [norm_smul,Real.norm_of_nonneg hc.le,hq,mul_one,
     smul_smul,inv_mul_cancel₀ hc.ne',one_smul]
 
 def minusDir (e w : Q) (A B : ℝ) : Q := (-A) • e+(-B) • w
@@ -195,13 +196,12 @@ theorem limiting_product {e f : Q} (he : PureUnit e) (h : f*e= -(e*f))
     (R : Q) (w : Circle) :
     R*(e*transverse e f w)=
       w.val.re • (R*(e*f))+w.val.im • ((R*(e*f))*(-e)) := by
-  unfold transverse
-  simp only [mul_add,mul_smul_comm,← mul_assoc]
   have h1 : e*(e*f)= -f := by rw [← mul_assoc,pure_square he,neg_mul,one_mul]
   have h2 : (e*f)*(-e)= -f := by
     rw [mul_neg,mul_assoc,h,mul_neg,← mul_assoc,pure_square he,neg_mul,one_mul,neg_neg]
-  rw [h2]
-  simp only [mul_assoc,h1]
+  unfold transverse
+  simp only [mul_add,mul_smul_comm]
+  rw [h1,mul_assoc R (e*f) (-e),h2]
 
 theorem limiting_coord {e f : Q} (he : PureUnit e) (h : f*e= -(e*f))
     (R : Q) (w : Circle) :

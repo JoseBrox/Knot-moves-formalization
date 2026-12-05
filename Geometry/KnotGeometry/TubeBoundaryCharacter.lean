@@ -1,7 +1,7 @@
 import KnotGeometry.RedExteriorIdentification
 import KnotGeometry.GlobalFraming
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.UniformSpace.Compact
+import Mathlib.Topology.UniformSpace.HeineCantor
 
 /-!
 Derive the boundary character of a continuous map defined on an
@@ -55,7 +55,7 @@ theorem homotopy_correction {X : Type*} [MetricSpace X] [CompactSpace X]
     (H : I × X → Circle) (hH : Continuous H) :
     ∃ a : X → ℝ, Continuous a ∧ ∀ x,
       H (⟨1,by norm_num⟩,x)=H (⟨0,by norm_num⟩,x)*unitExp (a x) := by
-  obtain ⟨δ,hδ,hd⟩ := Metric.uniformContinuous_iff.mp hH.uniformContinuous 1 (by norm_num)
+  obtain ⟨δ,hδ,hd⟩ := Metric.uniformContinuous_iff.mp (CompactSpace.uniformContinuous_of_continuous hH) 1 (by norm_num)
   obtain ⟨N,hN⟩ := exists_nat_gt (1/δ)
   have hn : 0<N := by
     have hh := div_pos (by norm_num : (0:ℝ)<1) hδ

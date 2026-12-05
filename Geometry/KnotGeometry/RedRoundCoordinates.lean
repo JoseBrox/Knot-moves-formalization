@@ -288,13 +288,13 @@ theorem diskPoint_inner (i : Fin 3) : ‖diskPoint i‖ < 1 := by
   fin_cases i
   · change ‖(rounded (40,108,0)).1‖ < 1
     rw [rounded_radius]
-    norm_num
+    norm_num [abs_of_nonneg (by norm_num : (0:ℝ) ≤ 3/5), abs_of_nonneg (by norm_num : (0:ℝ) ≤ 1/5), abs_of_nonneg (by norm_num : (0:ℝ) ≤ 11/15)]
   · change ‖(rounded (55,110,0)).1‖ < 1
     rw [rounded_radius]
-    norm_num
+    norm_num [abs_of_nonneg (by norm_num : (0:ℝ) ≤ 3/5), abs_of_nonneg (by norm_num : (0:ℝ) ≤ 1/5), abs_of_nonneg (by norm_num : (0:ℝ) ≤ 11/15)]
   · change ‖(rounded (220/3,110,0)).1‖ < 1
     rw [rounded_radius]
-    norm_num
+    norm_num [abs_of_nonneg (by norm_num : (0:ℝ) ≤ 3/5), abs_of_nonneg (by norm_num : (0:ℝ) ≤ 1/5), abs_of_nonneg (by norm_num : (0:ℝ) ≤ 11/15)]
 
 def roundPassages : Set Space :=
   {p | ∃ i : Fin 3, -(1:ℝ) ≤ p.2 ∧ p.2 ≤ 1 ∧ p.1=diskPoint i}
@@ -331,7 +331,9 @@ theorem round_relative :
     redChart '' other panelC 1 = rounded '' transportedC := by
       rw [transportedC,Set.image_image]
       rfl
-    _ = _ := by rw [C_relative.1,Set.image_union,round_marked_image]
+    _ = rounded '' (markedC ∪ remainder transportedC gridC) :=
+      congrArg (fun s : Set R3 => rounded '' s) C_relative.1
+    _ = _ := by rw [Set.image_union,round_marked_image]
 
 #print axioms roundHomeo
 #print axioms norm_round

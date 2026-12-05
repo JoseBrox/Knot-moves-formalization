@@ -16,10 +16,11 @@ three punctures is a separate boundary-relative conjugation problem.
 noncomputable section
 namespace KnotGeometry.CheckerExteriorTwist
 open Set DiskTwistRealization SolidTorusExtension LocalizedSurgeryTwist
+set_option maxHeartbeats 1500000
 
 def index (l h s : ℝ) : ℝ := 1+4*clip ((s-l)/(h-l))
 
-theorem index_bounds (l h s : ℝ) : 1≤index l h s ∧ index l h s≤5 := by
+theorem index_bounds (l h s : ℝ) : 1 ≤ index l h s ∧ index l h s ≤ 5 := by
   unfold index
   constructor <;> linarith [clip_nonneg ((s-l)/(h-l)),clip_le_one ((s-l)/(h-l))]
 
@@ -214,7 +215,10 @@ theorem exterior_seam (M : Model l h) (b : Boundary) :
   rw [GlobalFraming.plus_as_meridional]
   apply Prod.ext
   · apply Subtype.ext
+    change (exterior M (asDisk (v*u),v)).1.val =
+      (localizedTwist M.correction M.correction_continuous (asDisk (v*u),v)).1.val
     rw [exterior_boundary,(localized_coordinates _ _ _).1]
+    rfl
   · rfl
 
 def targetCut (M : Model l h) (U : Set Torus) (hu : ∀ b, plusOne b∉U) (b : Boundary) :

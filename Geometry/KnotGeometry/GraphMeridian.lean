@@ -140,7 +140,9 @@ theorem flatPhase_continuous (g : Rectangle) :
     by_cases h : 0 ≤ margin g p.val
     · have he := le_antisymm hp h
       have hz : p.val.2.2 ≠ 0 := fun h0 => p.property ⟨he,h0⟩
-      rw [flatPhase,if_pos h]
+      change flatPhase g p.val = (1 : Circle)
+      unfold flatPhase
+      rw [if_pos h]
       exact arg_off g p.val hz (by rw [he,abs_zero]; exact abs_nonneg _)
     · simp [flatPhase,h]
   have hu : S ∪ T = univ := by
@@ -155,9 +157,10 @@ theorem flatPhase_continuous (g : Rectangle) :
 def graphPhase (g : Rectangle) (p : GraphComplement g) : Circle :=
   flatPhase g (flatten g p.val)
 
-theorem graphPhase_continuous (g : Rectangle) : Continuous (graphPhase g) :=
-  (flatPhase_continuous g).comp
-    (((flatten g).continuous.comp continuous_subtype_val).subtype_mk _)
+theorem graphPhase_continuous (g : Rectangle) : Continuous (graphPhase g) := by
+  have hf : Continuous (flatPoint g) :=
+    ((flatten g).continuous.comp continuous_subtype_val).subtype_mk _
+  exact (flatPhase_continuous g).comp hf
 
 theorem flatPhase_outside (g : Rectangle) (p : R3)
     (h : ¬ (g.insideR p ∧ -(1/10 : ℝ) ≤ p.2.2 ∧ p.2.2 ≤ 1/10)) :
@@ -177,6 +180,7 @@ theorem flatPhase_outside (g : Rectangle) (p : R3)
     have hz : p.2.2 ≠ 0 := by
       intro he
       simp [he] at hs'
+      linarith
     rw [flatPhase,if_pos hm]
     apply arg_off g p hz
     rw [abs_of_nonneg hm]
@@ -270,20 +274,26 @@ theorem progress_off (i j : ℕ) (t : Time) (l h : ℝ)
 theorem phase0_off (i : ℕ) (t : Time) (h : i ≠ 58) :
     phase0 ((i : ℝ)+t.val) = 1 := by
   rcases progress_off i 58 t (19/50) (21/50) (by norm_num) (by norm_num) (by norm_num) h with he | he
-  · simp [phase0,progress0,he,unitExp]
-  · simp [phase0,progress0,he,unitExp,Circle.exp_two_pi]
+  · norm_num at he
+    simp [phase0,progress0,he,unitExp]
+  · norm_num at he
+    simp [phase0,progress0,he,unitExp,Circle.exp_two_pi]
 
 theorem phase1_off (i : ℕ) (t : Time) (h : i ≠ 33) :
     phase1 ((i : ℝ)+t.val) = 1 := by
   rcases progress_off i 33 t (9/20) (11/20) (by norm_num) (by norm_num) (by norm_num) h with he | he
-  · simp [phase1,progress1,he,unitExp]
-  · simp [phase1,progress1,he,unitExp,Circle.exp_neg,Circle.exp_two_pi]
+  · norm_num at he
+    simp [phase1,progress1,he,unitExp]
+  · norm_num at he
+    simp [phase1,progress1,he,unitExp,Circle.exp_neg,Circle.exp_two_pi]
 
 theorem phase2_off (i : ℕ) (t : Time) (h : i ≠ 67) :
     phase2 ((i : ℝ)+t.val) = 1 := by
   rcases progress_off i 67 t (3/10) (11/30) (by norm_num) (by norm_num) (by norm_num) h with he | he
-  · simp [phase2,progress2,he,unitExp]
-  · simp [phase2,progress2,he,unitExp,Circle.exp_neg,Circle.exp_two_pi]
+  · norm_num at he
+    simp [phase2,progress2,he,unitExp]
+  · norm_num at he
+    simp [phase2,progress2,he,unitExp,Circle.exp_neg,Circle.exp_two_pi]
 
 theorem phase0_passage (t : Time) :
     blackCharacter (sample (⟨58,by decide⟩ : BlackEdge) t) = phase0 (58+t.val) := by
@@ -296,10 +306,8 @@ theorem phase0_passage (t : Time) :
       rw [he]
       exact flatC0 s hs ht
     have hm : margin gridC (40,108-4*s,s) = 1 := by
-      unfold margin gridC
-      norm_num
-      rw [min_eq_left (show 1 ≤ 108-4*s-100 by linarith),
-          min_eq_left (show 1 ≤ 120-(108-4*s) by linarith)] <;> norm_num
+      apply le_antisymm (margin_le_one _ _)
+      norm_num [margin,gridC,le_min_iff] <;> (repeat' constructor) <;> linarith
     rw [graphPhase,hf,flatPhase_inside _ _ _ _ hm hs ht,phase0,progress0,he]
     have ha : 58+(19/50 : ℝ) ≤ 58+paramC0 s := by unfold paramC0; linarith
     have hb : 58+paramC0 s ≤ 58+(21/50 : ℝ) := by unfold paramC0; linarith
@@ -315,7 +323,10 @@ theorem phase0_passage (t : Time) :
     have hband := panelC_collar edgeC0 (by decide) t
     have hn : ¬ ((19/50 : ℝ) ≤ t.val ∧ t.val ≤ 21/50) := by
       intro hb
-      exact h (hband.mpr ⟨(19/50,21/50),by decide,by exact_mod_cast hb.1,by exact_mod_cast hb.2⟩)
+      have he : expectedBandC edgeC0.1.val edgeC0.2.val = [(19/50,21/50)] := by decide +kernel
+      rw [he] at hband
+      simp only [List.mem_singleton,exists_eq_left] at hband
+      exact h (hband.mpr (by norm_num; exact hb))
     push_neg at hn
     by_cases hlo : t.val < 19/50
     · rw [advance_zero (by norm_num) (by linarith)]
@@ -334,9 +345,8 @@ theorem phase1_passage (t : Time) :
       rw [he]
       exact flatC1 s hs ht
     have hm : margin gridC (55-5*s,110,s) = 1 := by
-      unfold margin gridC
-      norm_num
-      exact min_eq_left (le_min (by linarith) (le_min (by linarith) (by norm_num)))
+      apply le_antisymm (margin_le_one _ _)
+      norm_num [margin,gridC,le_min_iff] <;> (repeat' constructor) <;> linarith
     rw [graphPhase,hf,flatPhase_inside _ _ _ _ hm hs ht,phase1,progress1,he]
     have ha : 33+(9/20 : ℝ) ≤ 33+paramC1 s := by unfold paramC1; linarith
     have hb : 33+paramC1 s ≤ 33+(11/20 : ℝ) := by unfold paramC1; linarith
@@ -349,7 +359,10 @@ theorem phase1_passage (t : Time) :
     have hband := panelC_collar edgeC1 (by decide) t
     have hn : ¬ ((9/20 : ℝ) ≤ t.val ∧ t.val ≤ 11/20) := by
       intro hb
-      exact h (hband.mpr ⟨(9/20,11/20),by decide,by exact_mod_cast hb.1,by exact_mod_cast hb.2⟩)
+      have he : expectedBandC edgeC1.1.val edgeC1.2.val = [(9/20,11/20)] := by decide +kernel
+      rw [he] at hband
+      simp only [List.mem_singleton,exists_eq_left] at hband
+      exact h (hband.mpr (by norm_num; exact hb))
     push_neg at hn
     by_cases hlo : t.val < 9/20
     · rw [advance_zero (by norm_num) (by linarith)]
@@ -368,9 +381,8 @@ theorem phase2_passage (t : Time) :
       rw [he]
       exact flatC2 s hs ht
     have hm : margin gridC (220/3+10*s/3,110,s) = 1 := by
-      unfold margin gridC
-      norm_num
-      exact min_eq_left (le_min (by linarith) (le_min (by linarith) (by norm_num)))
+      apply le_antisymm (margin_le_one _ _)
+      norm_num [margin,gridC,le_min_iff] <;> (repeat' constructor) <;> linarith
     rw [graphPhase,hf,flatPhase_inside _ _ _ _ hm hs ht,phase2,progress2,he]
     have ha : 67+(3/10 : ℝ) ≤ 67+paramC2 s := by unfold paramC2; linarith
     have hb : 67+paramC2 s ≤ 67+(11/30 : ℝ) := by unfold paramC2; linarith
@@ -383,7 +395,10 @@ theorem phase2_passage (t : Time) :
     have hband := panelC_collar edgeC2 (by decide) t
     have hn : ¬ ((3/10 : ℝ) ≤ t.val ∧ t.val ≤ 11/30) := by
       intro hb
-      exact h (hband.mpr ⟨(3/10,11/30),by decide,by exact_mod_cast hb.1,by exact_mod_cast hb.2⟩)
+      have he : expectedBandC edgeC2.1.val edgeC2.2.val = [(3/10,11/30)] := by decide +kernel
+      rw [he] at hband
+      simp only [List.mem_singleton,exists_eq_left] at hband
+      exact h (hband.mpr (by norm_num; exact hb))
     push_neg at hn
     by_cases hlo : t.val < 3/10
     · rw [advance_zero (by norm_num) (by linarith)]
@@ -397,7 +412,7 @@ theorem black_other (i : BlackEdge) (t : Time)
   let e : E panelC := ⟨blackIndex,i⟩
   apply graphPhase_outside
   change ¬ InSlab gridC width (linkMap panelC (sampleLink panelC e t))
-  rw [panelC_collar e (by decide)]
+  rw [panelC_collar e (by change blackIndex.val ≠ 1; decide)]
   have he : expectedBandC e.1.val e.2.val = [] := by
     simp [expectedBandC,e,blackIndex,h0,h1,h2]
   rw [he]
@@ -413,17 +428,29 @@ theorem black_character_lift (i : BlackEdge) (t : Time) :
   · have hi : i = ⟨58,by decide⟩ := Fin.ext h0
     subst i
     change _ = phase0 (58+t.val)*phase1 (58+t.val)*phase2 (58+t.val)
-    rw [phase0_passage,phase1_off 58 t (by decide),phase2_off 58 t (by decide),mul_one,mul_one]
+    have hh1 := phase1_off 58 t (by decide)
+    have hh2 := phase2_off 58 t (by decide)
+    norm_num at hh1 hh2
+    rw [phase0_passage,hh1,hh2]
+    simp
   by_cases h1 : i.val = 33
   · have hi : i = ⟨33,by decide⟩ := Fin.ext h1
     subst i
     change _ = phase0 (33+t.val)*phase1 (33+t.val)*phase2 (33+t.val)
-    rw [phase1_passage,phase0_off 33 t (by decide),phase2_off 33 t (by decide),one_mul,mul_one]
+    have hh0 := phase0_off 33 t (by decide)
+    have hh2 := phase2_off 33 t (by decide)
+    norm_num at hh0 hh2
+    rw [phase1_passage,hh0,hh2]
+    simp
   by_cases h2 : i.val = 67
   · have hi : i = ⟨67,by decide⟩ := Fin.ext h2
     subst i
     change _ = phase0 (67+t.val)*phase1 (67+t.val)*phase2 (67+t.val)
-    rw [phase2_passage,phase0_off 67 t (by decide),phase1_off 67 t (by decide),one_mul,one_mul]
+    have hh0 := phase0_off 67 t (by decide)
+    have hh1 := phase1_off 67 t (by decide)
+    norm_num at hh0 hh1
+    rw [phase2_passage,hh0,hh1]
+    simp
   rw [black_other i t h0 h1 h2]
   change _ = phase0 ((i.val : ℝ)+t.val)*phase1 ((i.val : ℝ)+t.val)*phase2 ((i.val : ℝ)+t.val)
   rw [phase0_off _ _ h0,phase1_off _ _ h1,phase2_off _ _ h2]
@@ -431,7 +458,7 @@ theorem black_character_lift (i : BlackEdge) (t : Time) :
 
 theorem totalAngle_continuous : Continuous totalAngle := by
   have h (l u : ℝ) : Continuous (advance l u) :=
-    DiskTwistRealization.clip_continuous.comp (by unfold advance; fun_prop)
+    DiskTwistRealization.clip_continuous.comp (by fun_prop)
   unfold totalAngle progress0 progress1 progress2
   exact continuous_const.mul (((h _ _).sub (h _ _)).sub (h _ _))
 
@@ -496,7 +523,6 @@ def blackAngleLift : FramingWinding.AngleLift (fun t => blackCharacter (blackLoo
     rcases lt_or_eq_of_le ht.2 with h | h
     · obtain ⟨i,s,he,hparam⟩ := blackLoop_param t ht.1 h
       rw [he,black_character_lift i s,hparam]
-      rfl
     · subst t
       have hl : blackLoop 1 = blackLoop 0 := by
         unfold blackLoop

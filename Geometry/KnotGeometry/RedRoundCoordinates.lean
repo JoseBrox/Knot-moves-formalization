@@ -1,4 +1,5 @@
 import KnotGeometry.StraightenedRegions
+import KnotGeometry.Figure2Realizations
 
 /-!
 Explicit ambient coordinates carrying the actual red graph disk of
@@ -75,7 +76,7 @@ theorem round_square (z : ℂ) : roundComplex (squareComplex z) = z := by
   unfold roundComplex
   rw [radius_square,he,squareComplex,smul_smul]
   have hk : ‖z‖/(‖z‖/squareRadius z*‖z‖)*(‖z‖/squareRadius z) = 1 := by
-    field_simp [hn,hr]
+    field_simp [hn,hr] <;> ring
   rw [hk,one_smul]
 
 theorem square_round (z : ℂ) : squareComplex (roundComplex z) = z := by
@@ -88,7 +89,7 @@ theorem square_round (z : ℂ) : squareComplex (roundComplex z) = z := by
   unfold squareComplex
   rw [norm_round,he,roundComplex,smul_smul]
   have hk : squareRadius z/(squareRadius z/‖z‖*squareRadius z)*(squareRadius z/‖z‖) = 1 := by
-    field_simp [hn,hr]
+    field_simp [hn,hr] <;> ring
   rw [hk,one_smul]
 
 theorem round_continuous : Continuous roundComplex := by
@@ -150,7 +151,7 @@ def affineChart : R3 ≃ₜ Space where
     rintro ⟨z,s⟩
     apply Prod.ext
     · apply Complex.ext <;> simp [Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im] <;> ring
-    · simp
+    · simp <;> ring
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
@@ -284,8 +285,16 @@ def diskPoint : Fin 3 → ℂ :=
   ![(rounded (40,108,0)).1,(rounded (55,110,0)).1,(rounded (220/3,110,0)).1]
 
 theorem diskPoint_inner (i : Fin 3) : ‖diskPoint i‖ < 1 := by
-  fin_cases i <;> simp only [diskPoint,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two] <;>
-    rw [rounded_radius] <;> norm_num
+  fin_cases i
+  · change ‖(rounded (40,108,0)).1‖ < 1
+    rw [rounded_radius]
+    norm_num
+  · change ‖(rounded (55,110,0)).1‖ < 1
+    rw [rounded_radius]
+    norm_num
+  · change ‖(rounded (220/3,110,0)).1‖ < 1
+    rw [rounded_radius]
+    norm_num
 
 def roundPassages : Set Space :=
   {p | ∃ i : Fin 3, -(1:ℝ) ≤ p.2 ∧ p.2 ≤ 1 ∧ p.1=diskPoint i}
@@ -318,8 +327,11 @@ theorem round_marked_image : rounded '' markedC = roundPassages := by
 theorem round_relative :
     redChart '' other panelC 1 =
       roundPassages ∪ rounded '' remainder transportedC gridC := by
-  change rounded '' transportedC = _
-  rw [C_relative.1,Set.image_union,round_marked_image]
+  calc
+    redChart '' other panelC 1 = rounded '' transportedC := by
+      rw [transportedC,Set.image_image]
+      rfl
+    _ = _ := by rw [C_relative.1,Set.image_union,round_marked_image]
 
 #print axioms roundHomeo
 #print axioms norm_round

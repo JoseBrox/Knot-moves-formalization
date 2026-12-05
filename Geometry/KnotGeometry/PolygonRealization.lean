@@ -443,7 +443,7 @@ theorem signed_crossings (L : Link) (h : Good L) (x y : Parameter L) :
     rw [vertex_value,vertex_value]
     change (((start L e).x : ℝ),((start L e).y : ℝ)) =
       (((start L f).x : ℝ),((start L f).y : ℝ))
-    exact Prod.ext (by exact_mod_cast hxy.1) (by exact_mod_cast hxy.2)
+    rw [hxy.1,hxy.2]
 
 /-! The integer determinants in the checker are the actual determinants
 of the outgoing planar tangent vectors. At each crossing the incoming

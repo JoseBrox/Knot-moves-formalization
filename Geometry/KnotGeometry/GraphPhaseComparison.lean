@@ -140,8 +140,8 @@ theorem continuous_phase_correction (F G : X → Circle)
     have hc' : Continuous (fun x : X => (R x : ℂ)) :=
       continuous_subtype_val.comp hR
     change ContinuousAt (fun x : X => Complex.arg (R x : ℂ)) x
-    exact (Complex.continuousAt_arg (hs x)).comp
-      (hc'.continuousAt : ContinuousAt (fun x : X => (R x : ℂ)) x)
+    exact ContinuousAt.comp' (f := fun y : X => (R y : ℂ)) (g := Complex.arg)
+      (Complex.continuousAt_arg (hs x)) hc'.continuousAt
   refine ⟨a,hc,?_⟩
   intro x
   have he : GraphMeridian.unitExp (a x)=R x := Circle.exp_arg (R x)

@@ -52,8 +52,7 @@ theorem eval_order (g : Braid) (n : Nat) (s : BraidState) :
   | nil => rfl
   | cons g gs ih =>
     simp only [evalAux,orderRun]
-    rw [ih]
-    rfl
+    rw [ih] <;> rfl
 
 theorem order_append (g h : Braid) (o : List Nat) :
     orderRun (g++h) o = orderRun h (orderRun g o) := by
@@ -81,10 +80,8 @@ theorem integer_braid_pure (m : Int) : isPure (integerBraid m) = true := by
   unfold isPure evaluate integerBraid
   rw [eval_order]
   split
-  · rw [power_order fullMinus (by decide)]
-    rfl
-  · rw [power_order fullPlus (by decide)]
-    rfl
+  · rw [power_order fullMinus (by decide)] <;> rfl
+  · rw [power_order fullPlus (by decide)] <;> rfl
 
 end Braids
 

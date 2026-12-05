@@ -59,7 +59,7 @@ jobs:
                        "slide_plus_certificates", "slide_minus_certificates", "slide_integer",
                        "sweep_matches"):
               matches = [line for line in report.splitlines()
-                         if name in line and ("axioms" in line)]
+                         if re.search(r"\." + re.escape(name) + r"\x27", line) and ("axioms" in line)]
               assert len(matches) == 1, (name, matches)
               line = matches[0]
               if "does not depend on any axioms" in line:

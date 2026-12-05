@@ -112,14 +112,14 @@ def closedKey (d : FramedLinks.Diagram) : Relative.Diagram :=
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem b_zero_matches : closedKey (close [] b) = closedKey panelB := by decide
+theorem b_zero_matches : closedKey (close [] b) = closedKey panelB := by decide +kernel
 
 def reversedC : FramedLinks.Diagram :=
   ⟨[(FramedLinks.rebase blackC (position (-7) blackC)).reverse,redC.reverse],[0,1],positiveC⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem c_zero_matches : closedKey (close [] c) = closedKey reversedC := by decide
+theorem c_zero_matches : closedKey (close [] c) = closedKey reversedC := by decide +kernel
 
 def commonBlack : Word :=
   [1, 2, 3, -4, 5, 6, 7, -8, 9, -10, 11, -12, 13, -5, 14, -3, -15, -16, 17, 18, 10, -9, -19, -1, 16, -17, 20, 19, 8, -7, -21, -14, 4, -22, 12, -11, -18, -20]

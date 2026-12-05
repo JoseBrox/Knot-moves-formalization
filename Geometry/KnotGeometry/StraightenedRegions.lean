@@ -69,12 +69,16 @@ theorem C_inside (p : R3) : gridC.insideR (straightC p) ↔ gridC.insideR p := b
   exact ⟨hn.1.le,hn.2.1.le,hn.2.2.1.le,hn.2.2.2.le⟩
 
 theorem chartA_box (p : R3) : chartA p ∈ box gridA ↔ p ∈ sourceBox gridA := by
-  change (gridA.insideR (straightA (flatten gridA p)) ∧ _ ∧ _) ↔ _
+  change (gridA.insideR (straightA (flatten gridA p)) ∧
+    -(width : ℝ) ≤ (straightA (flatten gridA p)).2.2 ∧
+    (straightA (flatten gridA p)).2.2 ≤ (width : ℝ)) ↔ _
   rw [A_inside,A_height]
   rfl
 
 theorem chartC_box (p : R3) : chartC p ∈ box gridC ↔ p ∈ sourceBox gridC := by
-  change (gridC.insideR (straightC (flatten gridC p)) ∧ _ ∧ _) ↔ _
+  change (gridC.insideR (straightC (flatten gridC p)) ∧
+    -(width : ℝ) ≤ (straightC (flatten gridC p)).2.2 ∧
+    (straightC (flatten gridC p)).2.2 ≤ (width : ℝ)) ↔ _
   rw [C_inside,C_height]
   rfl
 
@@ -102,7 +106,7 @@ theorem A0_surject (p : R3) (h : p ∈ vertical 30 200) :
   let t : Time := ⟨paramA0 s,by
     constructor <;> unfold paramA0 <;> linarith⟩
   refine ⟨linkMap panelA (sampleLink panelA edgeA0 t),⟨?_,?_⟩,?_⟩
-  · exact ⟨sampleLink panelA edgeA0 t,by decide,rfl⟩
+  · exact ⟨sampleLink panelA edgeA0 t,by change edgeA0.1.val ≠ 2; decide,rfl⟩
   · exact (trimA0 t).mpr ⟨s,hs,ht,rfl⟩
   · exact A0_straight s hs ht
 
@@ -121,7 +125,7 @@ theorem A1_surject (p : R3) (h : p ∈ vertical 30 (2200/23)) :
   let t : Time := ⟨paramA1 s,by
     constructor <;> unfold paramA1 <;> linarith⟩
   refine ⟨linkMap panelA (sampleLink panelA edgeA1 t),⟨?_,?_⟩,?_⟩
-  · exact ⟨sampleLink panelA edgeA1 t,by decide,rfl⟩
+  · exact ⟨sampleLink panelA edgeA1 t,by change edgeA1.1.val ≠ 2; decide,rfl⟩
   · exact (trimA1 t).mpr ⟨s,hs,ht,rfl⟩
   · exact A1_straight s hs ht
 
@@ -179,7 +183,7 @@ theorem C0_surject (p : R3) (h : p ∈ vertical 40 108) :
   let t : Time := ⟨paramC0 s,by
     constructor <;> unfold paramC0 <;> linarith⟩
   refine ⟨linkMap panelC (sampleLink panelC edgeC0 t),⟨?_,?_⟩,?_⟩
-  · exact ⟨sampleLink panelC edgeC0 t,by decide,rfl⟩
+  · exact ⟨sampleLink panelC edgeC0 t,by change edgeC0.1.val ≠ 1; decide,rfl⟩
   · exact (trimC0 t).mpr ⟨s,hs,ht,rfl⟩
   · exact C0_straight s hs ht
 
@@ -198,7 +202,7 @@ theorem C1_surject (p : R3) (h : p ∈ vertical 55 110) :
   let t : Time := ⟨paramC1 s,by
     constructor <;> unfold paramC1 <;> linarith⟩
   refine ⟨linkMap panelC (sampleLink panelC edgeC1 t),⟨?_,?_⟩,?_⟩
-  · exact ⟨sampleLink panelC edgeC1 t,by decide,rfl⟩
+  · exact ⟨sampleLink panelC edgeC1 t,by change edgeC1.1.val ≠ 1; decide,rfl⟩
   · exact (trimC1 t).mpr ⟨s,hs,ht,rfl⟩
   · exact C1_straight s hs ht
 
@@ -217,7 +221,7 @@ theorem C2_surject (p : R3) (h : p ∈ vertical (220/3) 110) :
   let t : Time := ⟨paramC2 s,by
     constructor <;> unfold paramC2 <;> linarith⟩
   refine ⟨linkMap panelC (sampleLink panelC edgeC2 t),⟨?_,?_⟩,?_⟩
-  · exact ⟨sampleLink panelC edgeC2 t,by decide,rfl⟩
+  · exact ⟨sampleLink panelC edgeC2 t,by change edgeC2.1.val ≠ 1; decide,rfl⟩
   · exact (trimC2 t).mpr ⟨s,hs,ht,rfl⟩
   · exact C2_straight s hs ht
 

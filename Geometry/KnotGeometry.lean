@@ -22,3 +22,4 @@ import KnotGeometry.SmoothCollarGluing
 import KnotGeometry.SourcePassages
 import KnotGeometry.CollarStraightening
 import KnotGeometry.ProductFraming
+import KnotGeometry.GlobalFraming

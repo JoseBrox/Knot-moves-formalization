@@ -80,9 +80,9 @@ theorem seam_of_equal (a b : Torus) (h : leftEmbedding a = rightEmbedding b) :
     · exact Subtype.ext (congrArg (fun x : BidiskBoundary => x.val.2) h).symm
     · rfl
   calc
-    _ = Quot.mk _ (.inl (meridional c)) := congrArg (fun x => Quot.mk _ (.inl x)) ha
+    _ = Quot.mk _ (.inl (meridional c)) := congrArg (fun x : Torus => Quot.mk (Seam meridional fillingInclusion) (Sum.inl x)) ha
     _ = Quot.mk _ (.inr (fillingInclusion c)) := Quot.sound (Seam.join c)
-    _ = _ := congrArg (fun x => Quot.mk _ (.inr x)) hb.symm
+    _ = _ := congrArg (fun x : Torus => Quot.mk (Seam meridional fillingInclusion) (Sum.inr x)) hb.symm
 
 theorem toBidisk_injective : Function.Injective toBidisk := by
   intro a b

@@ -81,9 +81,30 @@ theorem center_injective (r : ℝ) (hr : 0<r) : Function.Injective (center r) :=
   rw [center_norm r hr,center_norm r hr] at hn
   have hc (z : ℝ) : r*(2*z/(r*(z^2+1)))=2*z/(z^2+1) := by
     have hz : z^2+1≠0 := by positivity
-    field_simp [hr.ne',hz]
+    field_simp [hr.ne',hz] <;> ring
   rw [hc,hc] at hn
-  fin_cases i <;> fin_cases j <;> norm_num [point_norm0,point_norm1,point_norm2] at hn ⊢
+  fin_cases i <;> fin_cases j
+  · rfl
+  · exfalso
+    change 2*‖diskPoint 0‖/(‖diskPoint 0‖^2+1)=2*‖diskPoint 1‖/(‖diskPoint 1‖^2+1) at hn
+    norm_num [point_norm0,point_norm1] at hn
+  · exfalso
+    change 2*‖diskPoint 0‖/(‖diskPoint 0‖^2+1)=2*‖diskPoint 2‖/(‖diskPoint 2‖^2+1) at hn
+    norm_num [point_norm0,point_norm2] at hn
+  · exfalso
+    change 2*‖diskPoint 1‖/(‖diskPoint 1‖^2+1)=2*‖diskPoint 0‖/(‖diskPoint 0‖^2+1) at hn
+    norm_num [point_norm1,point_norm0] at hn
+  · rfl
+  · exfalso
+    change 2*‖diskPoint 1‖/(‖diskPoint 1‖^2+1)=2*‖diskPoint 2‖/(‖diskPoint 2‖^2+1) at hn
+    norm_num [point_norm1,point_norm2] at hn
+  · exfalso
+    change 2*‖diskPoint 2‖/(‖diskPoint 2‖^2+1)=2*‖diskPoint 0‖/(‖diskPoint 0‖^2+1) at hn
+    norm_num [point_norm2,point_norm0] at hn
+  · exfalso
+    change 2*‖diskPoint 2‖/(‖diskPoint 2‖^2+1)=2*‖diskPoint 1‖/(‖diskPoint 1‖^2+1) at hn
+    norm_num [point_norm2,point_norm1] at hn
+  · rfl
 
 theorem center_inner (R : Radii)
     (h : ∀ p : BlackDomain, ‖(blackSphere p).val.1‖<R.r)
@@ -118,8 +139,7 @@ theorem small_arc (r : ℝ) (hr : 0<r) (S : Supports (center r))
     (profile_continuousOn r hr i).comp angleParam_continuous.continuousOn (fun s hs => hs)
   let B (i : Fin 3) : Set ℝ := {s | ‖P i s-center r i‖<S.r}
   have hb (i : Fin 3) : IsOpen (A∩B i) := by
-    rw [inter_comm]
-    exact ((hp i).sub continuousOn_const).norm.preimage_isOpen_of_isOpen ha
+    exact ((hp i).sub (continuousOn_const : ContinuousOn (fun _ : ℝ => center r i) A)).norm.isOpen_inter_preimage ha
       (isOpen_Iio : IsOpen (Iio S.r))
   have hmem (i : Fin 3) : (2:ℝ)∈A∩B i := by
     refine ⟨htwo,?_⟩
@@ -253,6 +273,7 @@ theorem checkerScale_value (M : Model l h) (ε s : ℝ) (hε : ε<1)
       field_simp [M.a_pos.ne']
       <;> ring
     rw [he,anchor,baseCoeff,Complex.real_smul,Complex.real_smul,Complex.ofReal_div]
+    push_cast
     ring
   · rfl
 
@@ -430,7 +451,7 @@ theorem relative_replacement (N : Match) :
         {x | x.2=meridianParam (s:AddCircle (4:ℝ))}) =
         N.H.symm '' twistedFibre N s := by
     rw [← exact_replacement_fibre N s hs,Set.image_image]
-    have he : N.H.symm ∘ N.H = id := funext N.H.symm_apply_apply
+    have he : (fun x : Torus => N.H.symm (N.H x)) = id := funext N.H.symm_apply_apply
     rw [he,Set.image_id]
   ext x
   constructor

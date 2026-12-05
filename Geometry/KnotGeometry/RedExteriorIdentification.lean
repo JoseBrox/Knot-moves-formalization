@@ -95,8 +95,10 @@ def blackInTorus (R : Radii) (h : ∀ p : BlackDomain, ‖(blackSphere p).val.1�
     (p : BlackDomain) : Torus := plusExterior R (blackExterior R h p)
 
 theorem blackInTorus_continuous (R : Radii) (h : ∀ p : BlackDomain, ‖(blackSphere p).val.1‖≤R.r) :
-    Continuous (blackInTorus R h) :=
-  (plusExterior R).continuous.comp (blackSphere_continuous.subtype_mk _)
+    Continuous (blackInTorus R h) := by
+  have hc : Continuous (blackExterior R h) :=
+    blackSphere_continuous.subtype_mk (fun p => (plus_exterior_criterion R (blackSphere p)).mpr (h p))
+  exact (plusExterior R).continuous.comp hc
 
 theorem blackInTorus_injective (R : Radii) (h : ∀ p : BlackDomain, ‖(blackSphere p).val.1‖≤R.r) :
     Function.Injective (blackInTorus R h) := by
@@ -151,7 +153,7 @@ theorem unit_real_neg (z : ℂ) (h : z≠0) (hi : z.im=0) (hr : z.re<0) :
   change z/(‖z‖:ℂ)=-1
   rw [he,Complex.norm_real,Real.norm_of_nonpos hr.le,Complex.ofReal_neg]
   have hn : (z.re:ℂ)≠0 := by exact_mod_cast hr.ne
-  field_simp [hn]
+  field_simp [hn] <;> ring
 
 theorem unit_real_pos (z : ℂ) (h : z≠0) (hi : z.im=0) (hr : 0<z.re) :
     (SolidTorusExtension.unitFactor z h : ℂ)=1 := by
@@ -167,7 +169,7 @@ theorem phase_zero (p : GraphComplement gridC) (h : gridC.diffR p.val=0) :
   classical
   apply Subtype.ext
   rw [graph_zero gridC p h]
-  have hi : (second p).im=0 := by rw [second_im,h]; ring
+  have hi : (second p).im=0 := by rw [second_im,h] <;> ring
   have hs : (redChart p.val).2=0 := by rw [redChart_height,h,mul_zero]
   have hne : ‖(redChart p.val).1‖≠1 := by
     intro he
@@ -232,8 +234,7 @@ theorem actual_meridian_disk (R : Radii) :
     have he : exteriorPhase w=negativeAngle := by
       rw [phase_zero w hx.2]
       apply Subtype.ext
-      rw [graph_zero gridC w hx.2,if_pos hx.1]
-      rfl
+      rw [graph_zero gridC w hx.2,if_pos hx.1] <;> rfl
     let t := capTo R.r R.r_pos R.r_lt y
     have ht : t.2=negativeAngle := he
     refine ⟨t.1,?_⟩
@@ -249,8 +250,8 @@ theorem actual_meridian_disk (R : Radii) :
     have hr : p.val.2.re<0 := by
       rw [hB,Complex.smul_re]
       simp only [smul_eq_mul,Complex.neg_re,Complex.one_re,mul_neg,mul_one]
-      exact neg_neg_of_pos (normalRadius_pos R.r_pos R.r_lt z)
-    have hn : p.val≠((0,1):ℂ × ℂ) := by
+      exact neg_lt_zero.mpr (normalRadius_pos R.r_pos R.r_lt z)
+    have hn : p.val ≠ ((0,1) : ℂ × ℂ) := by
       intro he
       rw [he] at hr
       norm_num at hr

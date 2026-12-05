@@ -17,7 +17,7 @@ open GraphMeridian FramingWinding
 theorem unitExp_im (a : ℝ) : (GraphMeridian.unitExp a : ℂ).im = Real.sin a := by
   change (Circle.exp a : ℂ).im = _
   rw [Circle.coe_exp,Complex.exp_mul_I]
-  simp [Complex.add_im,Complex.mul_im]
+  simp [Complex.add_im,Complex.mul_im,Complex.sin_ofReal_re]
 
 def heightRatio (g : Rectangle) (p : R3) : ℝ :=
   10*p.2.2/GraphMeridian.denom g p
@@ -81,7 +81,7 @@ theorem graph_im_down (g : Rectangle) (p : GraphComplement g) (h : g.diffR p.val
 /-- On the flattened central plane the phase is minus one in the disk
     interior and one outside. The boundary is not in the complement. -/
 theorem graph_zero (g : Rectangle) (p : GraphComplement g) (h : g.diffR p.val=0) :
-    (graphPhase g p : ℂ) = (if g.insideR p.val then -1 else 1) := by
+    (graphPhase g p : ℂ) = @ite ℂ (g.insideR p.val) (Classical.propDecidable _) (-1) 1 := by
   classical
   by_cases hi : g.insideR p.val
   · have hm : 0 ≤ margin g (flatten g p.val) := by
@@ -111,15 +111,15 @@ variable {X : Type*} [TopologicalSpace X]
 theorem continuous_phase_correction (F G : X → Circle)
     (hF : Continuous F) (hG : Continuous G)
     (hne : ∀ x, (F x : ℂ) ≠ -(G x : ℂ)) :
-    ∃ a : X → ℝ, Continuous a ∧ ∀ x, F x = G x*Circle.exp (a x) := by
-  let R : X → Circle := fun x => F x / G x
-  have hR : Continuous R := hF.div hG
+    ∃ a : X → ℝ, Continuous a ∧ ∀ x, F x = G x*GraphMeridian.unitExp (a x) := by
+  let R : X → Circle := fun x => F x * (G x)⁻¹
+  have hR : Continuous R := hF.mul hG.inv
   have hr (x : X) : (R x : ℂ) ≠ -1 := by
     intro he
     have hm : (R x : ℂ)*(G x : ℂ) = (F x : ℂ) := by
       rw [← Circle.coe_mul]
-      change ((F x/G x*G x : Circle):ℂ)=(F x : ℂ)
-      simp
+      change ((F x*(G x)⁻¹*G x : Circle):ℂ)=(F x : ℂ)
+      rw [mul_assoc,inv_mul_cancel,mul_one]
     rw [he,neg_one_mul] at hm
     exact hne x hm.symm
   have hs (x : X) : (R x : ℂ) ∈ Complex.slitPlane := by
@@ -129,21 +129,25 @@ theorem continuous_phase_correction (F G : X → Circle)
     have hh := Circle.exp_arg (R x)
     change Circle.exp (Complex.arg (R x : ℂ))=R x at hh
     rw [he] at hh
-    have hv := congrArg (fun u : Circle => (u:ℂ)) hh
+    have hv : (Circle.exp Real.pi : ℂ)=(R x : ℂ) :=
+      congrArg (fun u : _root_.Circle => (u:ℂ)) hh
     rw [Circle.coe_exp,Complex.exp_pi_mul_I] at hv
     exact hr x hv.symm
   let a : X → ℝ := fun x => Complex.arg (R x : ℂ)
   have hc : Continuous a := by
     apply continuous_iff_continuousAt.mpr
     intro x
+    have hc' : Continuous (fun x : X => (R x : ℂ)) :=
+      continuous_subtype_val.comp hR
+    change ContinuousAt (fun x : X => Complex.arg (R x : ℂ)) x
     exact (Complex.continuousAt_arg (hs x)).comp
-      (continuous_subtype_val.comp hR).continuousAt
+      (hc'.continuousAt : ContinuousAt (fun x : X => (R x : ℂ)) x)
   refine ⟨a,hc,?_⟩
   intro x
-  have he : Circle.exp (a x)=R x := Circle.exp_arg (R x)
+  have he : GraphMeridian.unitExp (a x)=R x := Circle.exp_arg (R x)
   rw [he]
-  change F x=G x*(F x/G x)
-  rw [mul_comm (G x),div_mul_cancel]
+  change F x=G x*(F x*(G x)⁻¹)
+  rw [← mul_assoc,mul_comm (G x) (F x),mul_assoc,mul_inv_cancel,mul_one]
 
 theorem same_side_not_opposite (F G : X → Circle) (s : X → ℝ)
     (hup : ∀ x, 0<s x → 0<(F x : ℂ).im ∧ 0≤(G x : ℂ).im)

@@ -55,6 +55,8 @@ The corrected graph-meridian and smooth torus-seam candidates remain on their re
 
 [TorusSeamAtlas.lean](Geometry/KnotGeometry/TorusSeamAtlas.lean) gives actual smooth angular rotations and the angular swap on the standard smooth boundary torus. It constructs a charted space on the signed quotient collar using the ordinary sphere-product atlas, independently of any proposed surgery diffeomorphism. The transition maps are exactly the standard product transitions. The +1 attaching angular map is identified with the swap followed by the positive rotation; the signed product rotation has the verified seam coordinates. [Audit 47514076628](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47514076628) passed all ten declarations. Full global smooth atlases of the actual source surgery quotients, and their compatibility with the actual surgery maps, remain open.
 
+[StereographicExterior.lean](Geometry/KnotGeometry/StereographicExterior.lean) gives explicit mutually inverse stereographic homeomorphisms between complex-plane times the real line and the punctured Euclidean unit 3-sphere. The round unit circle in the central plane maps exactly to the coordinate unknot. For every exterior cap |a|≤r with 0<r<1, it constructs actual solid-torus coordinates with meridian equal to the normalized second complex coordinate. A compact subset avoiding the core is contained in some such cap, with positive room for the deleted tube. All eleven declarations passed [47515558413](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47515558413). The source rounding and comparison with the graph meridional phase are additional obligations.
+
 ## Start here
 
 - [Master proof plan](docs/PLAN.md) — scope, proof obligations and acceptance criteria.

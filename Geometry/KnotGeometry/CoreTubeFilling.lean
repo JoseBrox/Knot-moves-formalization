@@ -40,7 +40,7 @@ theorem scaledDisk_injective (r : ℝ) (hr : 0<r) (hr' : r<1) :
   have he := congrArg (fun z : Disk => z.val) h
   change r • z.val=r • w.val at he
   have hh := congrArg (fun z : ℂ => r⁻¹ • z) he
-  rw [smul_smul,smul_smul,inv_mul_cancel₀ hr.ne',one_smul,one_smul] at hh
+  simp only [smul_smul,inv_mul_cancel₀ hr.ne',one_smul] at hh
   exact hh
 
 def coreMap (r : ℝ) (hr : 0<r) (hr' : r<1) (x : Torus) : Torus :=
@@ -53,8 +53,9 @@ theorem coreMap_continuous (r : ℝ) (hr : 0<r) (hr' : r<1) :
 theorem coreMap_injective (r : ℝ) (hr : 0<r) (hr' : r<1) :
     Function.Injective (coreMap r hr hr') := by
   intro x y he
-  exact Prod.ext (scaledDisk_injective r hr hr' (congrArg Prod.fst he))
-    (congrArg Prod.snd he)
+  have h1 : scaledDisk r hr hr' x.1=scaledDisk r hr hr' y.1 := congrArg (fun z : Torus => z.1) he
+  have h2 : x.2=y.2 := congrArg (fun z : Torus => z.2) he
+  exact Prod.ext (scaledDisk_injective r hr hr' h1) h2
 
 theorem coreMap_image (r : ℝ) (hr : 0<r) (hr' : r<1) :
     coreMap r hr hr' '' tubeInterior={x : Torus | ‖x.1.val‖<r} := by
@@ -152,8 +153,9 @@ theorem exchange_involutive (x : E r hr hr') :
     rw [(exchange_coordinates r hr hr' _).1,exchange_radius,
       (exchange_coordinates r hr hr' x).2]
     change ‖x.val.1.val‖ • (x.val.1.val/(‖x.val.1.val‖:ℂ))=x.val.1.val
-    rw [Complex.real_smul,mul_div_assoc, mul_comm (‖x.val.1.val‖:ℂ),mul_div_cancel_right₀]
-    exact Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (exterior_nonzero r hr hr' x))
+    rw [Complex.real_smul]
+    have hn : (‖x.val.1.val‖:ℂ)≠0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (exterior_nonzero r hr hr' x))
+    field_simp [hn] <;> ring
   · rw [(exchange_coordinates r hr hr' _).2]
     change unitFactor (‖x.val.1.val‖ • x.val.2.val) _=x.val.2
     exact unit_scaled_circle _ (hr.trans_le (exterior_radius r hr hr' x)) _ _
@@ -184,8 +186,11 @@ theorem exchange_seam (b : Port Unit) :
   · apply Subtype.ext
     change ‖r • u.val‖ • v.val=r • v.val
     rw [norm_smul,Real.norm_of_nonneg hr.le,circleNorm,mul_one]
-  · change unitFactor (r • u.val) _=u
-    exact unit_scaled_circle r hr u _
+  · have hn : r • u.val≠0 := by
+      rw [← norm_ne_zero_iff,norm_smul,Real.norm_of_nonneg hr.le,circleNorm,mul_one]
+      exact hr.ne'
+    change unitFactor (r • u.val) hn=u
+    exact unit_scaled_circle r hr u hn
 
 /-- Actual 0 surgery on the core inside a solid torus. -/
 def coreFilled : Filled (coreTube r hr hr') ≃ₜ Torus :=
@@ -219,7 +224,10 @@ theorem coreFilled_outer (b : Boundary) :
   · apply Subtype.ext
     change ‖b.1.val‖ • b.2.val=b.2.val
     rw [circleNorm,one_smul]
-  · change unitFactor b.1.val _=b.1
+  · have hn : b.1.val≠0 := by
+      rw [← norm_ne_zero_iff,circleNorm]
+      norm_num
+    change unitFactor b.1.val hn=b.1
     apply Subtype.ext
     change b.1.val/(‖b.1.val‖:ℂ)=b.1.val
     rw [circleNorm,Complex.ofReal_one,div_one]
@@ -229,6 +237,7 @@ variable (H : Disk ≃ₜ Disk) (hH : ∀ w : Circle,H (asDisk w)=asDisk w)
 
 def baseChange : Torus ≃ₜ Torus := H.prodCongr (Homeomorph.refl Circle)
 
+include hH in
 theorem baseChange_outer (b : Boundary) :
     baseChange H (fillingInclusion b)=fillingInclusion b :=
   Prod.ext (hH b.1) rfl
@@ -244,6 +253,7 @@ def parallelOuterClass (b : Boundary) : Filled (parallelTube r hr hr' H) :=
 
 /-- A disk change fixing the outer circle preserves the outer
 boundary point represented by the exterior class. -/
+include hH in
 theorem parallelOuter_point (b : Boundary) :
     ∃ x : Exterior (parallelTube r hr hr' H), x.val=fillingInclusion b ∧
       parallelOuterClass r hr hr' H b=Quot.mk _ (.inl x) := by

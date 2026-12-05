@@ -60,6 +60,10 @@ A monogon permits type I; a bigon with opposite handedness and consistent over/u
 
 The three box strands and the single upper horizontal strand cross a prospective separating sphere. A general explicit ambient-isotopy lemma is proved in [TWIST.md](TWIST.md). Independently of that lemma, [Lean/Figure2.lean](../Lean/Figure2.lean) now gives a kernel-checked combinatorial reduction for every integer exponent. Its right tangle uses precisely the crossings H,I,J,K,L, with the three box endpoints and the upper horizontal endpoint. The published journal figure was reinspected and corroborates the four-end cut; external independent visual review and the formal geometric soundness of the calculus remain open. Framing is transported, not identified with writhe.
 
+## Reconstructed control diagrams
+
+All four codes are displayed with their independent Spherogram redraws in the [README](../README.md); see [CONTROL.md](CONTROL.md) for the exact graphical round trip and source comparison.
+
 ## Remaining visual work
 
 Independently retrace D, including the crowded crossings at left and the exact box boundary. Candidate traces of all three earlier panels, including their component framings, twist slots, signs, and the disappearing blue bridge, are now recorded in [PANELS.md](PANELS.md). Independently review their crossings and the proposed surgery hypotheses before claiming full transitions. An unknot label or determinant calculation cannot replace a Reidemeister certificate.

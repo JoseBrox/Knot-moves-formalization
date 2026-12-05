@@ -8,8 +8,8 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **2** | In progress |
-| Entire paper (cumulative, including Figure 2) | **2** | In progress; Figure 2 first |
+| First image — Figure 2 | **3** | In progress |
+| Entire paper (cumulative, including Figure 2) | **3** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
@@ -26,7 +26,7 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 | Geometric interpretation and boundary diffeomorphism | Open |
 | Full paper theorem for every m | Open |
 
-The whole picture is **not yet formalized**, even for m = 0. The verified uniform reduction of D concerns a candidate signed Gauss diagram, not all the arrows or the topological semantics. All four panel transcriptions are now available; they need independent visual review.
+The whole picture is **not yet formalized**, even for m = 0. The verified uniform reduction of D concerns a candidate signed Gauss diagram, not all the arrows or the topological semantics. All four panel transcriptions and independent Spherogram redraws are now available below. The geometric round trips passed; further independent review of the source crossing data remains necessary.
 
 ## Start here
 
@@ -44,6 +44,91 @@ A candidate signed Gauss word for the final panel with the twist box set to zero
 **Kernel checked:** Lean 4.19.0 accepts `zeroTwist_certificate` with no axioms and `zeroTwist_reduces` with `propext` only. The independent Python replay and axiom whitelist also passed ([CI evidence](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47446597691)). The new theorem `final_panel_reduces (m : Int)` uses only `propext`, and the two finite twist certificates have no axioms ([CI evidence](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47449613622)). These results are about the explicitly defined combinatorial move calculus; no claim of a completed geometric formalization of Figure 2 is made.
 
 The ten new Lean statements in [Figure2Panels.lean](Lean/Figure2Panels.lean) passed the [kernel and axiom audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47451351527): nine use no axioms and one uses only `propext`. See [the results ledger](results/STATUS.md) for precise limitations.
+
+## The exact Gauss codes and recovered control diagrams
+
+All four codes below are at **m = 0** (the twist boxes have no crossings). They are the actual words used by the Lean files, not simplified representations or inferred knot names. In each cyclic component word, `+i` (printed as `i`) denotes the **over** visit at crossing i, and `-i` the **under** visit. Separately, the list `positive` contains the positive-handed crossings, defined by the sign of det(tangent over, tangent under) in image coordinates (x right, y down); all other labels are negative-handed. The surgery coefficients are independent of writhe. For general m, the slots and full-twist convention are recorded in [the transcription](docs/FIGURE2.md), [earlier panels](docs/PANELS.md) and [the twist proof](docs/TWIST.md); the D family is explicitly evaluated in Lean.
+
+These SVGs are **redraws recovered from the codes alone**, not copies or tracings of Akbulut's figure. Spherogram 2.4.1 computes an orthogonal grid embedding, using no source coordinates. A separate exact geometric round-trip check enumerates segment intersections, recovers the oriented cyclic words and handedness, and rejects unintended intersections or overlaps. The display has no twist-box marks at m=0. In panel A, the two black components are distinguished by dark gray/black, and the blue and red components retain their roles. Labels are the same crossing numbers as in the words. The source and recovered geometries can differ dramatically by planar deformation and choice of exterior face.
+
+The local visual comparison is recorded in [docs/CONTROL.md](docs/CONTROL.md). **All four graphical round trips passed; visual fidelity is provisionally corroborated, not independently established for every source crossing.** In particular, B49 (also inherited by A) is obscured by a gap in the scan. Use the original figure when reviewing the control drawings.
+
+### Panel A — top
+
+```text
+Component 1 (upper black, framing 0):
+[26, 7, -27, -26, -25, -24, 23, 22, -21, -20, -19, -18, 17, 16, -15, -14,
+  -13, -12, -11, -10, -9, -8, 1, 2, 3, -4, -5, 6, -7, 27, -50, 51]
+
+Component 2 (lower black, framing 0):
+[48, -35, -16, 15, -34, 30, 10, 9, -29, 32, -2, 13, 33, 34, 35, 36,
+  -37, -38, 39, 40, 41, 42, -43, -44, 45, -46, -47, -48, -32, -49, 28, 29,
+  -30, -31, 12, -1, 49, -28, 8, 11, 31, -33, 14, -17, -36, 47, 52, -53]
+
+Component 3 (blue, framing 0):
+[50, 53, -52, -51]
+
+Component 4 (red, framing +1):
+[-3, 18, 37, -40, 21, -22, -41, 46, -45, 44, 25, -6, 5, 24, 43, -42,
+  -23, 20, -39, 38, 19, 4]
+
+positive = [2, 3, 4, 7, 9, 11, 13, 15, 16, 18, 20, 23, 24, 27, 29, 30,
+  32, 34, 36, 38, 39, 41, 44, 45, 46, 47, 50, 51]
+```
+
+![Panel A: independent Gauss-code redraw, m=0](data/redraws/A.svg)
+
+### Panel B — middle
+
+```text
+Component 1 (black, framing 0):
+[1, 2, 3, -4, -5, 6, -7, 27, 48, -35, -16, 15, -34, 30, 10, 9,
+  -29, 32, -2, 13, 33, 34, 35, 36, -37, -38, 39, 40, 41, 42, -43, -44,
+  45, -46, -47, -48, -32, -49, 28, 29, -30, -31, 12, -1, 49, -28, 8, 11,
+  31, -33, 14, -17, -36, 47, 26, 7, -27, -26, -25, -24, 23, 22, -21, -20,
+  -19, -18, 17, 16, -15, -14, -13, -12, -11, -10, -9, -8]
+
+Component 2 (red, framing +1):
+[-3, 18, 37, -40, 21, -22, -41, 46, -45, 44, 25, -6, 5, 24, 43, -42,
+  -23, 20, -39, 38, 19, 4]
+
+positive = [2, 3, 4, 7, 9, 11, 13, 15, 16, 18, 20, 23, 24, 27, 29, 30,
+  32, 34, 36, 38, 39, 41, 44, 45, 46, 47]
+```
+
+![Panel B: independent Gauss-code redraw, m=0](data/redraws/B.svg)
+
+### Panel C — bottom-left
+
+```text
+Component 1 (black, framing 0):
+[8, -9, 12, 17, -15, -6, 3, 19, -22, 23, -1, 2, -19, -20, 21, 22,
+  -23, -18, -17, -26, 25, -14, 10, 11, 13, 15, 16, -21, 20, 4, -5, -16,
+  18, -12, 14, 24, -29, -10, 9, -8, -11, -28, 27, -13, -7, 1, -2, -3,
+  -4, 5, 6, 7]
+
+Component 2 (red, framing +1):
+[-24, -25, 26, -27, 28, 29]
+
+positive = [4, 5, 8, 9, 10, 12, 13, 14, 15, 17, 20, 21, 25, 26, 27, 28]
+```
+
+![Panel C: independent Gauss-code redraw, m=0](data/redraws/C.svg)
+
+### Panel D — bottom-right
+
+```text
+Component 1 (black, framing -1):
+[8, -9, 12, 17, -15, -6, 3, 19, -22, 23, -1, 2, -19, -20, 21, 22,
+  -23, -18, -17, -14, 13, 15, 16, -21, 20, 4, -5, -16, 18, -12, 11, -10,
+  9, -8, 10, -11, 14, -13, -7, 1, -2, -3, -4, 5, 6, 7]
+
+positive = [4, 5, 8, 9, 12, 13, 14, 15, 17, 20, 21]
+```
+
+![Panel D: independent Gauss-code redraw, m=0](data/redraws/D.svg)
+
+Reproduce the controls with `python -m pip install -r code/requirements-redraw.txt` and `PYTHONHASHSEED=0 python code/redraw.py`. The [control job](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47454462482) produced the checked redraws. Spherogram is a visualization/checking dependency only, **not** a Lean proof dependency.
 
 ## Reproduce
 
@@ -71,7 +156,8 @@ The published paper is linked rather than copied: [author's preprint, Figure 2 (
 | --- | --- |
 | `docs/` | Mathematical specification, source transcription and plan |
 | `Lean/` | Small, auditable certificate checker and formal statements |
-| `code/` | Independent reproducibility tools |
+| `code/` | Independent reproducibility and drawing tools |
+| `data/redraws/` | Generated control SVGs from the actual Gauss codes |
 | `results/` | Evidence and status, including unresolved obligations |
 | `.github/workflows/` | Automated verification, when enabled |
 

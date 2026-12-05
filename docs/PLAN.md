@@ -11,17 +11,17 @@ Use three layers: **visual specification**, **combinatorial calculus**, and **ge
 | ID | Deliverable | Status |
 | --- | --- | --- |
 | P0 | Locate the original source; state the correct category and scope; initialize repository | Complete |
-| P1 | Transcribe final panel at m=0 with signs, rotation system and auditable coordinates | Candidate; planarity checked |
+| P1 | Transcribe final panel at m=0 with signs, rotation system and auditable coordinates | Candidate; planar; Spherogram graphical round trip passed |
 | P2 | Certify m=0 reduction by elementary moves in a small Lean checker | Kernel checked; Python cross-check passed |
 | P3 | Establish the twist-box convention and eliminate the parameter uniformly in m, not by finite testing | All-integer combinatorial theorem kernel checked; visual box identification / geometric semantics open |
-| P4 | Transcribe bottom-left and middle panels as oriented framed links, including red component | Candidate words recorded; exact rotation-system and matrix checks; external visual review open |
+| P4 | Transcribe bottom-left and middle panels as oriented framed links, including red component | Candidate words recorded; rotation-system, matrix and graphical round-trip checks passed; external visual review open |
 | P5 | Give explicit isotopy certificate middle to bottom-left; track framing | Matching linking matrices verified; bounded search unsuccessful; relative isotopy certificate open |
 | P6 | Give explicit +1 blow-down certificate bottom-left to final; verify unknot of the removed component, twist sign, linking and framing change | Red visit pattern and coefficient −1 kernel checked at m=0; crossing disk / twist insertion open |
 | P7 | Transcribe top panel and justify surgery/handle cancellation that yields the middle panel, with the boundary identification and all hypotheses | Candidate A, word splice for arbitrary slots, zero-twist framed output and block crossing sums kernel checked; geometric justification open |
 | P8 | Formalize geometric soundness of the combinatorial rules (or reuse audited library results), Dehn surgery and boundary preservation; assemble the Figure 2 theorem | Open |
 | P9 | Independent review, reproducible build and allowed-axiom audit of final statement | Open |
 
-P1 and P2 can iterate; no claim about the photo becomes final until P1's independent transcription review. P3 now has a kernel-checked uniform certificate based on a 24-move local tangle reduction, inverse cancellation and braid-context induction. P4–P7 may be attacked independently after P2; P8 can be developed concurrently.
+P1 and P2 can iterate; the [visual control workflow](CONTROL.md) is mandatory whenever a code is added or changed. no claim about the photo becomes final until P1's independent transcription review. P3 now has a kernel-checked uniform certificate based on a 24-move local tangle reduction, inverse cancellation and braid-context induction. P4–P7 may be attacked independently after P2; P8 can be developed concurrently.
 
 ## Representation and strategy
 

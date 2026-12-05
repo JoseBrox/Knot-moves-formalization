@@ -63,3 +63,5 @@ All four candidate projections are connected and have Euler characteristic 2 at 
 A bounded search of elementary reducing moves and R3, including a search with twist-slot cut edges preserved, did not find a B→C certificate. This is an unsuccessful search, not evidence that the pictured move is impossible. A next approach is a relative tangle isotopy with crossing insertions and/or a local tangle decomposition, retaining the three twist slots.
 
 Priorities: obtain independent review of these traces (especially B49), certify B→C relative to the twist box, identify and straighten the red crossing disk for C→D, justify A→B via the local handle move, and formalize the geometric semantics. The verified D reduction can then be composed with these moves.
+
+The independent Spherogram control diagrams and round-trip checks are recorded in [CONTROL.md](CONTROL.md) and the [README](../README.md). The obscured B49 remains explicitly provisional.

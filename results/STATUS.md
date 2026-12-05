@@ -73,3 +73,16 @@ blowdown_coefficient   no axioms
 [FramedLinks.lean](../Lean/FramedLinks.lean) defines explicit multi-component signed words, integer coefficients, local word operations and linking arithmetic. [Figure2Panels.lean](../Lean/Figure2Panels.lean) records the zero-twist A/B/C candidates and the local calculations. Independent Python rotation-system checks performed during transcription gave 53/55, 49/51, 29/31 crossings/faces respectively. The reproducible checker [check_panels.py](../code/check_panels.py) reconstructs these from the Lean data; its independent Python check step passed in [CI run 47451900472](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47451900472), job 145455529656. The audited Lean source is unchanged from the successful run 47451351527. The word splice matches B exactly, with a symbolic identity for arbitrary words inserted in the three unchanged slots. Both signs of one pure full twist contribute zero to the upper/lower crossing sum. The two remaining B/C components have the same linking matrix at zero twist; the red C visit pattern and the numerical blow-down coefficient −1 are kernel checked. None of these facts is a geometric soundness theorem.
 
 The B→C search has not established isotopy. Direct trial insertion of a full twist in the apparent red intervals failed the planar test, so no C→D word equivalence is asserted. The A→B geometric cancellation is still a proposed local explanation. The detailed trace landmarks and limitations are in [PANELS.md](../docs/PANELS.md). Figure 2 and the full paper remain incomplete. Prompt count remains two.
+
+## 2026-12-05 — prompt 3: independent control drawings
+
+Local installation attempts for Spherogram, SnapPy and Regina were blocked by network/DNS access. The Spherogram installation and actual reconstruction then succeeded through the repository's read-only [control workflow run 47454462482](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47454462482), job 145464277567. It reports:
+
+```text
+Panel A: 53 crossings; 4 components; exact geometric Gauss round trip passed
+Panel B: 49 crossings; 2 components; exact geometric Gauss round trip passed
+Panel C: 29 crossings; 2 components; exact geometric Gauss round trip passed
+Panel D: 23 crossings; 1 components; exact geometric Gauss round trip passed
+```
+
+All four SVG controls were generated from Lean data alone. The comparison with the source and remaining ambiguities are documented in [CONTROL.md](../docs/CONTROL.md). B49 and full independent visual review remain open; no crossing code was changed. The README now shows all four exact codes, each with its control redraw, and prompt counts of three for both goals. No change to proof semantics is claimed from the drawing software.

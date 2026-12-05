@@ -16,12 +16,12 @@ noncomputable section
 namespace KnotGeometry.TubeBoundaryCharacter
 open Set GlobalFraming FramingWinding FramingCoordinates
 open GraphPhaseComparison
-open SphericalRedTube RedExteriorIdentification GraphMeridian
+open SphericalRedTube RedExteriorIdentification GraphMeridian (BlackDomain blackLoop)
 
 abbrev I := ↥(Icc (0:ℝ) 1)
 
 def step (n j : ℕ) : I :=
-  ⟨min 1 ((j:ℝ)/n),min_le_min (by norm_num) (by positivity), min_le_left _ _⟩
+  ⟨min 1 ((j:ℝ)/n),le_min (by norm_num) (by positivity), min_le_left _ _⟩
 
 theorem step_val {n j : ℕ} (hn : 0<n) (hj : j≤n) :
     (step n j).val=(j:ℝ)/n := by
@@ -195,20 +195,15 @@ theorem red_on_source_tube (R : Radii)
     (T : Torus → Torus) (hT : Continuous T)
     (hc : ∀ t : ℝ, T (zeroDisk,Circle.exp (2*Real.pi*t))=blackInTorus R h (blackLoop t)) :
     Nonempty (BoundaryCharacter (fun b => (T (fillingInclusion b)).2) 0 (-1)) := by
-  obtain ⟨l,hl⟩ := actual_exterior_degree R h
   let F : Torus → Circle := fun x => (T x).2
   have he : (fun t => F (zeroDisk,Circle.exp (2*Real.pi*t))) =
       fun t => (blackInTorus R h (blackLoop t)).2 := by
     funext t
     exact congrArg Prod.snd (hc t)
-  let l' : AngleLift (fun t => F (zeroDisk,Circle.exp (2*Real.pi*t))) :=
-    he.symm ▸ l
-  have hl' : increment l'=((-1:ℤ):ℝ) := by
-    dsimp [l']
-    generalize he.symm = e
-    cases e
-    simpa using hl
-  exact boundary_from_core F (continuous_snd.comp hT) l' (-1) hl'
+  have hdeg := actual_exterior_degree R h
+  rw [← he] at hdeg
+  obtain ⟨l',hl'⟩ := hdeg
+  exact boundary_from_core F (continuous_snd.comp hT) l' (-1) (by simpa using hl')
 
 #print axioms homotopy_correction
 #print axioms shrink_continuous

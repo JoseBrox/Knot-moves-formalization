@@ -46,7 +46,7 @@ def inflateRadius (t : Interval) (x : Punctured) : ℝ :=
   (1-t.val)*‖x.val.1.val‖+t.val
 
 theorem inflateRadius_pos (t : Interval) (x : Punctured) :
-    0<inflateRadius t x := by
+    0 < inflateRadius t x := by
   have hn : 0<‖x.val.1.val‖ := norm_pos_iff.mpr x.property
   by_cases ht : t.val=1
   · simp [inflateRadius,ht]
@@ -87,7 +87,7 @@ theorem inflate_continuous : Continuous (fun p : Interval × Punctured => inflat
 theorem inflate_zero (x : Punctured) : inflate lo x=x := by
   apply Subtype.ext
   have he : inflateRadius lo x=‖x.val.1.val‖ := by simp [inflateRadius,lo]
-  change atRadius (angular x) (inflateRadius lo x) _ _=x.val
+  change atRadius (angular x) (inflateRadius lo x) (inflateRadius_pos lo x).le (inflateRadius_le lo x)=x.val
   rw [← angular_angle x]
   simp only [he]
   exact atRadius_recover x.val (norm_pos_iff.mpr x.property)
@@ -95,7 +95,7 @@ theorem inflate_zero (x : Punctured) : inflate lo x=x := by
 theorem inflate_one (x : Punctured) : inflate hi x=boundaryPoint (angular x) := by
   apply Subtype.ext
   have he : inflateRadius hi x=1 := by simp [inflateRadius,hi]
-  change atRadius (angular x) (inflateRadius hi x) _ _=fillingInclusion (angular x)
+  change atRadius (angular x) (inflateRadius hi x) (inflateRadius_pos hi x).le (inflateRadius_le hi x)=fillingInclusion (angular x)
   simp only [he]
   exact atRadius_one _
 
@@ -124,6 +124,7 @@ theorem compact_family_character {X : Type*} [MetricSpace X] [CompactSpace X]
   rw [hc] at hx
   have hneg : unitExp (-a x)=(unitExp (a x))⁻¹ := by
     rw [show -a x=((-1:ℤ):ℝ)*a x by push_cast; ring,unitExp_zpow,zpow_neg_one]
+  change F (g x)=(angular (g x)).1^k*(angular (g x)).2^l*unitExp (c.correction (angular (g x))-a x)
   rw [sub_eq_add_neg,unitExp_add,hneg,← mul_assoc, hx,mul_assoc,mul_inv_cancel, mul_one]
 
 /-- If the longitude of the compact family already has a continuous

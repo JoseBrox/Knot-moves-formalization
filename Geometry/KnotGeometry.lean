@@ -6,3 +6,4 @@ import KnotGeometry.FramedFilling
 import KnotGeometry.AmbientRotation
 import KnotGeometry.PolygonCycle
 import KnotGeometry.PolygonRealization
+import KnotGeometry.Figure2Realizations

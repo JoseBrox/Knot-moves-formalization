@@ -47,7 +47,8 @@ theorem bump_off (p : ℂ) (r : ℝ) (hr : 0<r) (z : ℂ) (hz : r≤‖z-p‖) :
     bump p r z=0 := by
   unfold bump
   apply max_eq_left
-  linarith [(le_div_iff₀ hr).mpr (by simpa using hz) : 1≤‖z-p‖/r]
+  have h : 1 ≤ ‖z-p‖/r := (le_div_iff₀ hr).mpr (by simpa using hz)
+  linarith
 
 def move (p : ℂ) (r : ℝ) (d z : ℂ) : ℂ := z+bump p r z • d
 
@@ -58,7 +59,7 @@ theorem move_continuous (p : ℂ) (r : ℝ) (d : ℂ) : Continuous (move p r d) 
 def inverseEquation (p : ℂ) (r : ℝ) (d y z : ℂ) : ℂ :=
   y-bump p r z • d
 
-def contractionConstant (r : ℝ) (hr : 0<r) (d : ℂ) : ℝ≥0 :=
+def contractionConstant (r : ℝ) (hr : 0<r) (d : ℂ) : NNReal :=
   ⟨‖d‖/r,div_nonneg (norm_nonneg _) hr.le⟩
 
 theorem inverse_contracts (p : ℂ) (r : ℝ) (hr : 0<r) (d : ℂ) (hd : ‖d‖<r) (y : ℂ) :
@@ -89,7 +90,7 @@ theorem moveInverse_continuous (p : ℂ) (r : ℝ) (hr : 0<r) (d : ℂ) (hd : �
     Continuous (moveInverse p r hr d hd) := by
   let K := contractionConstant r hr d
   have hk : 0<1-(K:ℝ) := sub_pos.mpr ((div_lt_one hr).mpr hd)
-  let L : ℝ≥0 := ⟨1/(1-(K:ℝ)),by positivity⟩
+  let L : NNReal := ⟨1/(1-(K:ℝ)),by positivity⟩
   apply (show LipschitzWith L (moveInverse p r hr d hd) from ?_).continuous
   apply LipschitzWith.of_dist_le_mul
   intro x y
@@ -313,10 +314,16 @@ theorem match_triples (a b : Fin 3 → ℂ)
     · exact hz
   have hci : Function.Injective c := by
     intro i j h
-    fin_cases i <;> fin_cases j <;> first | rfl |
-      exact False.elim (hyx h) | exact False.elim (hyx h.symm) |
-      exact False.elim (hzx h) | exact False.elim (hzx h.symm) |
-      exact False.elim (hzy h) | exact False.elim (hzy h.symm)
+    fin_cases i <;> fin_cases j
+    · rfl
+    · exact False.elim (hyx h.symm)
+    · exact False.elim (hzx h.symm)
+    · exact False.elim (hyx h)
+    · rfl
+    · exact False.elim (hzy h.symm)
+    · exact False.elim (hzx h)
+    · exact False.elim (hzy h)
+    · rfl
   have hcS : ∀ i,c i∉S := by
     intro i
     fin_cases i

@@ -95,7 +95,7 @@ jobs:
                        "rotation_add", "rotation_minus_one", "reframe", "reframe_removed",
                        "reframe_core", "reframe_attach", "polynomialFactor_value", "collarMap_smooth",
                        "collar_inverse", "rotation_slope", "hopf", "hopf_removed",
-                       "hopfExteriorHomeo", "hopf_seams", "hopf_cancel", "hopfSphere", "roundHopfSphere"):
+                       "hopfExteriorHomeo", "hopf_seams", "hopf_cancel", "hopfSphere", "roundHopfSphere", "hopfWithOthers"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

@@ -38,3 +38,4 @@ import KnotGeometry.CheckerExteriorTwist
 import KnotGeometry.RedMeridianArc
 import KnotGeometry.MovingPunctures
 import KnotGeometry.TubeBoundaryCharacter
+import KnotGeometry.SourceCheckerMatch

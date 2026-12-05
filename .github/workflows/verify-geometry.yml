@@ -80,6 +80,7 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/RedMeridianArc.olean KnotGeometry/RedMeridianArc.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/MovingPunctures.olean KnotGeometry/MovingPunctures.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/TubeBoundaryCharacter.olean KnotGeometry/TubeBoundaryCharacter.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/SourceCheckerMatch.olean KnotGeometry/SourceCheckerMatch.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -141,7 +142,8 @@ jobs:
                        "localFactor_continuous", "localFactor_nonzero", "checker_not_opposite", "checker_correction", "model_exists", "exterior_core", "exterior_fixed", "exterior_boundary", "exterior_seam", "checkerPlusWithOthers", "checker_fixed_off", "scaledBase_bound", "checker_paths",
                        "round_range", "round_exact_region", "compact_level_neighbourhood", "common_angle_neighbourhood", "common_meridian_arc", "height_gap", "height_continuousOn", "angle_height", "height_unique", "profile_continuousOn", "source_arc_profiles",
                        "supports_exist", "triple_supported", "triple_centers", "move_joint", "motion_joint", "motion", "motion_boundary", "motion_centers", "arcCoord_continuous", "arcCoord_range", "arcCoord_value",
-                       "homotopy_correction", "shrink_continuous", "tube_core_correction", "core_character", "boundary_from_core", "red_on_source_tube"):
+                       "homotopy_correction", "shrink_continuous", "tube_core_correction", "core_character", "boundary_from_core", "red_on_source_tube",
+                       "strict_cap", "center_injective", "center_inner", "small_arc", "displacement_continuous", "checkerScale_value", "match_exists", "replacement_seam", "replacement_fixed", "exact_replacement_fibre", "relative_replacement", "sourceReplacementFilling"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

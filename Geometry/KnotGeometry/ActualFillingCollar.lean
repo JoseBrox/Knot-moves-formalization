@@ -17,6 +17,8 @@ namespace KnotGeometry.ActualFillingCollar
 open Set FramingCoordinates TorusSeamAtlas SolidTorusExtension
 open scoped Topology Manifold ContDiff
 
+local instance : Fact (Module.finrank ℝ ℂ = 1+1) := finrank_real_complex_fact'
+
 abbrev Angular := Boundary ≃ₜ Boundary
 
 def attach (h : Angular) (b : Boundary) : Torus := fillingInclusion (h b)
@@ -104,7 +106,7 @@ def signed (h : Angular) : Q h → Boundary × ℝ :=
         change (h.symm (angle (fillingInclusion (h b))),1-‖(h b).1.val‖)=
           (angle (fillingInclusion b),‖b.1.val‖-1)
         rw [angle_boundary,angle_boundary,Homeomorph.symm_apply_apply,
-          circleNorm,circleNorm,sub_self,sub_self])
+          circleNorm,circleNorm]; simp)
 
 theorem signed_left (h : Angular) (x : Torus) :
     signed h (left h x)=(h.symm (angle x),1-‖x.1.val‖) := rfl
@@ -219,11 +221,11 @@ theorem atRadius_recover (x : Torus) (h : 0<‖x.1.val‖) :
 
 def posPiece (h : Angular) (p : Strip) (hp : 0≤p.val.2) : Torus :=
   atRadius (h p.val.1) (1-p.val.2)
-    (by have hh := (abs_lt.mp p.property).2; linarith) (by linarith)
+    (by have hh := (abs_lt.mp (show |p.val.2| < (1/2:ℝ) from p.property)).2; linarith) (by linarith)
 
 def negPiece (p : Strip) (hp : p.val.2≤0) : Torus :=
   atRadius p.val.1 (1+p.val.2)
-    (by have hh := (abs_lt.mp p.property).1; linarith) (by linarith)
+    (by have hh := (abs_lt.mp (show |p.val.2| < (1/2:ℝ) from p.property)).1; linarith) (by linarith)
 
 def fromStripRaw (h : Angular) (p : Strip) : Q h :=
   if hp : 0≤p.val.2 then left h (posPiece h p hp)
@@ -259,6 +261,7 @@ theorem fromStrip_radius (h : Angular) (p : Strip) :
     exact atRadius_norm _ _ _ _
   · rw [fromStrip_neg h p (le_of_not_ge hp),abs_of_nonpos (le_of_not_ge hp)]
     change ‖(negPiece p (le_of_not_ge hp)).1.val‖=1- -p.val.2
+    unfold negPiece
     rw [atRadius_norm]
     ring
 
@@ -317,21 +320,23 @@ theorem strip_inverse (h : Angular) (p : Strip) : toStrip h (fromStrip h p)=p :=
   change signed h (fromStripRaw h p)=p.val
   by_cases hp : 0≤p.val.2
   · rw [fromStrip_pos h p hp,signed_left]
-    have hpos : 0<1-p.val.2 := by have hh := (abs_lt.mp p.property).2; linarith
+    have hpos : 0<1-p.val.2 := by have hh := (abs_lt.mp (show |p.val.2| < (1/2:ℝ) from p.property)).2; linarith
     have ha : angle (posPiece h p hp)=h p.val.1 := atRadius_angle _ _ hpos _
     rw [ha,Homeomorph.symm_apply_apply]
     apply Prod.ext
     · rfl
     · change 1-‖(posPiece h p hp).1.val‖=p.val.2
+      unfold posPiece
       rw [atRadius_norm]
       ring
   · rw [fromStrip_neg h p (le_of_not_ge hp),signed_right]
-    have hpos : 0<1+p.val.2 := by have hh := (abs_lt.mp p.property).1; linarith
+    have hpos : 0<1+p.val.2 := by have hh := (abs_lt.mp (show |p.val.2| < (1/2:ℝ) from p.property)).1; linarith
     have ha : angle (negPiece p (le_of_not_ge hp))=p.val.1 := atRadius_angle _ _ hpos _
     rw [ha]
     apply Prod.ext
     · rfl
     · change ‖(negPiece p (le_of_not_ge hp)).1.val‖-1=p.val.2
+      unfold negPiece
       rw [atRadius_norm]
       ring
 
@@ -418,7 +423,7 @@ theorem rotate_angle (n : ℤ) (x : Torus) (hx : x.1.val≠0) :
     apply Subtype.ext
     change (rotation n x).1.val/(‖(rotation n x).1.val‖:ℂ)=
       ((x.2^n:Circle):ℂ)*(x.1.val/(‖x.1.val‖:ℂ))
-    rw [(rotation_coordinates n x).1,rotation_norm,mul_div_assoc]
+    rw [rotation_norm,(rotation_coordinates n x).1,mul_div_assoc]
   · rfl
 
 theorem rotate_signed (h : Angular) (n : ℤ) (q : Q h) (hq : q∈collarSet h) :

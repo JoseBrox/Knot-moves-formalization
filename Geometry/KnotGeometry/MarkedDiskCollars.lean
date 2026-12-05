@@ -24,9 +24,9 @@ def bicollar (g : Rectangle) (d : ℝ) :
   toFun := fun p => ⟨(p.1.val.1,p.1.val.2,
     p.2.val + heightR g.terms p.1.val),by
       refine ⟨p.1.property,?_⟩
-      change -d ≤ p.2.val + heightR g.terms p.1.val - heightR g.terms p.1.val ∧ _
-      rw [add_sub_cancel_right]
-      exact p.2.property⟩
+      change -d ≤ p.2.val + heightR g.terms p.1.val - heightR g.terms p.1.val ∧
+        p.2.val + heightR g.terms p.1.val - heightR g.terms p.1.val ≤ d
+      simpa only [add_sub_cancel_right] using (show -d ≤ p.2.val ∧ p.2.val ≤ d from p.2.property)⟩
   invFun := fun x => (⟨projection x.val,x.property.1⟩,⟨g.diffR x.val,x.property.2⟩)
   left_inv := by
     intro p

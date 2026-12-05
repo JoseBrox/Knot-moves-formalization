@@ -30,7 +30,7 @@ jobs:
         working-directory: Geometry
         run: |
           lake update
-          lake build KnotGeometry.MarkedDiskCollars
+          lake build DiagramCore KnotGeometry.MarkedDiskCollars
       - name: Check geometry and axioms
         working-directory: Geometry
         shell: bash

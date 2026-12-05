@@ -85,6 +85,8 @@ The preceding main integration [audit 47517092296](https://github.com/JoseBrox/K
 
 [MiterEdge.lean](Geometry/KnotGeometry/MiterEdge.lean) proves local rational-inverse ambient charts for rectilinear polygonal tube edges with shared miter cross-sections, including positivity, injectivity, the common endpoint plane, separation of adjacent half-open edge patches, and genuine open neighborhoods at vertices. All ten declarations passed [47536507721](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47536507721) with the permitted axioms. The global cyclic tube assembly and the concrete black frame certificate are separate review candidates; this module is the local geometric foundation, not a normalized framed knot theorem.
 
+[MiterTube.lean](Geometry/KnotGeometry/MiterTube.lean) assembles the actual rational-inverse miter edge charts into an embedded product tube for any embedded polygon with certified shared transverse sections. Compact separation handles all nonadjacent pairs, the common miter planes handle adjacent pairs, and the explicit inverse handles points on one edge. The tube interior is proved open, including at the vertices; its core has exactly the original polygon parameter. All twelve declarations passed [47538507461](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47538507461). This is a general reference-tube existence theorem in the topological category, not yet a preferred framing or a source-specific tube certificate.
+
 ## Start here
 
 - [Master proof plan](docs/PLAN.md) — scope, proof obligations and acceptance criteria.

@@ -12,6 +12,9 @@ open scoped Topology
 def innerSet : Set Torus := {x | ‖x.1.val‖ < 1}
 abbrev Inner := ↥innerSet
 
+local instance innerDecidable (x : Torus) : Decidable (x ∈ innerSet) :=
+  Classical.propDecidable _
+
 theorem inner_open : IsOpen innerSet :=
   isOpen_lt (continuous_subtype_val.comp continuous_fst).norm continuous_const
 

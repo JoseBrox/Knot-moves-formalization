@@ -44,11 +44,12 @@ theorem rounded_box (x : R3) :
     (gridC.insideR x ∧ -(width:ℝ)≤x.2.2 ∧ x.2.2≤(width:ℝ))
   rw [rounded_inside,rounded_height]
   norm_num [MarkedDiskCollars.width]
+  intro _
   constructor
-  · rintro ⟨a,b,c⟩
-    exact ⟨a,by linarith,by linarith⟩
-  · rintro ⟨a,b,c⟩
-    exact ⟨a,by linarith,by linarith⟩
+  · rintro ⟨b,c⟩
+    exact ⟨by linarith,by linarith⟩
+  · rintro ⟨b,c⟩
+    exact ⟨by linarith,by linarith⟩
 
 theorem round_exact_region : roundBlack ∩ roundBox = roundPassages := by
   have he : roundBlack = rounded '' transportedC := by

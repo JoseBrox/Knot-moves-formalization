@@ -92,12 +92,12 @@ theorem edgeData_core (P : Polygon) (h : check P=true) (i : Edge P.n) (t : Time)
   · change ((P.at i).x:ℝ)+(r.dx:ℝ)*((r.L:ℝ)*t.val+0*((r.a:ℝ)+((r.b:ℝ)-r.a)*t.val))-(r.dy:ℝ)*0 =
       lerp (P.at i).x (P.at (next i)).x t.val
     unfold lerp
-    linear_combination -t.val*hx
+    linear_combination t.val*hx
   · apply Prod.ext
     · change ((P.at i).y:ℝ)+(r.dy:ℝ)*((r.L:ℝ)*t.val+0*((r.a:ℝ)+((r.b:ℝ)-r.a)*t.val))+(r.dx:ℝ)*0 =
         lerp (P.at i).y (P.at (next i)).y t.val
       unfold lerp
-      linear_combination -t.val*hy
+      linear_combination t.val*hy
     · change ((P.at i).z:ℝ)+((P.at (next i)).z-(P.at i).z:ℝ)*t.val+0 =
         lerp (P.at i).z (P.at (next i)).z t.val
       unfold lerp
@@ -123,7 +123,7 @@ theorem edgeData_join (P : Polygon) (h : check P=true) (i : Edge P.n) :
 def frames (P : Polygon) (h : check P=true) : Frames P :=
   ⟨edgeData P h,edgeData_core P h,edgeData_join P h⟩
 
-/-- Certificate for the actual surviving black component of panel C. -/
+/- Certificate for the actual surviving black component of panel C. -/
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 10000000 in
 theorem black_check : check (panelC.get blackIndex)=true := by decide +kernel

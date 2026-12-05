@@ -1,0 +1,27 @@
+# Geometric filling infrastructure (P8)
+
+This is a standalone mathlib project. The signed-diagram checker in `Lean/` continues to use only Lean's own libraries. No diagram word is identified with a geometric link by definition.
+
+## Verified statements
+
+In [Surgery.lean](KnotGeometry/Surgery.lean) let the solid torus be the product of the closed unit disk in ℂ and the unit circle in ℂ, with the ordinary metric subspace and product topologies. The actual homeomorphism is `(z,w) ↦ (conj(w) * z,w)`, with inverse `(z,w) ↦ (w*z,w)`. Both coordinate maps extend to smooth real maps on ℂ × ℂ. The quotient gluing theorem `changeGluing` uses the ordinary quotient topology of a topological sum and identifies spaces by an exterior homeomorphism respecting the attaching maps. It does not assume a manifold theorem.
+
+The gluing of two solid tori uses filling boundary coordinates (v,u), meridian then longitude. In the exterior, the disk-boundary factor is the removed unknot's preferred longitude, and the second factor is its meridian. The meridional attaching map is (u,v); the +1 and -1 attaching maps are (vu,v) and (conj(v)u,v), respectively. These coordinates are checked by Lean. The induced quotient maps reduce both to meridional filling.
+
+[SphereFilling.lean](KnotGeometry/SphereFilling.lean) identifies the meridional quotient with the bidisk boundary `max ‖z‖ ‖w‖ = 1` by a continuous bijection from a compact space to a Hausdorff space, then explicitly constructs the radial homeomorphism with the standard Euclidean sphere `‖z‖² + ‖w‖² = 1`. The two end declarations are `plusOneSphere` and `minusOneSphere`, actual mathlib `Homeomorph` values.
+
+## Reproduction and trust
+
+Lean 4.19.0, mathlib exact revision [c44e0c8ee63ca166450922a373c7409c5d26b00b](https://github.com/leanprover-community/mathlib4/commit/c44e0c8ee63ca166450922a373c7409c5d26b00b). The audit uses the standard pinned mathlib library and its precompiled cache, rather than recompiling all of mathlib from source. Imports are analysis (complex numbers, calculus, real square root, finite-dimensional compactness), topology (Hausdorff/quotient/homeomorphism lemmas), and ordinary proof tactics. See the [CI workflow](../.github/workflows/verify-geometry.yml) for the exact commands.
+
+```sh
+cd Geometry
+lake update
+lake build
+```
+
+[Successful CI run 47465091579](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47465091579) on commit [85ba912](https://github.com/JoseBrox/Knot-moves-formalization/commit/85ba9123b5bad3477f59c613d164dfad9ef51711) accepted both source modules. All 13 audited end declarations list exactly `propext`, `Classical.choice`, and `Quot.sound`. The workflow runs the Lean elaborator and kernel, and checks the transitive axiom report.
+
+## Limits
+
+These are topological filling homeomorphisms, not yet a diffeomorphism theorem for a glued smooth manifold. The coordinate smoothness statements are about ambient polynomial maps, not a proof of compatibility of smooth quotient atlases. An arbitrary knot diagram has not been realized as a framed embedded link and then connected to these attaching maps. No isotopy, blow-down or cancellation soundness theorem for the Figure 2 word calculus is claimed here. The next steps are the geometric realization, framed surgery interpretation, local move soundness, smooth gluing, and final composition; see [the master plan](../docs/PLAN.md).

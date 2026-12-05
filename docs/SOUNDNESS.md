@@ -59,3 +59,7 @@ To complete P8, formalize the geometric realization of signed ribbon diagrams wi
 - S. Akbulut, *Cappell–Shaneson homotopy spheres are standard*, Annals of Mathematics 171 (2010), 2171–2175, pp. 2172–2173, Figure 2 and its proof. [Journal PDF](https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n3-p18-p.pdf).
 - R. Kirby, *The topology of 4-manifolds*, Lecture Notes in Mathematics 1374, Springer (1989), Chapter 4 (handle operations, in particular Lemma 4.1 and the handle-slide framing rule in Figure 4.4). See also R. Kirby, *A calculus for framed links in S³*, Invent. Math. 45 (1978), 35–56, the reference used by Akbulut for blow-down.
 - D. Rolfsen, *Knots and Links*, Publish or Perish (1976), chapter on surgery, p. 267 (twisting an unknot and change in surgery coefficients).
+
+## Formal geometric progress (prompt 5)
+
+[The audited geometric module](../Geometry/README.md) formalizes the solid-torus maps in this document, the gluing homeomorphism for actual quotient spaces, and the ±1 unknot filling homeomorphisms to S³. Its smoothness statements concern the ambient coordinate extensions only. The identification of an arbitrary diagram with a framed embedding and its surgery filling, the smooth atlas on the filling, and the geometric correctness of the local move rules are still separate proof obligations. The paper-level arguments above have not been silently promoted to Lean theorems.

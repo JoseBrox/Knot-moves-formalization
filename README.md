@@ -8,8 +8,8 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **4** | In progress |
-| Entire paper (cumulative, including Figure 2) | **4** | In progress; Figure 2 first |
+| First image — Figure 2 | **5** | In progress |
+| Entire paper (cumulative, including Figure 2) | **5** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
@@ -23,7 +23,7 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 | C → D: +1 blow-down | **Lean verified:** explicit disk-twist projection, framing −1, seven relative moves and all-integer box transfer; closed-family assembly and geometric Lean semantics remain |
 | B → C: isotopy | **Lean verified:** 23 + 21 relative moves to a common 22-crossing tangle, glued with any pure braid, including every integer full-twist power |
 | A → B: interior surgery / cancellation | **Lean verified:** local word reconnection for arbitrary slots, zero-twist framed output, blue disk pattern; [geometric argument on paper](docs/SOUNDNESS.md) |
-| Geometric interpretation and boundary diffeomorphism | Local geometric proofs on paper; formal realization, surgery and diffeomorphism semantics open |
+| Geometric interpretation and boundary diffeomorphism | **Lean verified:** actual solid-torus twists, quotient gluing, and ±1 unknot filling homeomorphisms to S³; diagram-to-manifold and smooth gluing soundness open |
 | Full paper theorem for every m | Open |
 
 The whole picture is **not yet formalized**, even for m = 0. The verified uniform reduction of D concerns a candidate signed Gauss diagram, not all the arrows or the topological semantics. All four panel transcriptions and two derived diagrams have independent Spherogram redraws below. The geometric round trips passed; independent external review of the source crossing data remains necessary.
@@ -36,6 +36,7 @@ The whole picture is **not yet formalized**, even for m = 0. The verified unifor
 - [Disk-twist construction and box transfer](docs/BLOWDOWN.md) — checked projection and relative move certificates.
 - [Relative B-to-C isotopy](docs/DETOUR.md) — the 44-move certificate and geometric detour lemma.
 - [Geometric surgery arguments](docs/SOUNDNESS.md) — the boundary-preserving moves, their hypotheses and the remaining formal semantic bridge.
+- [Geometric Lean module](Geometry/README.md) — actual topological fillings and audited smooth coordinate maps.
 - [Maintenance and publication workflow](WORKFLOW.md) — required procedure for all updates.
 - [Results ledger](results/STATUS.md) — what has actually been checked.
 - [Lean certificate](Lean/KnotMoves.lean) and [parametric certificate](Lean/Figure2.lean) — kernel-checked combinatorial reductions of the lower-right panel for every integer m.
@@ -49,6 +50,8 @@ A candidate signed Gauss word for the final panel with the twist box set to zero
 **Prompt 4:** both the [disk-twist kernel audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47460811764) and the [relative-isotopy kernel audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47460811794) passed on Lean 4.19.0. The independent replays also passed. B49 was corroborated on targeted source reinspection, and the 22-crossing common diagram was independently reconstructed. B→C is certified in the relative diagram calculus for every integer twist exponent; C→D has a checked explicit PL twist projection, relative equivalence with a pure braid in the old box, and arbitrary-integer box transfer. The [geometric arguments](docs/SOUNDNESS.md) explain the two surgery operations, but are not yet formalized as diffeomorphisms of actual manifolds. No whole-figure or whole-paper completion is claimed.
 
 The ten new Lean statements in [Figure2Panels.lean](Lean/Figure2Panels.lean) passed the [kernel and axiom audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47451351527): nine use no axioms and one uses only `propext`. See [the results ledger](results/STATUS.md) for precise limitations.
+
+**Prompt 5 (geometry):** [Geometric filling audit 47465091579](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47465091579) passed. The pinned mathlib project under `Geometry/` proves actual homeomorphisms of the ±1 solid-torus fillings with the Euclidean unit sphere in ℂ², and smoothness of the disk-twist coordinate extensions. This is not yet a theorem about diffeomorphisms of the four panel surgery manifolds. The closed-family composition is being developed on a review branch. See [Geometry/README.md](Geometry/README.md) for precise statements and remaining hypotheses.
 
 ## The exact Gauss codes and recovered control diagrams
 

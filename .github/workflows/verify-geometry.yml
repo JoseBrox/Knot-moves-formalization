@@ -1,0 +1,54 @@
+name: Geometric filling audit
+on:
+  push:
+    paths:
+      - 'Geometry/**'
+      - '.github/workflows/verify-geometry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error \
+            https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst \
+            --output "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Obtain pinned mathlib and its cache
+        working-directory: Geometry
+        run: |
+          lake update
+      - name: Check geometry and axioms
+        working-directory: Geometry
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean/KnotGeometry
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/Surgery.olean KnotGeometry/Surgery.lean 2>&1 | tee "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean KnotGeometry/SphereFilling.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
+          import re, sys
+          report = open(sys.argv[1], encoding="utf-8").read()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in ("twist", "twist_smooth_extension", "untwist_smooth_extension",
+                       "changeGluing", "plus_coordinates", "minus_coordinates",
+                       "plusOneFillingHomeo", "minusOneFillingHomeo", "meridionalBidisk",
+                       "radialHomeo", "meridionalSphere", "plusOneSphere", "minusOneSphere"):
+              matches = [line for line in report.splitlines()
+                         if re.search(r"\." + re.escape(name) + r"\x27", line) and "axioms" in line]
+              assert len(matches) == 1, (name, matches)
+              line = matches[0]
+              if "does not depend on any axioms" in line:
+                  continue
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              assert m, line
+              assert {x.strip() for x in m.group(1).split(",")} <= allowed, line
+          PY

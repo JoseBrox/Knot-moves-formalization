@@ -89,6 +89,8 @@ The preceding main integration [audit 47517092296](https://github.com/JoseBrox/K
 
 [RectilinearFrames.lean](Geometry/KnotGeometry/RectilinearFrames.lean) certifies the actual panel-C black polygon's integer miter frames and instantiates the global reference-tube theorem. [BlackSourceTube.lean](Geometry/KnotGeometry/BlackSourceTube.lean) transports a sufficiently small such tube through the independently constructed red-exterior chart, proves its disjointness and open interior, and establishes the red character on its boundary. All 15 end declarations passed [frame audit 47541993442](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47541993442) and [actual black tube audit 47541997602](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47541997602), with only permitted axioms. This is the actual m=0 black reference tube, not yet its preferred-longitude normalization.
 
+[BoundaryDegree.lean](Geometry/KnotGeometry/BoundaryDegree.lean) proves that every continuous circle-valued map on the boundary torus admits a unique pair of integer degrees and a continuous real phase correction. The proof lifts the map on the compact square, proves the seam increments are constant integers, and descends the periodic remainder. It also proves the longitude-reframing formula and the correction to degree zero when the meridian degree is one. All eleven declarations passed [47542347429](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47542347429) with permitted axioms. The construction does not assert that a normalized black meridian character already exists on the actual exterior.
+
 ## Start here
 
 - [Master proof plan](docs/PLAN.md) — scope, proof obligations and acceptance criteria.

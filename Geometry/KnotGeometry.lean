@@ -52,3 +52,4 @@ import KnotGeometry.RectangleContext
 import KnotGeometry.PuncturedGridDegree
 import KnotGeometry.QuaternionMeridian
 import KnotGeometry.QuaternionMeridianFamily
+import KnotGeometry.QuaternionFarField

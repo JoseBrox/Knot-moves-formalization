@@ -47,7 +47,7 @@ For locating C's crossings, use x'=4(x−75), y'=4(y−650) in the supplied scan
 
 The twist-slot edges are −13→−7 (top), −15→−6 (middle), −5→−16 (bottom). Their directions are (−,−,+). The adjacent mixed visit pairs at the red component are (24,−29), (−28,27), (−26,25). Its word has no self-crossings, and the signed mixed crossing sum is 2. Thus the arithmetic of the +1 blow-down changes 0 to 0−1²=−1.
 
-**Do not replace the red component with a twist solely on the basis of these adjacent visit pairs.** Direct insertion of a three-strand full twist at these intervals, in the attempted orders and signs, did not yield planar words. A correct certificate must first straighten and identify the actual crossing disk, or give an equivalent sequence in another independently justified Kirby calculus. The framing computation by itself establishes neither the knot type nor the sign and location of the geometric twist.
+**Do not replace the red component with a twist solely on the basis of these adjacent visit pairs.** Direct insertion of a three-strand full twist at these intervals, in the attempted orders and signs, did not yield planar words. A correct certificate must first straighten and identify the actual crossing disk, or give an equivalent sequence in another independently justified Kirby calculus. The framing computation by itself establishes neither the knot type nor the sign and location of the geometric twist. The explicit three-dimensional construction on the [review branch](https://github.com/JoseBrox/Knot-moves-formalization/blob/3a78de4206615c16dd3d7e58f66015d37f21314a/docs/BLOWDOWN.md) supersedes the unsuccessful direct insertions; independent computation passed and the new Lean audit is pending. The geometric interpretation is still a separate obligation.
 
 ## Consistency checks and remaining obligations
 
@@ -62,6 +62,6 @@ All four candidate projections are connected and have Euler characteristic 2 at 
 
 A bounded search of elementary reducing moves and R3, including a search with twist-slot cut edges preserved, did not find a B→C certificate. This is an unsuccessful search, not evidence that the pictured move is impossible. A next approach is a relative tangle isotopy with crossing insertions and/or a local tangle decomposition, retaining the three twist slots.
 
-Priorities: obtain independent review of these traces (especially B49), certify B→C relative to the twist box, identify and straighten the red crossing disk for C→D, justify A→B via the local handle move, and formalize the geometric semantics. The verified D reduction can then be composed with these moves.
+Priorities: obtain independent review of these traces (especially B49), certify B→C relative to the twist box, complete the Lean audit and closure/geometry identification for C→D, justify A→B via the local handle move, and formalize the geometric semantics. The verified D reduction can then be composed with these moves.
 
 The independent Spherogram control diagrams and round-trip checks are recorded in [CONTROL.md](CONTROL.md) and the [README](../README.md). The obscured B49 remains explicitly provisional.

@@ -7,6 +7,8 @@ No simplification is performed for these control drawings.
 """
 from pathlib import Path
 import argparse
+import ast
+import re
 import random
 from collections import Counter
 import math
@@ -26,12 +28,29 @@ def panels():
          read_list("lowerPost") + [52, -53])
     red, p = read_list("redB"), read_list("positiveB")
     w, q, _ = load()
-    return {
+    data = {
         "A": ([u, l, read_list("blue"), red], sorted(p + [50, 51]), [0, 0, 0, 1]),
         "B": ([read_list("blackB"), red], p, [0, 1]),
         "C": ([read_list("blackC"), read_list("redC")], read_list("positiveC"), [0, 1]),
         "D": ([w], sorted(q), [-1]),
     }
+    # The derived PL disk-twist diagram is a new, substantive control.
+    source = ROOT / "Lean" / "Figure2Blowdown.lean"
+    if source.exists():
+        def read(name):
+            m = re.search(r"^def " + name + r"\s*:[^=]*:=\s*(\[[^\]]*\])", source.read_text(), re.M)
+            assert m, name
+            return ast.literal_eval(m[1])
+        data["C-twisted"] = ([read("blownWord")], read("blownPositive"), [-1])
+    source = ROOT / "Lean" / "Figure2Isotopy.lean"
+    if source.exists():
+        def read_common(name):
+            m = re.search(r"^def " + name + r"\s*:[^=]*:=\s*(\[[^\]]*\])", source.read_text(), re.M)
+            assert m, name
+            return ast.literal_eval(m[1])
+        data["BC-common"] = ([read_common("commonBlack"),read_common("commonRed")],
+                             read_common("commonPositive"),[0,1])
+    return data
 
 
 def cyclic_key(w):
@@ -156,13 +175,13 @@ def layout(words, positive):
 def svg(name, words, positive, framings, drawing):
     vertices, arrows, crossings, coords, events, components = drawing
     palette = [COLORS[0]] if name == "D" else (
-        [COLORS[0], COLORS[3]] if name in "BC" else list(COLORS))
+        [COLORS[0], COLORS[3]] if name in ("B","C","BC-common") else list(COLORS))
     # The grid is generated solely from the Gauss code by Spherogram.
     # Do not change layout using the source image.
     scale, margin = 3.2, 20
     xmin, ymin = map(min, zip(*vertices))
     xmax, ymax = map(max, zip(*vertices))
-    width = max(340, round((xmax - xmin) * scale + 2 * margin))
+    width = max(440 if name == "BC-common" else 340, round((xmax - xmin) * scale + 2 * margin))
     height = round((ymax - ymin) * scale + 2 * margin + 56)
     def xy(p):
         return margin + (p[0] - xmin) * scale, margin + (p[1] - ymin) * scale + 38

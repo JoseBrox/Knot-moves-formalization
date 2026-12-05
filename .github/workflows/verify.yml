@@ -16,6 +16,7 @@ jobs:
           python3 code/check_certificate.py
           python3 code/check_tangles.py
           python3 code/check_panels.py
+          python3 code/check_disk_twist.py
       - name: Install pinned Lean release
         shell: bash
         run: |
@@ -38,7 +39,11 @@ jobs:
           lean -o Lean/Tangles.olean Lean/Tangles.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
           lean -o Lean/Figure2.olean Lean/Figure2.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
           lean -o Lean/FramedLinks.olean Lean/FramedLinks.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
-          lean Lean/Figure2Panels.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
+          lean -o Lean/Figure2Panels.olean Lean/Figure2Panels.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
+          lean -o Lean/Relative.olean Lean/Relative.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
+          lean -o Lean/DiskProjection.olean Lean/DiskProjection.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
+          lean -o Lean/Figure2Blowdown.olean Lean/Figure2Blowdown.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
+          lean Lean/Figure2Slide.lean 2>&1 | tee -a "$RUNNER_TEMP/lean-report.txt"
           python3 - "$RUNNER_TEMP/lean-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -47,9 +52,14 @@ jobs:
                        "cancellation_certificate", "arbitrary_twist", "final_panel_reduces",
                        "panel_words_valid", "matrix_A", "matrix_B", "matrix_C",
                        "uniform_reconnection", "middle_zero_matches", "bridge_splice_matches",
-                       "bridge_block_sums", "red_pattern", "blowdown_coefficient"):
+                       "bridge_block_sums", "red_pattern", "blowdown_coefficient",
+                       "disk_geometry_checks", "base_projection", "twist_projection",
+                       "twist_pair_signs", "disk_pattern", "splice_projection", "box_edges",
+                       "blow_certificate", "post_blown_relative", "post_blown_any_pure",
+                       "slide_plus_certificates", "slide_minus_certificates", "slide_integer",
+                       "sweep_matches"):
               matches = [line for line in report.splitlines()
-                         if name in line and ("axioms" in line)]
+                         if re.search(r"\." + re.escape(name) + r"\x27", line) and ("axioms" in line)]
               assert len(matches) == 1, (name, matches)
               line = matches[0]
               if "does not depend on any axioms" in line:

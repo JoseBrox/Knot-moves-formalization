@@ -94,3 +94,32 @@ The independent Python step of [run 47457166102](https://github.com/JoseBrox/Kno
 ## 2026-12-05 — prompt 4: targeted crossing audit
 
 The missing B49 underpass is corroborated by the continuous inner hairpin and the gap in the long outer return in both published versions. The signed visit order and handedness agree with the recorded code; see [CONTROL.md](../docs/CONTROL.md#prompt-4--b49). No transcription was changed. The prompt counter is four. Independent external review of the complete transcription is still an outstanding obligation.
+
+## 2026-12-05 — prompt 4: completed certificate audits and geometric arguments
+
+Review commit [df4dae6](https://github.com/JoseBrox/Knot-moves-formalization/commit/df4dae68d4bd6bd157a3663cabe613cc94065208) passed both independent Python and kernel/axiom audits on Lean 4.19.0: [disk-twist run 47460811764](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47460811764), job 145485615177; [relative-isotopy run 47460811794](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47460811794), job 145485615122. The six [Spherogram control round trips](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47460811951), job 145485615707, passed. All previously verified Lean inputs are byte-identical to their main-branch versions. The audit's exact-name matcher was repaired after a prior substring collision between `plus_certificate` and `slide_plus_certificates`. Prior failed reductions and timeout runs were rejected; transparent structural recursion, explicit move checkpoints and kernel reduction (`decide +kernel`, not native_decide) repaired the proofs. No new trusted axiom was introduced.
+
+```text
+B: {'pass': 17, 'face': 6}; exact planar relative replay to common tangle
+C: {'pass': 20, 'face': 1}; exact planar relative replay to common tangle
+Both relative witnesses agree; common zero-twist closure: 22 crossings, 24 faces.
+Exact rational disk twist: 9 new crossings, 32-crossing planar splice, pair sums +2.
+C disk-twist output to D with left box: 7 relative moves checked.
+Box slide (plus): 12 relative R3 moves checked.
+Box slide (minus): 12 relative R3 moves checked.
+```
+
+Axiom report (new declarations, grouping identical reports):
+
+| Declarations | Dependencies |
+| --- | --- |
+| disk_geometry_checks, base_projection, twist_projection, twist_pair_signs, disk_pattern, splice_projection, box_edges, blow_certificate | none |
+| post_blown_relative, post_blown_any_pure | propext |
+| slide_plus_certificates, slide_minus_certificates, sweep_matches | none |
+| slide_integer | propext, Quot.sound |
+| b_planar, c_planar, b_certificate, c_certificate, b_zero_matches, c_zero_matches, common_zero_matches | none |
+| middle_to_bottom_relative, middle_to_bottom_any_pure, middle_to_bottom_integer | propext |
+| twist_inverse, untwist_inverse, integer_braid_pure | propext |
+| plus_one_to_meridian, longitude_fixed, bridge_disk_pattern | none |
+
+P5 now has an explicit relative certificate with the actual boundary order and both zero-twist closures checked, and a theorem for every integer full-twist exponent. P6 has the exact PL projection, the relative blow-down output-to-D move sequence with any pure braid in the original box, and an integer-layer transfer proof across the sweep; the fully composed closed-family statement remains open. P7's blue disk pattern and algebra are also checked. The ordinary mathematical geometric detour proof, explicit solid-torus diffeomorphism for the +1 surgery, framing calculation, and local handle-slide/cancellation argument are in [DETOUR.md](../docs/DETOUR.md) and [SOUNDNESS.md](../docs/SOUNDNESS.md). They use standard topological theorems and the candidate diagram identifications, and are not themselves Lean soundness theorems. No extra axioms stand in for these theorems. All verified code is promoted to main, together with the common diagram's exact code and SVG. The common SVG has caption-only extra width to prevent clipping. Figure 2 still has open P8/P9 obligations; the full-paper phase is not yet started. Prompt count remains four.

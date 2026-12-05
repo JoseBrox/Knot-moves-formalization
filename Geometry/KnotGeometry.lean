@@ -57,3 +57,4 @@ import KnotGeometry.SmoothFillingTransitions
 import KnotGeometry.FramingOrientation
 import KnotGeometry.CompactBlackCharacter
 import KnotGeometry.PolygonMeridian
+import KnotGeometry.PerimeterHomotopy

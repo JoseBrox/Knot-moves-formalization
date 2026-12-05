@@ -8,8 +8,8 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **11** | In progress |
-| Entire paper (cumulative, including Figure 2) | **11** | In progress; Figure 2 first |
+| First image — Figure 2 | **12** | In progress |
+| Entire paper (cumulative, including Figure 2) | **12** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
@@ -135,6 +135,8 @@ The ten new Lean statements in [Figure2Panels.lean](Lean/Figure2Panels.lean) pas
 
 
 **Prompt 8 (marked collar recovery):** the [successful bicollar audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47479141238) accepts all ten declarations of [MarkedDiskCollars.lean](Geometry/KnotGeometry/MarkedDiskCollars.lean) with exactly the permitted three axioms. The actual closed graph bicollars and their complete real-parameter intersections with the other components are proved at m=0. This verifies the marked regions, not yet their identification with the source band-slide and full-twist replacements. The present prompt advances both counts to eight; no new transcription or completion is claimed.
+
+**Prompt 12 — recovered verified developments.** The previous aggregate [audit 47543509808](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47543509808) passed on `8965a2c`. [QuaternionCharacter.lean](Geometry/KnotGeometry/QuaternionCharacter.lean) constructs an actual continuous circle-valued map on the complement of an embedded polygon, using non-antipodal radial quaternion transport, with no choice of spanning surface. Its 12 end declarations passed [47543309453](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47543309453) at `4d6265f` (job 145746233362). [CoreTubeFilling.lean](Geometry/KnotGeometry/CoreTubeFilling.lean) gives actual successive zero-core filling homeomorphisms of a solid torus whose composite fixes the outer boundary pointwise; its 13 end declarations passed [47543602604](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47543602604) at `86427a7` (job 145747150728). All 25 transitive axiom reports were inspected; only the permitted axioms occur. The exact audited sources are integrated. The polygon character is not yet a meridian-normalized character on the compactified source exterior, and the successive core model is not yet an identification of the actual blue bridge cancellation. The actual collar audit [47543553352](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47543553352) failed on a redundant tactic at the signed seam equality; the corrected candidate `c2e84d9` is kept on its review branch pending a fresh audit. Figure 2 and the paper remain open.
 
 ## The exact Gauss codes and recovered control diagrams
 

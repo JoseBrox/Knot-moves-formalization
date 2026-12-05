@@ -44,3 +44,5 @@ import KnotGeometry.MiterTube
 import KnotGeometry.RectilinearFrames
 import KnotGeometry.BlackSourceTube
 import KnotGeometry.BoundaryDegree
+import KnotGeometry.QuaternionCharacter
+import KnotGeometry.CoreTubeFilling

@@ -10,6 +10,14 @@ The gluing of two solid tori uses filling boundary coordinates (v,u), meridian t
 
 [SphereFilling.lean](KnotGeometry/SphereFilling.lean) identifies the meridional quotient with the bidisk boundary `max ‖z‖ ‖w‖ = 1` by a continuous bijection from a compact space to a Hausdorff space, then explicitly constructs the radial homeomorphism with the standard Euclidean sphere `‖z‖² + ‖w‖² = 1`. The two end declarations are `plusOneSphere` and `minusOneSphere`, actual mathlib `Homeomorph` values.
 
+## Additional verified geometric lemmas
+
+[LinkFilling.lean](KnotGeometry/LinkFilling.lean) generalizes the gluing homeomorphism to different exterior types. It restricts an ambient homeomorphism to the complement of an arbitrary deleted set and proves that the transported set is its actual image. Its end declaration `plusOneWithOthers` gives a homeomorphism between the +1 and meridional fillings when other deleted regions and attaching maps are transported by the solid-torus twist. The geometric identification of those regions with framed tubular neighborhoods and the integer framing-change formula remain separate.
+
+[HeightIsotopy.lean](KnotGeometry/HeightIsotopy.lean) proves that two continuous lifts of the same planar projection, with the same strict height ordering on each projection fibre, are joined by linear interpolation of heights. The interpolated maps are jointly continuous in time and the domain, injective at every time, and homeomorphisms onto their actual images for a compact domain and a Hausdorff projection space. This is an isotopy through embeddings for a fixed projection, **not** an ambient isotopy extension theorem or a theorem relating different Gauss codes.
+
+[Follow-up CI run 47467882781](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47467882781) accepted these two modules and their eight additional audited declarations. The axiom sets are subsets of the three allowed axioms.
+
 ## Reproduction and trust
 
 Lean 4.19.0, mathlib exact revision [c44e0c8ee63ca166450922a373c7409c5d26b00b](https://github.com/leanprover-community/mathlib4/commit/c44e0c8ee63ca166450922a373c7409c5d26b00b). The audit uses the standard pinned mathlib library and its precompiled cache, rather than recompiling all of mathlib from source. Imports are analysis (complex numbers, calculus, real square root, finite-dimensional compactness), topology (Hausdorff/quotient/homeomorphism lemmas), and ordinary proof tactics. See the [CI workflow](../.github/workflows/verify-geometry.yml) for the exact commands.
@@ -24,4 +32,4 @@ lake build
 
 ## Limits
 
-These are topological filling homeomorphisms, not yet a diffeomorphism theorem for a glued smooth manifold. The coordinate smoothness statements are about ambient polynomial maps, not a proof of compatibility of smooth quotient atlases. An arbitrary knot diagram has not been realized as a framed embedded link and then connected to these attaching maps. No isotopy, blow-down or cancellation soundness theorem for the Figure 2 word calculus is claimed here. The next steps are the geometric realization, framed surgery interpretation, local move soundness, smooth gluing, and final composition; see [the master plan](../docs/PLAN.md).
+These are topological filling homeomorphisms, not yet a diffeomorphism theorem for a glued smooth manifold. The coordinate smoothness statements are about ambient polynomial maps, not a proof of compatibility of smooth quotient atlases. An arbitrary knot diagram has not been realized as a framed embedded link and then connected to these attaching maps. The general complement-transport and compatible-height results above supply some of the necessary geometric infrastructure. No isotopy, blow-down or cancellation soundness theorem for the Figure 2 word calculus is claimed here. The next steps are the geometric realization, framed surgery interpretation, local move soundness, smooth gluing, and final composition; see [the master plan](../docs/PLAN.md).

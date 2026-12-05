@@ -1,2 +1,4 @@
 import KnotGeometry.Surgery
 import KnotGeometry.SphereFilling
+import KnotGeometry.LinkFilling
+import KnotGeometry.HeightIsotopy

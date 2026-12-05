@@ -218,17 +218,16 @@ theorem height_affine (ts : List Term) (a b : Q3) (h : affineOK ts a b)
     have ha := of_decide_eq_true (List.all_eq_true.mp h.2 t (by simp))
     have hb : affineOK ts a b := ⟨h.1,List.all_eq_true.mpr (fun x hx =>
       List.all_eq_true.mp h.2 x (by simp [hx]))⟩
-    simp only [heightR,List.map_cons,List.sum_cons]
-    have hi := ih hb
-    change heightR ts _ = _ at hi
-    rw [hi]
+    change t.evalR (projection (mixP (castP a) (castP b) s)) +
+      heightR ts (projection (mixP (castP a) (castP b) s)) =
+      mix (t.evalR (projection (castP a)) + heightR ts (projection (castP a)))
+        (t.evalR (projection (castP b)) + heightR ts (projection (castP b))) s
+    rw [ih hb]
     unfold Term.evalR projection mixP castP
     rw [t.rx.affine a.1 b.1 ha.1 s hs ht,t.ry.affine a.2.1 b.2.1 ha.2 s hs ht]
     rcases h.1 with h | h
-    · simp [h,mix]
-      ring
-    · simp [h,mix]
-      ring
+    · simp [h,mix] <;> ring
+    · simp [h,mix] <;> ring
 
 structure Rectangle where
   xmin : ℚ
@@ -287,7 +286,7 @@ theorem diff_affine (g : Rectangle) (a b : Q3) (h : affineOK g.terms a b)
   ring
 
 /-! The actual embedded disk and an ambient flattening map. -/
-def DiskDomain (g : Rectangle) :=
+abbrev DiskDomain (g : Rectangle) :=
   {p : R2 // (g.xmin : ℝ) ≤ p.1 ∧ p.1 ≤ (g.xmax : ℝ) ∧
     (g.ymin : ℝ) ≤ p.2 ∧ p.2 ≤ (g.ymax : ℝ)}
 
@@ -445,6 +444,7 @@ theorem Piece.sound (g : Rectangle) (a b : V) (p : Piece) (h : p.ok g a b)
     have hh := h.2.2
     rw [hc] at hh
     simp only [Piece.root,hc,List.not_mem_nil,false_and,exists_false]
+    refine ⟨?_,False.elim⟩
     intro hz
     rcases eq_or_lt_of_le hs with e | e
     · have hu : t = (p.lo : ℝ) := by rw [he,← e]; simp [mix]
@@ -460,6 +460,7 @@ theorem Piece.sound (g : Rectangle) (a b : V) (p : Piece) (h : p.ok g a b)
     have hh := h.2.2
     rw [hc] at hh
     simp only [Piece.root,hc,List.not_mem_nil,false_and,exists_false]
+    refine ⟨?_,False.elim⟩
     intro hz
     exact sameSign_sound _ _ hh s hs hs' (hf.symm.trans hz.2)
   | hit r up =>

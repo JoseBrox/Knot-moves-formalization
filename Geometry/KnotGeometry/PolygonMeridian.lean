@@ -35,7 +35,7 @@ theorem midpoint_other_edge (P : Polygon) (hi : Function.Injective (polygonMap P
 theorem midpoint_not_vertex (P : Polygon) (hi : Function.Injective (polygonMap P))
     (i j : Edge P.n) : point (P.at j)≠midpoint P i := by
   intro he
-  have hh : sample j zeroTime=sample i midpointTime := hi (by simpa using he)
+  have hh : sample j zeroTime=sample i midpointTime := hi (by change segment (P.at j) (P.at (next j)) zeroTime = midpoint P i; simpa [segment,lerp,zeroTime,point] using he)
   have h := (half_sample_injective (by norm_num [zeroTime])
     (by norm_num [midpointTime]) hh).2
   have hv := congrArg Subtype.val h
@@ -150,7 +150,7 @@ theorem endpoint_direction (a : V) (c : R3) {e f : Q} (he : PureUnit e) (hf : Pu
     rw [smul_add,smul_smul,smul_smul]
     have h1 : hypotenuse L r*(L/hypotenuse L r)=L := by field_simp [hd.ne']
     have h2 : hypotenuse L r*(r/hypotenuse L r)=r := by field_simp [hd.ne']
-    rw [mul_neg,mul_neg,h1,h2,sub_eq_add_neg,neg_smul]
+    rw [mul_neg,mul_neg,h1,h2,sub_eq_add_neg,neg_smul,neg_smul]
   unfold rawRadial
   rw [heq]
   exact normalize_pos_smul (edge_directions he (transverse_unit he hf ha w)
@@ -202,8 +202,9 @@ theorem shifted_ne (P : Polygon) (i : Edge P.n) (k : ℕ)
   by_cases hh : i.val+k<P.n+1
   · rw [Nat.mod_eq_of_lt hh] at hv
     omega
-  · rw [Nat.mod_eq_sub_mod (by omega : P.n+1≤i.val+k),
-      Nat.mod_eq_of_lt (by omega : i.val+k-(P.n+1)<P.n+1)] at hv
+  · have hge : P.n + 1 ≤ i.val + k := by omega
+    have hlt : i.val + k - (P.n + 1) < P.n + 1 := by omega
+    rw [Nat.mod_eq_sub_mod hge,Nat.mod_eq_of_lt hlt] at hv
     omega
 
 theorem directions_period (P : Polygon) (p : Complement P) (k : ℕ) :
@@ -339,6 +340,7 @@ theorem direction_regular (hP : Function.Injective (polygonMap P))
           _ = direction D p (k+1)+ -(direction D p (k+1)) := congrArg (fun q => direction D p (k+1)+q) hh
           _ = 0 := add_neg_cancel _
       have h := congrArg (fun q : Q => (1/2:ℝ) • q) hs
+      change (1/2:ℝ) • (direction D p (k+1)+direction D p (k+1)) = (1/2:ℝ) • (0:Q) at h
       rw [← two_smul ℝ,smul_smul,smul_zero] at h
       norm_num at h
       exact h
@@ -390,7 +392,9 @@ theorem meridianCharacter_degree (hP : Function.Injective (polygonMap P)) :
     rw [Nat.min_eq_left hk]
     rfl
   change (polygonCharacter P p:ℂ)=coord (product (direction D (hi,w)) (P.n+1)) (direction D (hi,w) 0)
-  rw [product_prefix _ (fun j => directions P p (i.val+j)) _ hh,hh 0 (by omega),Nat.add_zero]
+  have hprod := product_prefix _ (fun j => directions P p (i.val+j)) _ hh
+  have hzero := hh 0 (by omega)
+  simp only [hprod,hzero,Nat.add_zero]
   exact (rebase_coord P p i.val).symm
 
 #print axioms midpoint_other_edge

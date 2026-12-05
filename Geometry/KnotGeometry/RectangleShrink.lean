@@ -178,7 +178,7 @@ def homotopy (F : Punctured C → Circle) (hF : Continuous F) : Loop4Homotopy wh
   lb := fun s => congrArg F (left_bottom C S s)
 
 theorem shrink_preserves_degree (F : Punctured C → Circle) (hF : Continuous F) :
-    loopChange (at (homotopy C S F hF) hi)=loopChange (at (homotopy C S F hF) lo) :=
+    loopChange (loopAt (homotopy C S F hF) hi)=loopChange (loopAt (homotopy C S F hF) lo) :=
   loop_homotopy _
 
 theorem bottom_initial (t : Interval) :

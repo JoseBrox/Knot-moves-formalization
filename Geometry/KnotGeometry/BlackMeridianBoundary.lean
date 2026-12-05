@@ -36,11 +36,11 @@ theorem edge_start : P.at edge=⟨60,110,0,0,false⟩ := rfl
 theorem edge_finish : P.at (next edge)=⟨50,110,0,0,false⟩ := rfl
 
 theorem center : midpoint P edge=(55,110,0) := by
-  change segment (P.at edge) (P.at (next edge)) midpointTime=_
+  change PolygonRealization.segment (P.at edge) (P.at (next edge)) midpointTime=_
   rw [edge_start,edge_finish]
   apply Prod.ext
-  · norm_num [segment,midpointTime,lerp]
-  · apply Prod.ext <;> norm_num [segment,midpointTime,lerp]
+  · norm_num [PolygonRealization.segment,midpointTime,lerp]
+  · apply Prod.ext <;> norm_num [PolygonRealization.segment,midpointTime,lerp]
 
 theorem endpoint_start : delta (P.at edge) (midpoint P edge)=(-(5:ℝ)) • e := by
   rw [edge_start,center]

@@ -35,7 +35,7 @@ theorem midpoint_other_edge (P : Polygon) (hi : Function.Injective (polygonMap P
 theorem midpoint_not_vertex (P : Polygon) (hi : Function.Injective (polygonMap P))
     (i j : Edge P.n) : point (P.at j)≠midpoint P i := by
   intro he
-  have hh : sample j zeroTime=sample i midpointTime := hi (by change segment (P.at j) (P.at (next j)) zeroTime = midpoint P i; simpa [segment,lerp,zeroTime,point] using he)
+  have hh : sample j zeroTime=sample i midpointTime := hi (by change segment (P.at j) (P.at (next j)) zeroTime = midpoint P i; simpa only [PolygonRealization.segment_zero] using he)
   have h := (half_sample_injective (by norm_num [zeroTime])
     (by norm_num [midpointTime]) hh).2
   have hv := congrArg Subtype.val h

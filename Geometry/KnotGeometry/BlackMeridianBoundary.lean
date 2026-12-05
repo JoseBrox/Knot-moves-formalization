@@ -11,7 +11,8 @@ noncomputable section
 namespace KnotGeometry.BlackMeridianBoundary
 open Set PolygonCycle PolygonRealization QuaternionCharacter QuaternionMeridian
 open BoundaryDegree FramingWinding GlobalFraming FramingCoordinates
-open MiterTube RectilinearFrames GraphMeridian (blackIndex)
+open MiterTube RectilinearFrames
+open GraphMeridian (blackIndex)
 open Figure2Realizations PolygonMeridian
 open scoped Quaternion
 
@@ -220,8 +221,7 @@ theorem meridian_degree_at {F : Boundary → Circle} {k l : ℤ}
             ((Circle.exp.continuous.comp (continuous_const.mul continuous_id)).prodMk continuous_const)))).continuousOn
       covers := by
         intro t ht
-        rw [c.formula,Circle.exp_add,Circle.exp_add,exp_zpow,Circle.exp_arg]
-        rfl }
+        rw [c.formula,Circle.exp_add,Circle.exp_add,exp_zpow,Circle.exp_arg] }
   refine ⟨a,?_⟩
   unfold increment
   change ((k:ℝ)*(2*Real.pi*1)+Complex.arg ((v^l:Circle):ℂ)+

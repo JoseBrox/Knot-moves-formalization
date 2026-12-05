@@ -175,7 +175,7 @@ theorem coord_norm (a u : Q) (ha : ‖a‖=1) (hu : PureUnit u)
   norm_num at hid
   have hC := Complex.sq_norm (coord a u)
   rw [Complex.normSq_apply] at hC
-  change ‖coord a u‖^2=a.re^2+(imagDot a u)^2 at hC
+  change ‖coord a u‖^2=a.re*a.re+imagDot a u*imagDot a u at hC
   have hn : ‖coord a u‖^2=1 := by linarith
   nlinarith [norm_nonneg (coord a u)]
 

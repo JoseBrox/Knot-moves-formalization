@@ -1,6 +1,6 @@
 # Actual rectangle crossing-disk controls
 
-**Status:** the exact rational control below is now supplemented by kernel-checked real-parameter graph-disk theorems. The surgery moves and marked collars are still open. The polygon embeddings themselves and their signed crossings have already passed the Lean kernel audit. This control uses those actual integer coordinates, rather than a new source transcription.
+**Status:** the exact rational control below is now supplemented by kernel-checked real-parameter graph-disk theorems. The marked product bicollars are now kernel checked; their comparison with the surgery moves remains open. The polygon embeddings themselves and their signed crossings have already passed the Lean kernel audit. This control uses those actual integer coordinates, rather than a new source transcription.
 
 ## Explicit disk graphs
 
@@ -69,3 +69,5 @@ In graph-flattened coordinates take the closed slab over each rectangle with |zâ
 The certificate checks affine height differences on the existing rational subdivisions, exact height values at the trimmed endpoints, and exclusion of every nonintersecting piece, including the endpoints of outside pieces. The root pieces are monotone in height, so the real-parameter interval statement is not a finite sampling assertion. The [earlier audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47478871712) compiled all eight interval-check and real-parameter intersection declarations with exactly the permitted axioms, but the file failed on the separate bicollar homeomorphism proof. The corrected candidate [commit 69ff268](https://github.com/JoseBrox/Knot-moves-formalization/commit/69ff26864cf1f026bb3f54b868674d94db8d18bf) remains on the review branch: [audit 47479141238](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47479141238) had not passed at the time of this update. No unchecked module is promoted.
 
 The next comparison is with the standard product strands, preserving the lateral boundary and carrying the complementary arcs and tubular parametrizations; the collar intervals alone do not prove the actual diagram move or its framing transport.
+
+**Audit update (prompt 8):** [run 47479141238](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47479141238) completed successfully. Its log contains all ten permitted-axiom reports, including the bicollar homeomorphism and its zero section. The previously pending module is now integrated on main. The preceding interval table is consequently a kernel-checked real-parameter statement.

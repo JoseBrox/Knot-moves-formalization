@@ -8,8 +8,8 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **7** | In progress |
-| Entire paper (cumulative, including Figure 2) | **7** | In progress; Figure 2 first |
+| First image — Figure 2 | **8** | In progress |
+| Entire paper (cumulative, including Figure 2) | **8** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
@@ -26,7 +26,7 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 | Complete diagrammatic chain A → B → C → D → −1 circle, every integer m | **Lean verified:** `figure2_closed`, in the explicit closed-word surgery calculus |
 | Actual geometric link realization, all four panels at m = 0 | **Lean verified:** embeddings of actual circles with exact prescribed signed projection crossings; also both derived diagrams |
 | Concrete geometric R1/R2/R3 models | **Lean verified:** actual smooth ambient maps and exact projected crossing sets for canonical local models; matching arbitrary checked faces and marked contexts remains open |
-| Actual A/C crossing disks at m=0 | **Lean verified:** embedded rectangle graphs, exact boundary identification and all real-parameter intersections; marked collar/tube comparison open |
+| Actual A/C crossing disks at m=0 | **Lean verified:** embedded rectangle graphs, exact boundary and all real-parameter intersections, explicit closed product bicollars and exactly two blue / three red trimmed passages; standard replacement/tube comparison open |
 | Actual local C disk-twist paths | **Lean verified:** embeddings of the exact PL strands, ambient transport and a homotopy to one complete circular turn; disk-preserving extension and meridian-circle descent verified; actual red collar and framing identification still open |
 | Integer tube reparametrization and standard Hopf cancellation | **Lean verified:** actual reference framing twists with slope-loop formulas, smooth polynomial collar maps; actual zero-framed coordinate Hopf filling homeomorphic to S³; source-specific preferred-longitude and band-sum comparison open |
 | Actual negatively framed standard unknot tube | **Lean verified:** its actual framed-tube quotient in the unit sphere is homeomorphic to S³; smooth comparison remains open |
@@ -74,6 +74,9 @@ The ten new Lean statements in [Figure2Panels.lean](Lean/Figure2Panels.lean) pas
 **Prompt 7:** [graph-disk audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47477566644) verified the actual blue and red graph-disk boundaries and complete real-parameter intersection lists on the previously checked polygons, not just algebraic intersection counts. The [solid-torus extension audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47477472099) verified an explicit radial homeomorphism extending any admissible nonzero complex factor to the unit disk, its core and boundary formulas, and descent of the full-turn homotopy to the genuine meridian circle, with normalized end map equal to the standard surgery twist. The actual collar/tube identification and linking/framing transport remain separate. Both audits use only the permitted axioms.
 
 **Prompt 7 (framing and cancellation models):** [framing audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47478314785) proves the action of an arbitrary integer normal-disk twist on an actual reference tube, including its unchanged core/deleted region, exact attaching map, meridian/longitude slope loops and smooth polynomial collar coordinate maps. The [Hopf-pair audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47478279833) proves that surgery on two explicit product-framed coordinate Hopf tubes restores the ambient sphere by an actual exterior angle-exchange map and compatible gluing. The [relative Hopf extension](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47478793159) also proves this filling equivalence with further deleted regions and attaching maps, transported by the actual exterior involution. The latter is a standard geometric model, not yet the source A band-sum/cancellation theorem. The preferred longitude and blow-down framing-change comparison for the source black link, arbitrary marked Reidemeister/detour soundness and the smooth filled-manifold atlas still require proofs. No new axiom or transcription was introduced.
+
+
+**Prompt 8 (marked collar recovery):** the [successful bicollar audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47479141238) accepts all ten declarations of [MarkedDiskCollars.lean](Geometry/KnotGeometry/MarkedDiskCollars.lean) with exactly the permitted three axioms. The actual closed graph bicollars and their complete real-parameter intersections with the other components are proved at m=0. This verifies the marked regions, not yet their identification with the source band-slide and full-twist replacements. The present prompt advances both counts to eight; no new transcription or completion is claimed.
 
 ## The exact Gauss codes and recovered control diagrams
 

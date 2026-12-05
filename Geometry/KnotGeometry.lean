@@ -16,3 +16,4 @@ import KnotGeometry.PanelDiskData
 import KnotGeometry.SolidTorusExtension
 import KnotGeometry.FramingCoordinates
 import KnotGeometry.HopfCancellation
+import KnotGeometry.MarkedDiskCollars

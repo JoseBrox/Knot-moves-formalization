@@ -25,6 +25,7 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 | A → B: interior surgery / cancellation | **Lean verified:** uniform framed word splice, all-integer mixed crossing sum zero, blue disk pattern; geometric cancellation remains |
 | Complete diagrammatic chain A → B → C → D → −1 circle, every integer m | **Lean verified:** `figure2_closed`, in the explicit closed-word surgery calculus |
 | Actual geometric link realization, all four panels at m = 0 | **Lean verified:** embeddings of actual circles with exact prescribed signed projection crossings; also both derived diagrams |
+| Concrete geometric R1/R2/R3 models | **Lean verified:** actual smooth ambient maps and exact projected crossing sets for canonical local models; matching arbitrary checked faces and marked contexts remains open |
 | Geometric interpretation and boundary diffeomorphism | **Lean verified:** actual solid-torus twists, quotient gluing, and ±1 unknot filling homeomorphisms to S³; transport of other filling attachments, actual framed-tube filling invariance under ambient homeomorphism, isotopy of compatible height lifts, and actual smooth ambient cylinder twist diffeomorphisms also verified; diagram-to-manifold and smooth filling soundness open |
 | Full paper theorem for every m | Open |
 

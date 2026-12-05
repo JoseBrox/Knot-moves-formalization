@@ -69,3 +69,7 @@ The closed-word theorem `figure2_closed` is now checked for all integer paramete
 ## Prompt 6 geometric projection witnesses
 
 The actual unframed projections of the four zero-parameter diagrams and both derived intermediates are now realized by kernel-checked polygonal embeddings in real three-space, with exact crossing characterization, height order and handedness. The actual ambient slab maps and their filling transport are also kernel checked. See [REALIZATION.md](REALIZATION.md) and [Geometry/README.md](../Geometry/README.md). These do not yet establish local face/box identification, the numerical framings of actual tubes or the geometric surgery equivalence of the panels. The prior paper-level proof remains separate from the formal soundness obligations.
+
+## Prompt 6: verified local geometry (scope)
+
+The finite zero-parameter signed diagrams have now been realized as actual PL embeddings (see [REALIZATION.md](REALIZATION.md)). The [local-model module](../Geometry/KnotGeometry/ReidemeisterModels.lean) proves smooth ambient maps for concrete R1/R2/R3 examples, exact projected crossing sets and fixed-end conditions. This does not yet infer geometric disk hypotheses from the face checker, identify the marked relative cores with the concrete examples or prove arbitrary framed Reidemeister/detour soundness. The cylinder and slab maps likewise act on independently specified coordinates. A final theorem must construct these geometric identifications and transport the tube framings; the paper-level arguments above are not silently imported as axioms.

@@ -46,7 +46,7 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PolygonCycle.olean KnotGeometry/PolygonCycle.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PolygonRealization.olean KnotGeometry/PolygonRealization.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PolygonData.olean KnotGeometry/PolygonData.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
-          lake env lean KnotGeometry/Figure2Realizations.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/Figure2Realizations.olean KnotGeometry/Figure2Realizations.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/SlabMoves.olean KnotGeometry/SlabMoves.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/ReidemeisterModels.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/FramedUnknot.olean KnotGeometry/FramedUnknot.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
@@ -60,13 +60,14 @@ jobs:
           lake env lean KnotGeometry/HopfCancellation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/MarkedDiskCollars.olean KnotGeometry/MarkedDiskCollars.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/FramingWinding.olean KnotGeometry/FramingWinding.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
-          lake env lean KnotGeometry/SmoothCollarGluing.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/SmoothCollarGluing.olean KnotGeometry/SmoothCollarGluing.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/SourcePassages.olean KnotGeometry/SourcePassages.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/CollarStraightening.olean KnotGeometry/CollarStraightening.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/ProductFraming.olean KnotGeometry/ProductFraming.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/GlobalFraming.olean KnotGeometry/GlobalFraming.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/StraightenedRegions.olean KnotGeometry/StraightenedRegions.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/GraphMeridian.olean KnotGeometry/GraphMeridian.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/TorusSeamAtlas.olean KnotGeometry/TorusSeamAtlas.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -115,7 +116,8 @@ jobs:
                        "constPairLift", "constant_increment", "constant_signedWinding", "turnUnit_start", "turnUnit_end", "turned_start", "turned_end", "constant_turn", "red_disjoint", "red_sign_sum", "red_local_framing",
                        "slope_degree", "slope_degree_any", "preferred_longitude", "fillingInclusion_closedEmbedding", "extend_phase", "extend_zero_meridian", "gluedCharacter_continuous", "plus_as_meridional", "corrected_red", "corrected_black", "filledComplementHomeo", "global_transport", "preferred_shift",
                        "A_inside", "C_inside", "chartA_box", "chartC_box", "A_complete_image", "C_complete_image", "A_exact_region", "C_exact_region", "exact_decomposition", "A_relative", "C_relative",
-                       "margin_zero_boundary", "flatPoint", "flatPhase_continuous", "graphPhase_continuous", "graphPhase_outside", "flatPhase_inside", "blackCut", "blackCharacter_continuous", "phase0_passage", "phase1_passage", "phase2_passage", "black_other", "black_character_lift", "blackLoop_value", "blackLoop_param", "blackAngleLift", "red_character_degree"):
+                       "margin_zero_boundary", "flatPoint", "flatPhase_continuous", "graphPhase_continuous", "graphPhase_outside", "flatPhase_inside", "blackCut", "blackCharacter_continuous", "phase0_passage", "phase1_passage", "phase2_passage", "black_other", "black_character_lift", "blackLoop_value", "blackLoop_param", "blackAngleLift", "red_character_degree",
+                       "power_smooth", "boundaryRotation", "boundarySwap", "rotation_on_boundary", "plus_one_boundary", "signedRotation", "signed_coordinates", "seamChartedSpace", "seamChart_transition", "seamManifold"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

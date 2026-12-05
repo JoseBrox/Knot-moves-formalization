@@ -92,7 +92,7 @@ theorem pair_map [DecidableEq α] [DecidableEq β] (f : α → β)
     (hf : ∀ ⦃x y⦄, f x = f y → x = y) (x y : Visit α) :
     pairValue (mapVisit f x) (mapVisit f y) = pairValue x y := by
   have he : f x.name = f y.name ↔ x.name = y.name :=
-    ⟨hf,fun h => congrArg f h⟩
+    ⟨fun h => hf h,fun h => congrArg f h⟩
   simp [pairValue,mapVisit,he]
 
 theorem row_map [DecidableEq α] [DecidableEq β] (f : α → β)

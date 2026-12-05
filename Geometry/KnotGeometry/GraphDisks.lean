@@ -301,10 +301,7 @@ def graphHomeo (g : Rectangle) : DiskDomain g ≃ₜ ↥(range (graph g)) where
     exact p.property⟩
   left_inv := by intro p; rfl
   right_inv := by
-    intro q
-    apply Subtype.ext
-    obtain ⟨p,hp⟩ := q.property
-    rw [← hp]
+    rintro ⟨q,⟨p,rfl⟩⟩
     rfl
   continuous_toFun := by
     apply Continuous.subtype_mk

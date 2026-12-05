@@ -225,8 +225,8 @@ theorem panel_perimeter (L : Link) (g : Rectangle) (c : Nat) (ds : Data)
       heightR g.terms (projection (atR (start L e) (finish L e) t.val)) at hq
     change p.2.2 = _ at hz'
     rw [hp,← hz'] at hq
-    have hx : (atR (start L e) (finish L e) t.val).1 = p.1 := congrArg Prod.fst hp
-    have hy : (atR (start L e) (finish L e) t.val).2.1 = p.2.1 := congrArg Prod.snd hp
+    have hx : (atR (start L e) (finish L e) t.val).1 = p.1 := congrArg (fun x : R2 => x.1) hp
+    have hy : (atR (start L e) (finish L e) t.val).2.1 = p.2.1 := congrArg (fun x : R2 => x.2) hp
     exact Prod.ext hx (Prod.ext hy hq)
   · rintro ⟨q,hq,rfl⟩
     obtain ⟨e,t,_,rfl⟩ := halfOpenLink L q

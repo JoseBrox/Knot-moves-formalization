@@ -14,3 +14,5 @@ import KnotGeometry.DiskTwistRealization
 import KnotGeometry.DiskTwistTurn
 import KnotGeometry.PanelDiskData
 import KnotGeometry.SolidTorusExtension
+import KnotGeometry.FramingCoordinates
+import KnotGeometry.HopfCancellation

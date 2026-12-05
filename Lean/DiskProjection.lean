@@ -60,7 +60,7 @@ def intersect (a b : Segment) : Option (Option Hit) :=
   else if d == 0 then
     if det e g != 0 then some none
     else
-      let coord := if e.1 == 0 then Prod.snd else Prod.fst
+      let coord : XY → Int := if e.1 == 0 then Prod.snd else Prod.fst
       let x := coord a.a.xy
       let y := coord a.b.xy
       let v := coord b.a.xy
@@ -71,7 +71,7 @@ def intersect (a b : Segment) : Option (Option Hit) :=
     let den := sign*d
     let t := sign*det g f
     let u := sign*det g e
-    if t < 0 || t > den || u < 0 || u > den then some none
+    if t < 0 ∨ t > den ∨ u < 0 ∨ u > den then some none
     else if t == 0 || t == den || u == 0 || u == den then none
     else
       let z := den*a.a.z+t*(a.b.z-a.a.z)
@@ -107,7 +107,7 @@ def hits (paths : List (List Point)) : Option (List Hit) := do
 def project (base : Nat) (paths : List (List Point)) : Option Relative.Diagram := do
   let hs ← hits paths
   let indices := List.range hs.length
-  let events := indices.flatMap fun i =>
+  let events : List (Nat × Event) := indices.flatMap fun i =>
     match hs[i]? with
     | none => []
     | some h =>

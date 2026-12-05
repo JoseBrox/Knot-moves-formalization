@@ -16,6 +16,7 @@ jobs:
           python3 code/check_certificate.py
           python3 code/check_tangles.py
           python3 code/check_panels.py
+          python3 code/check_disk_twist.py
       - name: Install pinned Lean release
         shell: bash
         run: |

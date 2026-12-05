@@ -7,6 +7,8 @@ No simplification is performed for these control drawings.
 """
 from pathlib import Path
 import argparse
+import ast
+import re
 import random
 from collections import Counter
 import math
@@ -26,12 +28,21 @@ def panels():
          read_list("lowerPost") + [52, -53])
     red, p = read_list("redB"), read_list("positiveB")
     w, q, _ = load()
-    return {
+    data = {
         "A": ([u, l, read_list("blue"), red], sorted(p + [50, 51]), [0, 0, 0, 1]),
         "B": ([read_list("blackB"), red], p, [0, 1]),
         "C": ([read_list("blackC"), read_list("redC")], read_list("positiveC"), [0, 1]),
         "D": ([w], sorted(q), [-1]),
     }
+    # The derived PL disk-twist diagram is a new, substantive control.
+    source = ROOT / "Lean" / "Figure2Blowdown.lean"
+    if source.exists():
+        def read(name):
+            m = re.search(r"^def " + name + r"\s*:[^=]*:=\s*(\[[^\]]*\])", source.read_text(), re.M)
+            assert m, name
+            return ast.literal_eval(m[1])
+        data["C-twisted"] = ([read("blownWord")], read("blownPositive"), [-1])
+    return data
 
 
 def cyclic_key(w):

@@ -74,7 +74,7 @@ def connector4 : Word := [-12,11,-10,9,-8,10,-11]
 
 theorem sweep_matches :
     Tangles.same ⟨top ++ connector1 ++ middle ++ connector2 ++ diagonal ++ connector3 ++
-      bottom ++ connector4,positive⟩ ⟨FramedLinks.rebase initial 37,positive⟩ = true ∧
+      bottom ++ connector4,positive⟩ ⟨FramedLinks.rebase initial 36,positive⟩ = true ∧
     sweep = Relative.normalize ⟨[top,middle,bottom,diagonal],[],[13,14,15,17]⟩ := by decide
 
 #print axioms slide_plus_certificates

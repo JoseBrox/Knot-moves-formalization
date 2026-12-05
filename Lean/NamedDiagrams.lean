@@ -177,7 +177,7 @@ def Context.staticOK (c : Context) (t : Local) : Bool :=
   distinct c.order && c.order.all (fun i => decide (i < t.arcs.length)) &&
   Detour.boundaryOK c.boundary t.arcs.length &&
   c.fs.length == t.cycles.length &&
-  !(fixedLabels t).any (fun n => c.fixedLabels.contains n)
+  !(Named.fixedLabels t).any (fun n => c.fixedLabels.contains n)
 
 /-- An active block name must be fresh in the outside connectors. -/
 def Context.safe (c : Context) (t : Local) (k : Nat) : Prop :=

@@ -37,7 +37,7 @@ jobs:
           import sys, re
           report = open(sys.argv[1]).read()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for name in ("radius_smooth", "unit_overlap_smooth", "angle_smooth", "leftCoord_smooth", "rightCoord_smooth", "leftBack_smooth", "rightBack_smooth", "left_actual", "right_actual", "leftBack_actual", "rightBack_actual", "leftBack_inverse", "rightBack_inverse", "interiorRotation_smooth", "interiorRotation_actual", "interiorRotation_inverse", "interiorDiffeomorph"):
+          for name in ("patchOf_source", "patchOf_target", "patchOf_apply", "innerHomeo", "innerCoord_openEmbedding", "leftPatch", "rightPatch", "seamPatch", "patches_cover", "interior_patches_disjoint", "leftToSeam_source", "rightToSeam_source", "leftToSeam_smooth", "rightToSeam_smooth", "leftToSeam_inverse_smooth", "rightToSeam_inverse_smooth"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

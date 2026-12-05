@@ -64,7 +64,7 @@ theorem tubeMap_injective (i : Bool) : Function.Injective (tubeMap i) := by
     · exact leftEmbedding_injective h
     · exact rightEmbedding_injective h
   have h₁ : halfDisk a.1 = halfDisk b.1 := congrArg Prod.fst he
-  have h₂ : a.2=b.2 := congrArg (fun x : Torus => x.2) he
+  have h₂ := (Prod.mk.inj he).2
   exact Prod.ext (halfDisk_injective h₁) h₂
 
 theorem component_disjoint {i j : Bool} {a b : Torus} (h : tubeMap i a = tubeMap j b) : i=j := by

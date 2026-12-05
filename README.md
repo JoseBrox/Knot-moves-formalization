@@ -37,6 +37,8 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 
 **The entire diagrammatic chain is now kernel checked for every integer m**, including both surgery templates. This is a formal theorem in an explicit combinatorial surgery calculus for the candidate transcriptions. It is not yet a formal theorem about the surgery manifolds or their diffeomorphism types: the unframed projections at m=0 are now geometrically realized, but the framed interpretation and geometric soundness remain open even at m=0. All four panel transcriptions and two derived diagrams have independent Spherogram redraws below. The geometric round trips passed; independent external review of the source crossing data remains necessary.
 
+The integrated [geometry audit 47507935604](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47507935604) passed on commit [51e6fff](https://github.com/JoseBrox/Knot-moves-formalization/commit/51e6fff9c3ffc2f93f63d67b808ba549b3318af5). The next source-specific passage, straightening and product-framing proofs are under separate audit; their precise status, including a corrected blue vertex-index error, is in the [results ledger](results/STATUS.md). These candidates are not counted as verified modules.
+
 ## Start here
 
 - [Master proof plan](docs/PLAN.md) — scope, proof obligations and acceptance criteria.

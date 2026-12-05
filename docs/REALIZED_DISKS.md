@@ -71,3 +71,17 @@ The certificate checks affine height differences on the existing rational subdiv
 The next comparison is with the standard product strands, preserving the lateral boundary and carrying the complementary arcs and tubular parametrizations; the collar intervals alone do not prove the actual diagram move or its framing transport.
 
 **Audit update (prompt 8):** [run 47479141238](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47479141238) completed successfully. Its log contains all ten permitted-axiom reports, including the bicollar homeomorphism and its zero section. The previously pending module is now integrated on main. The preceding interval table is consequently a kernel-checked real-parameter statement.
+
+## Source-passage identification (prompt 8; review)
+
+Write s=z−h(x,y) in the flattened slab, with −1/10 ≤ s ≤ 1/10. The exact coordinates and edge parameters in the candidate SourcePassages module are:
+
+| Panel / edge | Original edge parameter | Flattened point | Ordered nonzero visits |
+| --- | --- | --- | --- |
+| A / 44, component 1 | 1/2+s/4 | (30+5s,200,s) | (−50,51) |
+| A / 69, component 2 | 10/23−24s/23 | (30,2200/23+240s/23,s) | (52,−53) |
+| C / 58, component 1 | 2/5−s/5 | (40,108−4s,s) | (24,−29) |
+| C / 33, component 1 | 1/2+s/2 | (55−5s,110,s) | (−26,25) |
+| C / 67, component 1 | 1/3+s/3 | (220/3+10s/3,110,s) | (−28,27) |
+
+These full-path and interval formulas, both crossing-pair comparisons, and the red intermediate-vertex statement compiled in [47508251400](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47508251400) with permitted axioms. The blue intermediate-vertex statement failed because vertex 68 is crossing 52, not an intermediate vertex. The [corrected candidate](https://github.com/JoseBrox/Knot-moves-formalization/blob/9d23b94d402973a82aeb46869969ee01ee16ca40/Geometry/KnotGeometry/SourcePassages.lean) awaits its full audit. No change to the polygon data is required. The order and signs in C are −,+,+ in the upward graph-height normal. These are not yet a proof of the oriented surgery twist on the exterior. The candidate transverse straightening maps preserve that height coordinate and fix the lateral boundary, but move the face endpoints; their extension to the complementary arcs is a separate task.

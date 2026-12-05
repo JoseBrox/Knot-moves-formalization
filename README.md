@@ -8,8 +8,8 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **12** | In progress |
-| Entire paper (cumulative, including Figure 2) | **12** | In progress; Figure 2 first |
+| First image — Figure 2 | **13** | In progress |
+| Entire paper (cumulative, including Figure 2) | **13** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
@@ -150,6 +150,8 @@ The following proof candidates are isolated on review branches, **not accepted**
 - [QuaternionMeridianFamily.lean](https://github.com/JoseBrox/Knot-moves-formalization/blob/d04f67eefd81e4660c3bb0f334dab6061e8c7c3f/Geometry/KnotGeometry/QuaternionMeridianFamily.lean) ([audit 47564572230](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47564572230)): cyclic invariance and full regularized meridian holonomy, stacked on corrected QuaternionMeridian.
 
 The meridian criterion must still be instantiated on the actual polygon tubes and its oriented crossings. The far-field estimate must be connected to the compactification, and grid additivity must be instantiated on the actual red disk. Figure 2 is not complete.
+
+**Prompt 13 — recovered verified meridian infrastructure.** [QuaternionMeridian.lean](Geometry/KnotGeometry/QuaternionMeridian.lean) proves the exact regularization of the singular edge transport: for perpendicular unit pure quaternions (e,w), the two radial directions (-Ae-Bw,Ae-Bw) give the normalized factor (B+Aew), including its continuous extension at (B=0). Its 12 audited declarations passed [47564023552](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47564023552) on `8cab06e` (job 145811580026). [QuaternionMeridianFamily.lean](Geometry/KnotGeometry/QuaternionMeridianFamily.lean) proves cyclic invariance of the complex holonomy coordinate and constructs an entire regularized family whose limiting map is multiplication by a fixed unit times the positive meridian coordinate. Its 10 audited declarations passed [47564572230](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47564572230) on `d04f67e` (job 145813303284). Both exact accepted modules are on main. All 22 end declarations were inspected and depend only on the permitted axioms. The family hypotheses are not yet instantiated on the source polygon meridians. The far-field candidate [47564457640](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47564457640) failed on two quaternion numeral rewrites, corrected on the review branch at [6ac07ac](https://github.com/JoseBrox/Knot-moves-formalization/commit/6ac07ac8d4302bef738cc0a41ca9eb00d1e3ba00); that revision is not yet accepted. Both prompt counts advance to 13.
 
 ## The exact Gauss codes and recovered control diagrams
 

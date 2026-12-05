@@ -18,6 +18,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 10 | Figure 2 | Complete actual red exterior and checker twist comparison, surviving framing and blue cancellation; finish global smooth and uniform geometric soundness. | 10 | 10 |
 | 11 | Figure 2 | Finish relative checker identification, surviving black framing, blue cancellation and global smooth and uniform geometric soundness. | 11 | 11 |
 | 12 | Figure 2 | Finish preferred-framing normalization, relative blue cancellation, complete checker context and uniform smooth geometric realization. | 12 | 12 |
+| 13 | Figure 2 | Complete meridian normalization and reciprocal linking degree, actual relative surgery replacements, and global smooth compatibility uniformly in the parameter. | 13 | 13 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

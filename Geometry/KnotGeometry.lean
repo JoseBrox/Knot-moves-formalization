@@ -50,3 +50,5 @@ import KnotGeometry.ActualFillingCollar
 import KnotGeometry.ActualFillingInteriors
 import KnotGeometry.RectangleContext
 import KnotGeometry.PuncturedGridDegree
+import KnotGeometry.QuaternionMeridian
+import KnotGeometry.QuaternionMeridianFamily

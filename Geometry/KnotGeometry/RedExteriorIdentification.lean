@@ -103,7 +103,7 @@ theorem blackInTorus_continuous (R : Radii) (h : ∀ p : BlackDomain, ‖(blackS
 theorem blackInTorus_injective (R : Radii) (h : ∀ p : BlackDomain, ‖(blackSphere p).val.1‖≤R.r) :
     Function.Injective (blackInTorus R h) := by
   intro x y he
-  exact blackSphere_injective (congrArg Subtype.val ((plusExterior R).injective he))
+  exact blackSphere_injective (congrArg (fun p : FramedTubes.Exterior (plusTube R) => p.val) ((plusExterior R).injective he))
 
 def second (p : GraphComplement gridC) : ℂ := (sourceSphere p.val).val.2
 

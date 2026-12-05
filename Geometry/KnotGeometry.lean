@@ -47,3 +47,5 @@ import KnotGeometry.BoundaryDegree
 import KnotGeometry.QuaternionCharacter
 import KnotGeometry.CoreTubeFilling
 import KnotGeometry.ActualFillingCollar
+import KnotGeometry.ActualFillingInteriors
+import KnotGeometry.RectangleContext

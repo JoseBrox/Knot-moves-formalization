@@ -109,3 +109,8 @@ These full-path and interval formulas, both crossing-pair comparisons, and the r
 ### Prompt 11: the actual red meridian arc
 
 [RedMeridianArc.lean](../Geometry/KnotGeometry/RedMeridianArc.lean) proves that a single sufficiently small common meridian arc of the actual red exterior meets the entire black source in exactly three transverse passages, with explicit continuous fibre profiles. The phase inversion uses height = t(1−|z|²)/(1+sqrt(1+t²(1−|z|²))) with t the imaginary-to-negative-real ratio. Compactness excludes all unmarked source arcs from the chosen neighbourhood, and the inverse phase formula holds at every height. All eleven declarations passed [47533668239](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47533668239).
+
+
+## Prompt 12: complete projected rectangle contexts
+
+[RectangleContext.lean](../Geometry/KnotGeometry/RectangleContext.lean) passed [47564229965](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47564229965). For every real half-open edge parameter of every non-boundary component, membership of the projected closed rectangle is equivalent to the following complete list. In A, black 1 has edge 44 and the initial vertex of 45; black 2 has edges 68, 69, 70 and the initial vertex of 71; red has none. In C, black has edges 32, 33, 34, 58, 66, 67 and the initial vertices of 35, 59, 68. Every other half-open edge lies outside. This certifies the full paths between marked crossings, including their portions outside the thin slab, while the actual relative checker homeomorphism and blue band replacement are separate obligations.

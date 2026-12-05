@@ -15,10 +15,9 @@ black attaching regions of Figure 2 can be put in these coordinates.
 noncomputable section
 
 open Set
-open FramedTubes
-open FramedUnknot (norm_le_one)
-
 namespace KnotGeometry.HopfCancellation
+
+open FramedTubes
 
 def half : ℝ := 1/2
 
@@ -64,16 +63,20 @@ theorem tubeMap_injective (i : Bool) : Function.Injective (tubeMap i) := by
     cases i
     · exact leftEmbedding_injective h
     · exact rightEmbedding_injective h
-  exact Prod.ext (halfDisk_injective (congrArg Prod.fst he)) (congrArg Prod.snd he)
+  have h₁ : halfDisk a.1 = halfDisk b.1 := congrArg Prod.fst he
+  have h₂ : a.2=b.2 := congrArg Prod.snd he
+  exact Prod.ext (halfDisk_injective h₁) h₂
 
 theorem component_disjoint {i j : Bool} {a b : Torus} (h : tubeMap i a = tubeMap j b) : i=j := by
   cases i <;> cases j <;> try rfl
   · have he := congrArg (fun p : BidiskBoundary => ‖p.val.1‖) h
+    change ‖(tubeMap false a).val.1‖ = ‖(tubeMap true b).val.1‖ at he
     rw [left_coords,right_coords,norm_half,circleNorm] at he
     have hh := diskNorm a.1
     unfold half at he
     linarith
   · have he := congrArg (fun p : BidiskBoundary => ‖p.val.2‖) h
+    change ‖(tubeMap true a).val.2‖ = ‖(tubeMap false b).val.2‖ at he
     rw [right_coords,left_coords,norm_half,circleNorm] at he
     have hh := diskNorm a.1
     unfold half at he
@@ -107,7 +110,7 @@ theorem left_interior : tubeMap false '' tubeInterior =
     apply Subtype.ext
     apply Prod.ext
     · change (half : ℂ)*(((2:ℝ):ℂ)*p.val.1)=p.val.1
-      norm_num [half]
+      norm_num [half] <;> ring
     · rfl
 
 theorem right_interior : tubeMap true '' tubeInterior =
@@ -139,7 +142,7 @@ theorem right_interior : tubeMap true '' tubeInterior =
     apply Prod.ext
     · rfl
     · change (half : ℂ)*(((2:ℝ):ℂ)*p.val.2)=p.val.2
-      norm_num [half]
+      norm_num [half] <;> ring
 
 /-- Two geometrically disjoint tubes with the product (zero) framings
     on the standard coordinate Hopf link. -/
@@ -255,7 +258,7 @@ theorem swap_left_seam (v u : Circle) :
   apply Prod.ext
   · rfl
   · change ((1/half : ℝ) : ℂ)*((half : ℂ)*(u : ℂ))=(u : ℂ)
-    norm_num [half]
+    norm_num [half] <;> ring
 
 theorem swap_right_seam (v u : Circle) :
     swapAngles ((v : ℂ),(half : ℂ)*(u : ℂ)) = ((u : ℂ),(half : ℂ)*(v : ℂ)) := by
@@ -263,7 +266,7 @@ theorem swap_right_seam (v u : Circle) :
   simp only [norm_half,circleNorm,mul_one,div_one]
   apply Prod.ext
   · change ((1/half : ℝ) : ℂ)*((half : ℂ)*(u : ℂ))=(u : ℂ)
-    norm_num [half]
+    norm_num [half] <;> ring
   · rfl
 
 /-- On each actual boundary torus the angle swap takes the surgery

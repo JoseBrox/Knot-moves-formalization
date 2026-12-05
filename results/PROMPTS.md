@@ -9,3 +9,4 @@ Count each human task prompt in this project once, including follow-up instructi
 | 1 | Figure 2 | Initialize the experiment, assess difficulty, and begin formalizing the supplied image. | 1 | 1 |
 | 2 | Figure 2 | Add challenge attribution and public prompt counts; continue Figure 2; proceed to full paper if Figure 2 is complete. | 2 | 2 |
 | 3 | Figure 2 | Display all Gauss codes and independent control redraws; compare with source and continue the proof plan. | 3 | 3 |
+| 4 | Figure 2 | Resolve B49, establish relative B-to-C isotopy, finish the disk-twist Lean audit, and establish surgery soundness. | 4 | 4 |

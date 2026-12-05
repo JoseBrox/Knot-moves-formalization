@@ -64,4 +64,4 @@ A bounded search of elementary reducing moves and R3, including a search with tw
 
 Priorities: obtain independent review of these traces (especially B49), certify B→C relative to the twist box, complete the Lean audit and closure/geometry identification for C→D, justify A→B via the local handle move, and formalize the geometric semantics. The verified D reduction can then be composed with these moves.
 
-The independent Spherogram control diagrams and round-trip checks are recorded in [CONTROL.md](CONTROL.md) and the [README](../README.md). The obscured B49 remains explicitly provisional.
+The independent Spherogram control diagrams and round-trip checks are recorded in [CONTROL.md](CONTROL.md) and the [README](../README.md). The B49 underpass was corroborated on reinspection of the two published versions in prompt 4; see [the local source audit](CONTROL.md#prompt-4--b49).

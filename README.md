@@ -8,8 +8,8 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **3** | In progress |
-| Entire paper (cumulative, including Figure 2) | **3** | In progress; Figure 2 first |
+| First image — Figure 2 | **4** | In progress |
+| Entire paper (cumulative, including Figure 2) | **4** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
@@ -54,7 +54,7 @@ All four codes below are at **m = 0** (the twist boxes have no crossings). They 
 
 These SVGs are **redraws recovered from the codes alone**, not copies or tracings of Akbulut's figure. Spherogram 2.4.1 computes an orthogonal grid embedding, using no source coordinates. A separate exact geometric round-trip check enumerates segment intersections, recovers the oriented cyclic words and handedness, and rejects unintended intersections or overlaps. The display has no twist-box marks at m=0. In panel A, the two black components are distinguished by dark gray/black, and the blue and red components retain their roles. Labels are the same crossing numbers as in the words. The source and recovered geometries can differ dramatically by planar deformation and choice of exterior face.
 
-The local visual comparison is recorded in [docs/CONTROL.md](docs/CONTROL.md). **All four graphical round trips passed; visual fidelity is provisionally corroborated, not independently established for every source crossing.** In particular, B49 (also inherited by A) is obscured by a gap in the scan. Use the original figure when reviewing the control drawings.
+The local visual comparison is recorded in [docs/CONTROL.md](docs/CONTROL.md). **All four graphical round trips passed; visual fidelity is provisionally corroborated, not independently established for every source crossing.** Prompt 4 reinspection of both the journal and preprint corroborates B49 (also inherited by A): the long outer return passes under the outer and inner left hairpin strands consecutively. See the [local audit](docs/CONTROL.md#prompt-4--b49). The crossing data are unchanged. Independent human review is still welcome.
 
 ### Panel A — top
 

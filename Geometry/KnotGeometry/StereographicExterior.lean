@@ -56,6 +56,7 @@ theorem raw_sub_re (p : Space) : 1-(raw p).2.re = 2/denominator p := by
 def stereoPoint (p : Space) : Punctured :=
   ⟨⟨raw p,raw_sphere p⟩,by
     intro he
+    change raw p = ((0,1) : ℂ × ℂ) at he
     have hh := raw_sub_re p
     rw [he] at hh
     have hp : 0 < 2/denominator p := div_pos (by norm_num) (denominator_pos p)
@@ -213,7 +214,7 @@ theorem coordinate_core_image :
   · rintro ⟨x,hx,rfl⟩
     exact (coordinate_core x).mpr hx
   · intro hp
-    have hn : p.val ≠ ((0,1):ℂ×ℂ) := by
+    have hn : p.val ≠ ((0,1) : ℂ × ℂ) := by
       intro he
       have hh := congrArg Prod.snd he
       change p.val.2 = 1 at hh
@@ -267,8 +268,10 @@ theorem normalRadius_sq {r : ℝ} (hr : 0<r) (hr' : r<1) (z : Disk) :
 
 def capFrom (r : ℝ) (hr : 0<r) (hr' : r<1) (t : Torus) : Cap r :=
   ⟨⟨(r • t.1.val,normalRadius r t.1.val • t.2.val),by
-    rw [sumSq,norm_smul,Real.norm_of_nonneg (normalRadius_pos hr hr' t.1).le,
-      circleNorm,mul_one,normalRadius_sq hr hr']
+    have h : ‖normalRadius r t.1.val • t.2.val‖ = normalRadius r t.1.val := by
+      rw [norm_smul,Real.norm_of_nonneg (normalRadius_pos hr hr' t.1).le,circleNorm,mul_one]
+    change ‖r • t.1.val‖^2+‖normalRadius r t.1.val • t.2.val‖^2=1
+    rw [h,normalRadius_sq hr hr']
     ring⟩,scaled_bound r hr.le t.1⟩
 
 def capTo (r : ℝ) (hr : 0<r) (hr' : r<1) (p : Cap r) : Torus :=

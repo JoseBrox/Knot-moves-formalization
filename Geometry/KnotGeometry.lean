@@ -34,3 +34,4 @@ import KnotGeometry.LocalizedSurgeryTwist
 import KnotGeometry.RedExteriorIdentification
 import KnotGeometry.DiskPointTransport
 import KnotGeometry.RelativeExteriorConjugation
+import KnotGeometry.CheckerExteriorTwist

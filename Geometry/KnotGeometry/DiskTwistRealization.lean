@@ -77,7 +77,8 @@ def coeff (z : ℝ) : ℂ :=
 theorem coeff_continuous : Continuous coeff := by
   have he (r i : ℝ) : (⟨r,i⟩ : ℂ) = (r : ℂ)+(i : ℂ)*Complex.I := by
     apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im]
-  simp only [coeff,he]
+  unfold coeff
+  simp only [he]
   fun_prop
 
 theorem coeff_left {z : ℝ} (h : z ≤ 1) : coeff z = 69 := by

@@ -56,8 +56,9 @@ theorem mix_nonzero_of_score (q a b : ℂ) (t : ℝ)
 
 def uniformFactor (z : ℝ) : ℂ := phase (2*Real.pi*clip ((z-1)/4))
 
-theorem uniformFactor_continuous : Continuous uniformFactor :=
-  phase_smooth.continuous.comp (by unfold clip; fun_prop)
+theorem uniformFactor_continuous : Continuous uniformFactor := by
+  unfold uniformFactor
+  exact phase_smooth.continuous.comp (by fun_prop)
 
 theorem uniformFactor_left {z : ℝ} (h : z ≤ 1) : uniformFactor z = 1 := by
   rw [uniformFactor,clip_zero (by linarith : (z-1)/4 ≤ 0),mul_zero,phase_zero]
@@ -146,15 +147,11 @@ def homFactor (t z : ℝ) : ℂ := mix (factor z) (uniformFactor z) t
 
 theorem homFactor_left (t : ℝ) {z : ℝ} (h : z ≤ 1) : homFactor t z = 1 := by
   rw [homFactor,factor_left h,uniformFactor_left h]
-  simp [mix]
-  push_cast
-  ring
+  simp [mix] <;> push_cast <;> ring
 
 theorem homFactor_right (t : ℝ) {z : ℝ} (h : 5 ≤ z) : homFactor t z = 1 := by
   rw [homFactor,factor_right h,uniformFactor_right h]
-  simp [mix]
-  push_cast
-  ring
+  simp [mix] <;> push_cast <;> ring
 
 /-- At each quarter interval the two factors have positive value under
     the same linear functional. Thus the whole straight-line homotopy

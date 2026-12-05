@@ -281,8 +281,9 @@ def scaledTwisted (M : Model l h) (i : Strand) (s : ℝ) : ℂ :=
 theorem scaledBase_bound (M : Model l h) (i : Strand) (s : ℝ) :
     ‖scaledBase M i s‖≤M.a := by
   have he := base_bound i _ (index_bounds l h s).1 (index_bounds l h s).2
-  rw [scaledBase,norm_smul,Real.norm_of_nonneg (by positivity)]
-  have hh := mul_le_mul_of_nonneg_left he (show 0≤M.a/10000 by positivity)
+  have ha : 0 ≤ M.a/10000 := div_nonneg M.a_pos.le (by norm_num)
+  rw [scaledBase,norm_smul,Real.norm_of_nonneg ha]
+  have hh := mul_le_mul_of_nonneg_left he ha
   linarith [M.a_pos]
 
 def baseInTorus (M : Model l h) (i : Strand) (s : ℝ) : Torus :=
@@ -296,11 +297,13 @@ theorem checker_paths (M : Model l h) (i : Strand) (s : ℝ) (hs : s∈Ico (0:�
     ((exterior M (baseInTorus M i s)).1.val,(exterior M (baseInTorus M i s)).2)=
       (scaledTwisted M i s,meridianParam (s:AddCircle (4:ℝ))) := by
   apply Prod.ext
-  · rw [exterior_core M _ (scaledBase_bound M i s)]
+  · have hb : ‖(baseInTorus M i s).1.val‖ ≤ M.a := scaledBase_bound M i s
+    change (exterior M (baseInTorus M i s)).1.val = scaledTwisted M i s
+    rw [exterior_core M (baseInTorus M i s) hb]
     change localFactor l h (meridianParam (s:AddCircle (4:ℝ)))*scaledBase M i s=
       scaledTwisted M i s
     rw [localFactor_value l h s hs,scaledBase,scaledTwisted,Complex.real_smul,Complex.real_smul]
-    have he := congrArg Prod.fst (arcs_transport i (index l h s))
+    have he := congrArg (fun x : DiskTwistRealization.Space => x.1) (arcs_transport i (index l h s))
     change factor (index l h s)*curveXY baseCoeff i (index l h s)=
       curveXY coeff i (index l h s) at he
     rw [← he]

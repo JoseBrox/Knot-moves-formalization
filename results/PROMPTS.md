@@ -21,3 +21,5 @@ Count each human task prompt in this project once, including follow-up instructi
 The technical continuation of the interrupted sixth answer is likewise excluded from both counts: it resumed the same task, and the counts remain six.
 
 The technical resumption of the interrupted seventh answer was also excluded. Prompt 8 is the next substantive task.
+
+The technical resumption of the interrupted ninth answer is also excluded; both cumulative counts remain nine.

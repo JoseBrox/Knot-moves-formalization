@@ -24,3 +24,4 @@ import KnotGeometry.CollarStraightening
 import KnotGeometry.ProductFraming
 import KnotGeometry.GlobalFraming
 import KnotGeometry.StraightenedRegions
+import KnotGeometry.GraphMeridian

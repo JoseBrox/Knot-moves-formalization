@@ -299,6 +299,44 @@ def roundHopf := hopf.push radialHomeo
 def roundHopfSphere : Filled roundHopf ≃ₜ Sphere3 :=
   (filledPush hopf radialHomeo).symm.trans hopfSphere
 
+/-! The same actual exterior map works in a remaining surgery context.
+The context is transported, not silently deleted or assigned new slopes. -/
+
+def hopfSurgeryCut (U : Set (Exterior hopf))
+    (h : ∀ b, hopf.surgeryAttach b ∉ U) (b : Port Bool) : Cut U :=
+  ⟨hopf.surgeryAttach b,h b⟩
+
+def hopfOriginalCut (U : Set (Exterior hopf))
+    (h : ∀ b, hopf.surgeryAttach b ∉ U) (b : Port Bool) :
+    Cut (movedSet hopfExteriorHomeo U) :=
+  ⟨hopf.originalAttach b,by
+    change hopfExteriorHomeo.symm (hopf.originalAttach b) ∉ U
+    rw [← hopf_seams b,hopfExteriorHomeo.symm_apply_apply]
+    exact h b⟩
+
+theorem swap_hopfCut (U : Set (Exterior hopf))
+    (h : ∀ b, hopf.surgeryAttach b ∉ U) (b : Port Bool) :
+    cutHomeo hopfExteriorHomeo U (hopfSurgeryCut U h b) = hopfOriginalCut U h b :=
+  Subtype.ext (hopf_seams b)
+
+def pairInclusions {B V : Type*} (j : B → V) : Port Bool ⊕ B → Piece Bool ⊕ V :=
+  Sum.elim (fun b => .inl (pieceInclusion b)) (fun b => .inr (j b))
+
+/-- The actual zero-framed Hopf-pair filling equivalence with further
+    cut sets and attachments, all carried by the exterior involution. -/
+def hopfWithOthers {B V : Type*} [TopologicalSpace V]
+    (U : Set (Exterior hopf)) (h : ∀ b, hopf.surgeryAttach b ∉ U)
+    (e : B → Cut U) (j : B → V) :
+    Glued (Sum.elim (hopfSurgeryCut U h) e) (pairInclusions j) ≃ₜ
+    Glued (Sum.elim (hopfOriginalCut U h) (fun b => cutHomeo hopfExteriorHomeo U (e b)))
+      (pairInclusions j) := by
+  apply changeGluingBetween _ _ _ (cutHomeo hopfExteriorHomeo U)
+  intro b
+  cases b with
+  | inl b => exact swap_hopfCut U h b
+  | inr b => rfl
+
+#print axioms hopfWithOthers
 #print axioms hopf
 #print axioms hopf_removed
 #print axioms hopfExteriorHomeo

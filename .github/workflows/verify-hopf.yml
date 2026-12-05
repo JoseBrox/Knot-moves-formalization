@@ -44,7 +44,7 @@ jobs:
           report = open(sys.argv[1], encoding="utf-8").read()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name in ("hopf", "hopf_removed", "hopfExteriorHomeo", "hopf_seams",
-                       "hopf_cancel", "hopfSphere", "roundHopfSphere"):
+                       "hopf_cancel", "hopfSphere", "roundHopfSphere", "hopfWithOthers"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

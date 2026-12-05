@@ -21,8 +21,8 @@ open scoped Manifold ContDiff Topology
 
 abbrev Pos := ↥(Ici (0 : ℝ))
 abbrev Neg := ↥(Iic (0 : ℝ))
-def posZero : Pos := ⟨0,le_rfl⟩
-def negZero : Neg := ⟨0,le_rfl⟩
+def posZero : Pos := ⟨0,by simp⟩
+def negZero : Neg := ⟨0,by simp⟩
 def posSeam {B : Type*} (b : B) : B × Pos := (b,posZero)
 def negSeam {B : Type*} (b : B) : B × Neg := (b,negZero)
 abbrev Collar (B : Type*) := Glued (@posSeam B) (@negSeam B)
@@ -92,7 +92,8 @@ theorem unflat_continuous : Continuous (unflat B) := by
     exact iff_true_intro (le_total 0 x.2)
   have hc := hs.union_isClosed hS hT ht
   rw [hu] at hc
-  exact continuousOn_univ.mp hc
+  exact continuous_iff_continuousAt.mpr fun x =>
+    (hc x (Set.mem_univ x)).continuousAt Filter.univ_mem
 
 /-- This is the actual seam quotient, including its quotient topology;
     there is no invocation of a smooth gluing axiom. -/
@@ -106,10 +107,10 @@ def collarHomeo : Collar B ≃ₜ B × ℝ where
     cases x with
     | inl x =>
       change unflat B (x.1,x.2.val) = Quot.mk _ (.inl x)
-      rw [unflat_pos B _ x.2.property]
+      rw [unflat_pos B (x.1,x.2.val) (show 0 ≤ x.2.val from x.2.property)]
     | inr x =>
       change unflat B (x.1,x.2.val) = Quot.mk _ (.inr x)
-      rw [unflat_neg B _ x.2.property]
+      rw [unflat_neg B (x.1,x.2.val) (show x.2.val ≤ 0 from x.2.property)]
   right_inv := by
     intro x
     by_cases h : 0 ≤ x.2
@@ -210,19 +211,20 @@ def chartMap (F : X → Y) (x : X) : E → E' :=
 
 def HasLocalExtension (F : X → Y) : Prop :=
   ∀ x : X, ∃ g : E → E', ContDiff ℝ ∞ g ∧
-    chartMap F x =ᶠ[𝓝 (extChartAt (𝓘(ℝ,E)) x x)] g
+    chartMap (E := E) (E' := E') F x =ᶠ[𝓝 (extChartAt (𝓘(ℝ,E)) x x)] g
 
 theorem smooth_of_extensions (F : X → Y) (hc : Continuous F)
-    (h : HasLocalExtension F) :
+    (h : HasLocalExtension (E := E) (E' := E') F) :
     ContMDiff (𝓘(ℝ,E)) (𝓘(ℝ,E')) ∞ F := by
   intro x
   obtain ⟨g,hg,he⟩ := h x
-  apply contMDiffAt_iff.mpr
+  apply (contMDiffAt_iff (I := 𝓘(ℝ,E)) (I' := 𝓘(ℝ,E'))).mpr
   refine ⟨hc.continuousAt,?_⟩
   exact (hg.contDiffAt.congr_of_eventuallyEq he).contDiffWithinAt
 
 def diffeo_of_extensions (F : X ≃ₜ Y)
-    (hf : HasLocalExtension F) (hg : HasLocalExtension F.symm) :
+    (hf : HasLocalExtension (E := E) (E' := E') F)
+    (hg : HasLocalExtension (E := E') (E' := E) F.symm) :
     X ≃ₘ⟮𝓘(ℝ,E),𝓘(ℝ,E')⟯ Y where
   toEquiv := F.toEquiv
   contMDiff_toFun := smooth_of_extensions F F.continuous hf

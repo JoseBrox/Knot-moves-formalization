@@ -14,6 +14,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 6 | Figure 2 | Develop formal geometric realization and soundness of the diagrammatic surgery calculus. | 6 | 6 |
 | 7 | Figure 2 | Identify actual marked regions, extend the disk twist and framing transport, and formalize bridge cancellation and smooth surgery semantics. | 7 | 7 |
 | 8 | Figure 2 | Identify the actual band-slide and twist regions, prove preferred-longitude framing transport, and develop smooth surgery gluing. | 8 | 8 |
+| 9 | Figure 2 | Finish collar straightening and relative surgery models; prove preferred-longitude transport, smooth surgery atlases and uniform move soundness. | 9 | 9 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

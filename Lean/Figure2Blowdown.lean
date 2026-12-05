@@ -44,19 +44,19 @@ def projection : Relative.Diagram :=
     [],[30,31,32,34,35,36,37,38]⟩
 
 set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 5000000 in
 theorem disk_geometry_checks :
     interiorVertices polygon basePaths = true ∧
     interiorVertices polygon twistedPaths = true ∧
     embedded basePaths = true ∧ embedded twistedPaths = true := by decide
 
 set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 5000000 in
 theorem base_projection :
     project 30 basePaths = some ⟨[[],[],[]],[],[]⟩ := by decide
 
 set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 5000000 in
 theorem twist_projection : project 30 twistedPaths = some projection := by decide
 
 /-- In the all-under-to-over orientation the handedness sums are +2
@@ -101,7 +101,7 @@ def spliced : Word :=
 
 def splicedPositive : List Nat :=
   (positiveC.filter (fun x => decide (x < 24))) ++
-    orientedProjection.positive.mergeSort (fun a b => decide (a ≤ b))
+    DiskProjection.sort (fun a b => decide (a ≤ b)) orientedProjection.positive
 
 def blownWord : Word :=
   [8,-9,12,17,-15,-6,3,19,-22,23,-1,2,-19,-20,21,22,-23,-18,-17,
@@ -133,7 +133,7 @@ def blowCertificate : List (Nat × Tangles.Dart) :=
    (2,(20,true)),(3,(22,true)),(1,(23,true))]
 
 set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 5000000 in
 theorem blow_certificate : Relative.run postBlow blowCertificate = some leftBoxD := by decide
 
 theorem post_blown_relative : Relative.Equiv postBlow leftBoxD :=

@@ -96,11 +96,30 @@ def ordered (a b : Event) : Bool :=
   if a.idx == b.idx then decide (a.num*b.den ≤ b.num*a.den)
   else decide (a.idx < b.idx)
 
+def collectHits : List (Segment × Segment) → Option (List Hit)
+  | [] => some []
+  | (a,b) :: ps =>
+    match intersect a b with
+    | none => none
+    | some h =>
+      match collectHits ps with
+      | none => none
+      | some hs => some (match h with | none => hs | some x => x :: hs)
+
+/-- Structural insertion sort. This small, transparent definition avoids
+    well-founded merge-sort reduction in kernel computation. -/
+def insertSorted (le : α → α → Bool) (x : α) : List α → List α
+  | [] => [x]
+  | y :: ys => if le x y then x :: y :: ys else y :: insertSorted le x ys
+
+def sort (le : α → α → Bool) : List α → List α
+  | [] => []
+  | x :: xs => insertSorted le x (sort le xs)
+
 def hits (paths : List (List Point)) : Option (List Hit) := do
   let ss := segments paths
   if !(ss.all (fun s => s.a.xy != s.b.xy)) then none else
-    let hs ← (unorderedPairs ss).mapM (fun (a,b) => intersect a b)
-    let hs := hs.filterMap id
+    let hs ← collectHits (unorderedPairs ss)
     if (unorderedPairs hs).any (fun (a,b) => samePosition a b) then none else some hs
 
 /-- Label crossings in lexicographic segment-pair order, beginning at base. -/

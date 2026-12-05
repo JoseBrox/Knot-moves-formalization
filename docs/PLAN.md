@@ -11,14 +11,14 @@ Use three layers: **visual specification**, **combinatorial calculus**, and **ge
 | ID | Deliverable | Status |
 | --- | --- | --- |
 | P0 | Locate the original source; state the correct category and scope; initialize repository | Complete |
-| P1 | Transcribe final panel at m=0 with signs, rotation system and auditable coordinates | Candidate; planar; Spherogram graphical round trip passed |
+| P1 | Transcribe final panel at m=0 with signs, rotation system and auditable coordinates | Candidate source trace; actual signed PL projection kernel checked; independent source review open |
 | P2 | Certify m=0 reduction by elementary moves in a small Lean checker | Kernel checked; Python cross-check passed |
 | P3 | Establish the twist-box convention and eliminate the parameter uniformly in m, not by finite testing | All-integer combinatorial theorem kernel checked; visual box identification / geometric semantics open |
-| P4 | Transcribe bottom-left and middle panels as oriented framed links, including red component | Candidate words recorded; rotation-system, matrix and graphical round-trip checks passed; external visual review open |
+| P4 | Transcribe bottom-left and middle panels as oriented framed links, including red component | Candidate traces and actual signed PL projections kernel checked; external visual review open |
 | P5 | Give explicit isotopy certificate middle to bottom-left; track framing | **Kernel checked:** relative witnesses and full closed-family composition for every integer m; geometric detour lemma on paper |
 | P6 | Give explicit +1 blow-down certificate bottom-left to final; verify unknot of the removed component, twist sign, linking and framing change | **Kernel checked:** PL projection, 7 relative moves, both 12-R3 transfers, uniform closed-family assembly and checked disk template; geometric surgery soundness open |
 | P7 | Transcribe top panel and justify surgery/handle cancellation that yields the middle panel, with the boundary identification and all hypotheses | **Kernel checked:** all-integer framed bridge splice, closed-family output and mixed crossing sum; geometric cancellation soundness open |
-| P8 | Formalize geometric soundness of the combinatorial rules (or reuse audited library results), Dehn surgery and boundary preservation; assemble the Figure 2 theorem | Closed-word theorem kernel checked; actual framed-tube fillings, ambient transport, ±1 sphere homeomorphisms and smooth cylinder diffeomorphisms kernel checked; diagram-to-tube, move soundness and smooth filling theorem open |
+| P8 | Formalize geometric soundness of the combinatorial rules (or reuse audited library results), Dehn surgery and boundary preservation; assemble the Figure 2 theorem | Closed-word chain and six m=0 unframed PL realizations kernel checked; actual framed-tube filling infrastructure, ambient cylinder and slab maps checked; all-m marked realizations, framing, local move soundness and smooth filling open |
 | P9 | Independent review, reproducible build and allowed-axiom audit of final statement | Open |
 
 P1 and P2 can iterate; the [visual control workflow](CONTROL.md) is mandatory whenever a code is added or changed. No claim about the photo becomes final until P1's independent transcription review. P3 now has a kernel-checked uniform certificate based on a 24-move local tangle reduction, inverse cancellation and braid-context induction. P4–P7 may be attacked independently after P2; P8 can be developed concurrently.
@@ -62,3 +62,7 @@ Prioritize the following P8 sub-obligations in this order: (1) specify realized 
 ## Prompt 6: local geometric extension
 
 The new verified `SlabMoves` module supplies an explicit fiberwise vertical homeomorphism with prescribed graph heights and an explicit smooth horizontal extension of a given smooth planar motion. Their composition moves the selected graph in an isolated slab while fixing its exterior. The induced actual framed-tube quotient homeomorphism is checked. These are geometric soundness lemmas with explicit local geometric hypotheses; they do not prove that the detour and Reidemeister word checkers meet those hypotheses. The projection realization work is pursued separately.
+
+### Prompt 6: actual signed projection realization
+
+The integer coordinate checker is proved sound for all real parameters; its parameter polygon is independently homeomorphic to the ordinary unit circle. Each of the four original zero-twist diagrams and the two derived ones has a checked witness `RealizedProjection`, with exact words and sign sets tied to the original Lean declarations. See [REALIZATION.md](REALIZATION.md). This discharges the finite unframed projection existence part of P8(1), not the all-integer marked context or framed realization. The next steps are marked relative tangles with actual disk/box embeddings, geometric realization of every parameter braid, local geometric move witnesses (including the detour and Reidemeister face hypotheses), framing and tube construction, and actual surgery soundness. The algebraic chain must not be interpreted by defining a manifold as its diagram-equivalence class.

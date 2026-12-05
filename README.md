@@ -24,10 +24,11 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 | B → C: isotopy | **Lean verified:** 23 + 21 relative moves to a common 22-crossing tangle, glued into the explicit closed family for every integer m |
 | A → B: interior surgery / cancellation | **Lean verified:** uniform framed word splice, all-integer mixed crossing sum zero, blue disk pattern; geometric cancellation remains |
 | Complete diagrammatic chain A → B → C → D → −1 circle, every integer m | **Lean verified:** `figure2_closed`, in the explicit closed-word surgery calculus |
+| Actual geometric link realization, all four panels at m = 0 | **Lean verified:** embeddings of actual circles with exact prescribed signed projection crossings; also both derived diagrams |
 | Geometric interpretation and boundary diffeomorphism | **Lean verified:** actual solid-torus twists, quotient gluing, and ±1 unknot filling homeomorphisms to S³; transport of other filling attachments, actual framed-tube filling invariance under ambient homeomorphism, isotopy of compatible height lifts, and actual smooth ambient cylinder twist diffeomorphisms also verified; diagram-to-manifold and smooth filling soundness open |
 | Full paper theorem for every m | Open |
 
-**The entire diagrammatic chain is now kernel checked for every integer m**, including both surgery templates. This is a formal theorem in an explicit combinatorial surgery calculus for the candidate transcriptions. It is not yet a formal theorem about the surgery manifolds or their diffeomorphism types: realization and geometric soundness remain open, even at m=0. All four panel transcriptions and two derived diagrams have independent Spherogram redraws below. The geometric round trips passed; independent external review of the source crossing data remains necessary.
+**The entire diagrammatic chain is now kernel checked for every integer m**, including both surgery templates. This is a formal theorem in an explicit combinatorial surgery calculus for the candidate transcriptions. It is not yet a formal theorem about the surgery manifolds or their diffeomorphism types: the unframed projections at m=0 are now geometrically realized, but the framed interpretation and geometric soundness remain open even at m=0. All four panel transcriptions and two derived diagrams have independent Spherogram redraws below. The geometric round trips passed; independent external review of the source crossing data remains necessary.
 
 ## Start here
 
@@ -38,6 +39,7 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 - [Relative B-to-C isotopy](docs/DETOUR.md) — the 44-move certificate and geometric detour lemma.
 - [Geometric surgery arguments](docs/SOUNDNESS.md) — the boundary-preserving moves, their hypotheses and the remaining formal semantic bridge.
 - [Uniform closed-family assembly](docs/ASSEMBLY.md) — the composed all-integer theorem, its precise meaning, and the independent controls.
+- [Geometric realization of the signed diagrams](docs/REALIZATION.md) — exact polygon coordinates and the kernel-checked real-parameter embedding theorem.
 - [Geometric Lean module](Geometry/README.md) — actual topological fillings and audited smooth coordinate maps.
 - [Maintenance and publication workflow](WORKFLOW.md) — required procedure for all updates.
 - [Results ledger](results/STATUS.md) — what has actually been checked.
@@ -58,6 +60,8 @@ The ten new Lean statements in [Figure2Panels.lean](Lean/Figure2Panels.lean) pas
 **Prompt 5 (uniform composition):** [audit 47469040695](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47469040695) passed. The theorem `KnotMoves.Figure2.Uniform.figure2_closed (m : Int)` proves a surgery chain from the explicit closed A family to the crossing-free circle with framing −1, for every integer m, using only `propext` and `Quot.sound`. The two non-isotopy rules are generic finite local templates: the capped bridge splice and a checked polygonal disk twist. The actual topological soundness of these rules remains to be formalized. All 77 finite diagnostic comparisons (11 closed presentations for m from −3 to 3) against independent slot insertion, signed Gauss-word normalization, planarity and framings passed. See [the assembly](docs/ASSEMBLY.md).
 
 **Prompt 6 (local geometry):** [audit 47472051885](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47472051885) verified explicit ambient graph motions in an isolated slab and their effect on actual framed-tube fillings. A continuous vertical warp has an explicit inverse and fixes the slab exterior; a planar smooth motion lifts to an actual smooth three-dimensional diffeomorphism using a height cutoff. The local geometric hypotheses must still be established for the checked Gauss moves. See [the geometry module](Geometry/README.md).
+
+**Prompt 6 (realization):** [audit 47472083381](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47472083381) verified six actual polygonal link realizations of the existing zero-parameter diagrams. The checker proves injectivity for every real segment parameter, identifies each parameter polygon with the ordinary circle, and proves that the distinct projected coincidences are exactly the opposite signed visits with the prescribed height order and transverse handedness. The actual words and sign sets are compared in Lean to the original source declarations, not just by Python. The coordinate data regenerated exactly in [run 47471423450](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47471423450). The integer framings are not yet realized by geometric tubes, and uniform marked-box realization and local-move soundness remain open.
 
 ## The exact Gauss codes and recovered control diagrams
 

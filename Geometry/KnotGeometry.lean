@@ -5,3 +5,6 @@ import KnotGeometry.HeightIsotopy
 import KnotGeometry.FramedFilling
 import KnotGeometry.AmbientRotation
 import KnotGeometry.SlabMoves
+import KnotGeometry.PolygonCycle
+import KnotGeometry.PolygonRealization
+import KnotGeometry.Figure2Realizations

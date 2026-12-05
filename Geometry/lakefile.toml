@@ -9,3 +9,10 @@ rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
 
 [[lean_lib]]
 name = "KnotGeometry"
+
+# Shared original diagram data; no duplicate source words.
+[[lean_lib]]
+name = "DiagramCore"
+srcDir = "../Lean"
+roots = ["KnotMoves", "Tangles", "Figure2", "FramedLinks", "Figure2Panels",
+         "Relative", "DiskProjection", "Figure2Blowdown", "Detour", "Figure2Isotopy"]

@@ -16,7 +16,6 @@ def minus : PureBraid := ⟨fullMinus,minus_pure⟩
 def signBraid (m : Int) : PureBraid := if m < 0 then minus else plus
 
 def bLocal : Local := fromFixed Isotopy.bRaw
-def cRevLocal : Local := fromFixed Isotopy.cRaw
 
 def cRaw (w : Word) (p : List Nat) : Relative.Diagram :=
   let z := FramedLinks.rebase w (position (-7) w)
@@ -26,6 +25,9 @@ def cRaw (w : Word) (p : List Nat) : Relative.Diagram :=
 
 def cLocal : Local :=
   fromFixed { cRaw blackC positiveC with cycles := [redC] }
+
+def cRevLocal : Local :=
+  ⟨cLocal.arcs.reverse.map List.reverse,cLocal.cycles.map List.reverse⟩
 
 def blownLocal : Local := fromFixed (cRaw Blowdown.blownWord Blowdown.blownPositive)
 def leftLocal : Local := fromFixed (cRaw initial positive)
@@ -69,16 +71,24 @@ theorem bc_relative (g : PureBraid) (ks : List Nat) : Iso (B g ks) (CRev g ks) :
 set_option maxRecDepth 20000 in
 theorem C_orientation (g : PureBraid) (ks : List Nat) :
     Iso (CRev g ks) (C g ks) := by
-  apply Iso.trans (Iso.reverse (CRev g ks))
-  -- The only difference is the cyclic starting point of the black word.
-  unfold CRev C reverseAll plug bcContext oldContext cRevLocal cLocal fromFixed
-  simp only [List.zip, List.flatMap, List.map, List.getD, List.append_nil,
-    List.reverse_cons, List.reverse_append, List.reverse_reverse, List.reverse_nil,
-    inst_tag_fixed, inst_reverse, fixed_reverse, Chunk.render, Bool.false_eq_true,
-    ↓reduceIte, List.nil_append, List.append_assoc]
-  -- Use the already calculated three directed cuts, rather than
-  -- normalizing an arbitrarily large braid.
-  apply Iso.rotate
+  let a := inst 0 (cLocal.arcs.getD 0 [])
+  let b := inst 0 (cLocal.arcs.getD 1 [])
+  let c := inst 0 (cLocal.arcs.getD 2 [])
+  let d := inst 0 (cLocal.cycles.getD 0 [])
+  have hC : C g ks =
+      ⟨[a ++ (bundle g ks 1).reverse ++ b ++ bundle g ks 2 ++ c ++
+        (bundle g ks 0).reverse,d],[0,1]⟩ := by
+    simp [C,plug,oldContext,a,b,c,d,Chunk.render,List.append_assoc] <;> rfl
+  have hRev : CRev g ks =
+      ⟨[c.reverse ++ (bundle g ks 2).reverse ++ b.reverse ++ bundle g ks 1 ++
+        a.reverse ++ bundle g ks 0,d.reverse],[0,1]⟩ := by
+    simp [CRev,plug,bcContext,cRevLocal,a,b,c,d,Chunk.render,List.append_assoc]
+    <;> rfl
+  rw [hRev,hC]
+  apply Iso.trans (Iso.reverse _)
+  simpa [reverseAll,List.reverse_append,List.append_assoc] using
+    Iso.rotate (bundle g ks 0).reverse
+      (a ++ (bundle g ks 1).reverse ++ b ++ bundle g ks 2 ++ c) [d] [0,1]
 
 theorem bc (g : PureBraid) (ks : List Nat) : Iso (B g ks) (C g ks) :=
   .trans (bc_relative g ks) (C_orientation g ks)

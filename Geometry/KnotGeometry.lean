@@ -17,3 +17,5 @@ import KnotGeometry.SolidTorusExtension
 import KnotGeometry.FramingCoordinates
 import KnotGeometry.HopfCancellation
 import KnotGeometry.MarkedDiskCollars
+import KnotGeometry.FramingWinding
+import KnotGeometry.SmoothCollarGluing

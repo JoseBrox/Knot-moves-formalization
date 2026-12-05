@@ -56,9 +56,11 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PanelDisks.olean KnotGeometry/PanelDisks.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PanelDiskData.olean KnotGeometry/PanelDiskData.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/SolidTorusExtension.olean KnotGeometry/SolidTorusExtension.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
-          lake env lean KnotGeometry/FramingCoordinates.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/FramingCoordinates.olean KnotGeometry/FramingCoordinates.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/HopfCancellation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/MarkedDiskCollars.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean KnotGeometry/FramingWinding.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean KnotGeometry/SmoothCollarGluing.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -99,7 +101,9 @@ jobs:
                        "hopfExteriorHomeo", "hopf_seams", "hopf_cancel", "hopfSphere", "roundHopfSphere", "hopfWithOthers",
                        "bicollar", "bicollar_zero", "piece_slab", "slab_intersections",
                        "panelA_slab_check", "panelC_slab_check", "marksA_check", "marksC_check",
-                       "panelA_collar", "panelC_collar"):
+                       "panelA_collar", "panelC_collar",
+                       "phase_mul", "integer_endpoints", "increment_unique", "closed_increment_integer", "turn_pairPhase", "turnLift", "turn_increment", "turn_increment_any", "signed_turn", "pushOff_negative_turn",
+                       "collarHomeo", "collarHomeo_pos", "collarHomeo_neg", "collarTransport", "transport_coordinates", "transport_inverse_coordinates", "collarManifold", "collarDiffeomorph", "smooth_of_extensions", "diffeo_of_extensions"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

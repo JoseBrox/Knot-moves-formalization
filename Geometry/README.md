@@ -52,4 +52,6 @@ lake build
 
 ## Limits
 
+The [actual rectangle disk controls](../docs/REALIZED_DISKS.md) give exact rational disk/intersection data on the verified polygons. They are computational geometric controls, not additional Lean soundness theorems.
+
 These are topological filling homeomorphisms, not yet a diffeomorphism theorem for a glued smooth manifold. The coordinate smoothness statements and the actual ambient cylinder diffeomorphisms do not prove compatibility of smooth quotient atlases. The six finite zero-twist unframed projections are realized as actual PL embeddings; an arbitrary diagram has not been realized as a framed embedded link and connected to these attaching maps. The general complement-transport and compatible-height results above supply some of the necessary geometric infrastructure. No isotopy, blow-down or cancellation soundness theorem for the Figure 2 word calculus is claimed here. The next steps are the geometric realization, framed surgery interpretation, local move soundness, smooth gluing, and final composition; see [the master plan](../docs/PLAN.md).

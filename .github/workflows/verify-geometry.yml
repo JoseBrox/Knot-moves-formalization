@@ -59,9 +59,11 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/FramingCoordinates.olean KnotGeometry/FramingCoordinates.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/HopfCancellation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/MarkedDiskCollars.olean KnotGeometry/MarkedDiskCollars.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
-          lake env lean KnotGeometry/FramingWinding.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/FramingWinding.olean KnotGeometry/FramingWinding.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/SmoothCollarGluing.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/SourcePassages.olean KnotGeometry/SourcePassages.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/CollarStraightening.olean KnotGeometry/CollarStraightening.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/ProductFraming.olean KnotGeometry/ProductFraming.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -105,7 +107,9 @@ jobs:
                        "panelA_collar", "panelC_collar",
                        "phase_mul", "integer_endpoints", "increment_unique", "closed_increment_integer", "turn_pairPhase", "turnLift", "turn_increment", "turn_increment_any", "signed_turn", "pushOff_negative_turn",
                        "collarHomeo", "collarHomeo_pos", "collarHomeo_neg", "collarTransport", "transport_coordinates", "transport_inverse_coordinates", "collarManifold", "collarDiffeomorph", "smooth_of_extensions", "diffeo_of_extensions",
-                       "flatA0", "trimA0", "flatA1", "trimA1", "flatC0", "trimC0", "flatC1", "trimC1", "flatC2", "trimC2", "C_marked_pairs", "C_intervening_vertices", "A_marked_pairs", "A_intervening_vertices"):
+                       "flatA0", "trimA0", "flatA1", "trimA1", "flatC0", "trimC0", "flatC1", "trimC1", "flatC2", "trimC2", "C_marked_pairs", "C_intervening_vertices", "A_marked_pairs", "A_intervening_vertices",
+                       "xStraight", "xStraight_at", "xStraight_fixed", "straightA", "straightC", "A_zero", "C_zero", "A_lateral", "C_lateral", "A0_straight", "A1_straight", "C0_straight", "C1_straight", "C2_straight", "A_height", "C_height",
+                       "constPairLift", "constant_increment", "constant_signedWinding", "turnUnit_start", "turnUnit_end", "turned_start", "turned_end", "constant_turn", "red_disjoint", "red_sign_sum", "red_local_framing"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

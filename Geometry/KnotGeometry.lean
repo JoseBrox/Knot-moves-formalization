@@ -20,3 +20,5 @@ import KnotGeometry.MarkedDiskCollars
 import KnotGeometry.FramingWinding
 import KnotGeometry.SmoothCollarGluing
 import KnotGeometry.SourcePassages
+import KnotGeometry.CollarStraightening
+import KnotGeometry.ProductFraming

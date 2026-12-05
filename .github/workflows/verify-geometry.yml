@@ -72,6 +72,7 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/SphericalRedTube.olean KnotGeometry/SphericalRedTube.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/RedRoundCoordinates.olean KnotGeometry/RedRoundCoordinates.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/GraphPhaseComparison.olean KnotGeometry/GraphPhaseComparison.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/LocalizedSurgeryTwist.olean KnotGeometry/LocalizedSurgeryTwist.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -125,7 +126,8 @@ jobs:
                        "stereo", "sphereEmbed_continuous", "sphereEmbed_injective", "coordinate_core", "coordinate_core_image", "sphere_first_lt", "capFrom_to", "capTo_from", "StereographicExterior.exteriorHomeo", "exterior_angle", "compact_in_cap",
                        "radii", "productTube", "exterior_criterion", "plusExterior", "tube_boundary", "preferredDisk_continuous", "preferredDisk_injective", "preferredDisk_boundary", "natural_plus_coordinates", "fillingChange_boundary", "plusOne_reparam", "plusTubeFilling", "plusTubeSphere",
                        "roundHomeo", "norm_round", "radius_square", "affineChart", "rounded_inside", "rounded_inner", "rounded_boundary", "redChart", "actual_disk", "actual_core", "red_source_image", "surviving_disjoint", "diskPoint_inner", "round_marked_image", "round_relative",
-                       "graph_arg_up", "graph_arg_down", "graph_im_up", "graph_im_down", "graph_zero", "continuous_phase_correction", "same_side_not_opposite", "source_degree_comparison"):
+                       "graph_arg_up", "graph_arg_down", "graph_im_up", "graph_im_down", "graph_zero", "continuous_phase_correction", "same_side_not_opposite", "source_degree_comparison",
+                       "localizedTwist", "localized_fixed", "localized_seam", "asDisk_closedEmbedding", "extend_disk_phase", "fillingRotation", "newFillingMap_seam", "localized_cut_seam", "localizedPlusWithOthers", "localAngle_middle", "localCorrection_continuous", "localUnit_value", "localTwist_fixed"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

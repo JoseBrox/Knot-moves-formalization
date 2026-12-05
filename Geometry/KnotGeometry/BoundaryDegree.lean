@@ -44,7 +44,7 @@ theorem turn_surjective : Function.Surjective turn := by
   intro w
   obtain ⟨s,hs,he⟩ := AddCircle.eq_coe_Ico (TubeBoundaryCharacter.param.symm w)
   refine ⟨⟨s,hs.1,hs.2.le⟩,?_⟩
-  change unitExp (2*Real.pi*s)=w
+  change Circle.exp (2*Real.pi*s)=w
   rw [← TubeBoundaryCharacter.param_value,he,Homeomorph.apply_symm_apply]
 
 /-- The only nontrivial identifications in the interval-to-circle
@@ -287,7 +287,7 @@ theorem character_unique {F : Boundary → Circle} {a b k l : ℤ}
 /-- If the meridian degree has been established independently, only
 the integer longitude degree remains to be determined. -/
 theorem normalized_character_exists (F : Boundary → Circle) (hF : Continuous F)
-    (m : AngleLift (fun t => F (slope 1 0 t))) (hm : increment m=1) :
+    (m : AngleLift (fun t => F (FramingCoordinates.slope 1 0 t))) (hm : increment m=1) :
     ∃ f : ℤ, Nonempty (BoundaryCharacter F 1 f) := by
   obtain ⟨k,l,⟨c⟩⟩ := boundary_character_exists F hF
   have h := slope_degree_any c 1 0 m
@@ -317,7 +317,7 @@ def reframeCharacter {F : Boundary → Circle} {a b : ℤ}
     rw [c.formula]
     change (x.2^n*x.1)^a*x.2^b*unitExp (c.correction (angularReframe n x))=_
     rw [mul_zpow,← zpow_mul,zpow_add]
-    ac_rfl
+    simp only [mul_assoc,mul_left_comm,mul_comm]
 
 /-- The unique zero-longitude framing relative to a normalized
 meridional character is the explicit integral twist -f. -/

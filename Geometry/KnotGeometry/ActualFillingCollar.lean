@@ -106,7 +106,7 @@ def signed (h : Angular) : Q h → Boundary × ℝ :=
         change (h.symm (angle (fillingInclusion (h b))),1-‖(h b).1.val‖)=
           (angle (fillingInclusion b),‖b.1.val‖-1)
         rw [angle_boundary,angle_boundary,Homeomorph.symm_apply_apply,
-          circleNorm,circleNorm]; simp)
+          circleNorm,circleNorm])
 
 theorem signed_left (h : Angular) (x : Torus) :
     signed h (left h x)=(h.symm (angle x),1-‖x.1.val‖) := rfl

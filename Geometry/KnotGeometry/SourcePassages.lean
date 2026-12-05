@@ -233,27 +233,27 @@ theorem trimC2 (t : Time) :
 
 /-! The nearby visits are taken from the actual realized polygon vertices.
     Noncrossing vertices between these pairs carry zero visits. -/
-def visitAt (L : Link) (c : Component L) (i : Edge (L.get c).n) : Int :=
+def visitAt (L : Link) (c : Component L) (i : PolygonCycle.Edge (L.get c).n) : Int :=
   ((L.get c).at i).visit
 
 theorem C_marked_pairs :
-    [(visitAt panelC 0 ⟨58,by decide⟩,visitAt panelC 0 ⟨59,by decide⟩),
-     (visitAt panelC 0 ⟨32,by decide⟩,visitAt panelC 0 ⟨35,by decide⟩),
-     (visitAt panelC 0 ⟨66,by decide⟩,visitAt panelC 0 ⟨68,by decide⟩)] =
+    [(visitAt panelC ⟨0,by decide⟩ ⟨58,by decide⟩,visitAt panelC ⟨0,by decide⟩ ⟨59,by decide⟩),
+     (visitAt panelC ⟨0,by decide⟩ ⟨32,by decide⟩,visitAt panelC ⟨0,by decide⟩ ⟨35,by decide⟩),
+     (visitAt panelC ⟨0,by decide⟩ ⟨66,by decide⟩,visitAt panelC ⟨0,by decide⟩ ⟨68,by decide⟩)] =
       KnotMoves.Figure2.Blowdown.blackPairs := by decide +kernel
 
 theorem C_intervening_vertices :
-    [visitAt panelC 0 ⟨33,by decide⟩,visitAt panelC 0 ⟨34,by decide⟩,
-      visitAt panelC 0 ⟨67,by decide⟩] = [0,0,0] := by decide +kernel
+    [visitAt panelC ⟨0,by decide⟩ ⟨33,by decide⟩,visitAt panelC ⟨0,by decide⟩ ⟨34,by decide⟩,
+      visitAt panelC ⟨0,by decide⟩ ⟨67,by decide⟩] = [0,0,0] := by decide +kernel
 
 theorem A_marked_pairs :
-    [(visitAt panelA 0 ⟨44,by decide⟩,visitAt panelA 0 ⟨45,by decide⟩),
-     (visitAt panelA 1 ⟨67,by decide⟩,visitAt panelA 1 ⟨71,by decide⟩)] =
+    [(visitAt panelA ⟨0,by decide⟩ ⟨44,by decide⟩,visitAt panelA ⟨0,by decide⟩ ⟨45,by decide⟩),
+     (visitAt panelA ⟨1,by decide⟩ ⟨67,by decide⟩,visitAt panelA ⟨1,by decide⟩ ⟨71,by decide⟩)] =
       [(-50,51),(52,-53)] := by decide +kernel
 
 theorem A_intervening_vertices :
-    [visitAt panelA 1 ⟨68,by decide⟩,visitAt panelA 1 ⟨69,by decide⟩,
-     visitAt panelA 1 ⟨70,by decide⟩] = [0,0,0] := by decide +kernel
+    [visitAt panelA ⟨1,by decide⟩ ⟨68,by decide⟩,visitAt panelA ⟨1,by decide⟩ ⟨69,by decide⟩,
+     visitAt panelA ⟨1,by decide⟩ ⟨70,by decide⟩] = [0,0,0] := by decide +kernel
 
 #print axioms flatA0
 #print axioms trimA0

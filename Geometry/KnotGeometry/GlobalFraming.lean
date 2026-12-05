@@ -199,7 +199,14 @@ def corrected_red {U : Set Torus} (h : ∀ b, meridional b ∉ U)
     calc
       v^k*u^k*unitExp (c.correction (v,v*u))*v^(-k) =
           (v^k*v^(-k))*(u^k*unitExp (c.correction (v,v*u))) := by ac_rfl
-      _ = _ := by rw [← zpow_add, add_neg_cancel, zpow_zero, one_mul]
+      _ = _ := by rw [← zpow_add, add_neg_cancel, zpow_zero]; simp only [one_mul]
+
+private theorem shuffle (a b c d e : Circle) :
+    a*b*c*(d*e) = a*(b*d)*(c*e) := by
+  calc
+    a*b*c*(d*e) = a*b*(c*d)*e := by simp only [mul_assoc]
+    _ = a*b*(d*c)*e := by rw [mul_comm c d]
+    _ = _ := by simp only [mul_assoc]
 
 /-- On the surviving black tube the red character has meridian degree
     zero and longitude degree k. The correction changes its integer
@@ -225,7 +232,9 @@ def corrected_black {U : Set Torus} (F : Cut U → Circle) (K : Boundary → Cut
         c.correction (u,v)+((-k : ℤ) : ℝ)*d.correction (u,v) by push_cast; ring,
         unitExp_add]
     rw [show f-k*k = f + -(k*k) by ring, zpow_add v f (-(k*k))]
-    ac_rfl
+    simpa only [mul_assoc] using (shuffle (u^(1:ℤ)) (v^f)
+      (unitExp (c.correction (u,v))) (v^(-(k*k)))
+      (unitExp (((-k : ℤ) : ℝ)*d.correction (u,v))))
 
 abbrev PlusComplement (U : Set Torus) (h : ∀ b, meridional b ∉ U) :=
   Glued (plusCut U (plusAvoid U h)) fillingInclusion

@@ -1,0 +1,26 @@
+name: Gauss-code controls
+on:
+  push:
+    paths:
+      - 'Lean/**'
+      - 'code/**'
+      - 'data/redraws/**'
+      - '.github/workflows/redraw.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  redraw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install redraw dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/redraw-venv"
+          "$RUNNER_TEMP/redraw-venv/bin/pip" install -r code/requirements-redraw.txt
+      - name: Reconstruct diagrams without source pixels
+        run: |
+          "$RUNNER_TEMP/redraw-venv/bin/python" code/redraw.py --emit

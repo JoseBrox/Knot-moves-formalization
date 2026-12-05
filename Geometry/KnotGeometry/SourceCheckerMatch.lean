@@ -300,6 +300,10 @@ structure Match where
   fibres : ∀ s : ℝ, |s-2|≤ε →
     H '' (sourceTorus R inside ∩ {x | x.2=meridianParam (s:AddCircle (4:ℝ))}) =
       range (fun i : Fin 3 => baseInTorus M i s)
+  labelled : ∀ s : ℝ, |s-2|≤ε → ∀ (i : Fin 3) (p : BlackDomain),
+    (blackInTorus R (fun p => (inside p).le) p).1.val = profile R.r i (angleParam s) →
+    (blackInTorus R (fun p => (inside p).le) p).2 = meridianParam (s:AddCircle (4:ℝ)) →
+    H (blackInTorus R (fun p => (inside p).le) p) = baseInTorus M i s
 
 /-- Construct one genuine boundary-relative coordinate change matching
 all three actual source profiles throughout the full chosen arc. -/
@@ -331,7 +335,7 @@ theorem match_exists : Nonempty Match := by
     rw [checkerScale_angle]
     change (P.symm x).2=x.2
     rw [← hPa (P.symm x),P.apply_symm_apply]
-  refine ⟨⟨R,hR,ε,hε,hε',M,H,?_,hHa,?_⟩⟩
+  refine ⟨⟨R,hR,ε,hε,hε',M,H,?_,hHa,?_,?_⟩⟩
   · intro v w
     change checkerScale M ε (Q (P.symm (asDisk v,w)))=_
     rw [boundary_inverse P hP]
@@ -385,6 +389,31 @@ theorem match_exists : Nonempty Match := by
       refine ⟨blackInTorus R hc p,⟨⟨p,rfl⟩,hp⟩,?_⟩
       rw [← heq,hHc]
 
+  · intro s hs i p hp hphase
+    let w := meridianParam (s:AddCircle (4:ℝ))
+    let c (i : Fin 3) : Torus := (diskOf (center R.r i) (center_inner R hR i).le,w)
+    have hpc (i : Fin 3) : (P (c i)).1.val=profile R.r i (angleParam s) := by
+      change (motion S (displacement R.r ε) hdis hdcont
+        (diskOf (center R.r i) (center_inner R hR i).le,w)).1.val=_
+      rw [motion_centers S _ hdis hdcont (fun i => (center_inner R hR i).le),
+        displacement_value R.r ε s hε' hs]
+      abel
+    have hqc (i : Fin 3) : Q (c i)=(diskOf (anchor M i) (anchor_inner M i).le,w) := by
+      apply Prod.ext
+      · apply Subtype.ext
+        exact hG' i
+      · rfl
+    have hHc (i : Fin 3) : H (P (c i))=baseInTorus M i s := by
+      change checkerScale M ε (Q (P.symm (P (c i))))=_
+      rw [P.symm_apply_apply,hqc]
+      exact checkerScale_value M ε s hε' hs i
+    have heq : P (c i)=blackInTorus R hc p := by
+      apply Prod.ext
+      · exact Subtype.ext ((hpc i).trans hp.symm)
+      · rw [hPa]
+        exact hphase.symm
+    rw [← heq,hHc]
+
 def replacement (N : Match) : Torus ≃ₜ Torus :=
   conjugate N.H (exterior N.M)
 
@@ -405,6 +434,27 @@ theorem replacement_fixed (N : Match) (x : Torus) (hx : x.2∉openArc N.ε) :
   apply exterior_fixed
   rw [← hw]
   exact localFactor_off _ _ _ N.M.order hs ho
+
+/-- The selected source point on labelled strand i is carried to the
+    exact checker point on that same strand, rather than only to an
+    unlabelled member of the transverse fibre. -/
+theorem labelled_replacement (N : Match) (s : ℝ) (hs : |s-2|≤N.ε)
+    (i : Fin 3) (p : BlackDomain)
+    (hp : (blackInTorus N.R (fun p => (N.inside p).le) p).1.val =
+      profile N.R.r i (angleParam s))
+    (hphase : (blackInTorus N.R (fun p => (N.inside p).le) p).2 =
+      meridianParam (s:AddCircle (4:ℝ))) :
+    ((N.H (replacement N (blackInTorus N.R (fun p => (N.inside p).le) p))).1.val,
+      (N.H (replacement N (blackInTorus N.R (fun p => (N.inside p).le) p))).2) =
+    (scaledTwisted N.M i s,meridianParam (s:AddCircle (4:ℝ))) := by
+  have hb := abs_le.mp hs
+  have ht : s∈Ico (0:ℝ) 4 := ⟨by linarith [N.small],by linarith [N.small]⟩
+  have he := conjugate_coordinate N.H (exterior N.M)
+    (blackInTorus N.R (fun p => (N.inside p).le) p)
+  change N.H (replacement N (blackInTorus N.R (fun p => (N.inside p).le) p)) =
+    exterior N.M (N.H (blackInTorus N.R (fun p => (N.inside p).le) p)) at he
+  rw [he,N.labelled s hs i p hp hphase]
+  exact checker_paths N.M i s ht
 
 def twistedFibre (N : Match) (s : ℝ) : Set Torus :=
   {x | ∃ i : Fin 3, x.1.val=scaledTwisted N.M i s ∧
@@ -493,6 +543,7 @@ def sourceReplacementFilling {B V : Type*} [TopologicalSpace V] (N : Match)
 #print axioms match_exists
 #print axioms replacement_seam
 #print axioms replacement_fixed
+#print axioms labelled_replacement
 #print axioms exact_replacement_fibre
 #print axioms relative_replacement
 #print axioms sourceReplacementFilling

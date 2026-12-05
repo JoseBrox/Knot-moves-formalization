@@ -53,11 +53,11 @@ theorem disk_geometry_checks :
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 5000000 in
 theorem base_projection :
-    project 30 basePaths = some ⟨[[],[],[]],[],[]⟩ := by decide
+    project 30 basePaths = some ⟨[[],[],[]],[],[]⟩ := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 5000000 in
-theorem twist_projection : project 30 twistedPaths = some projection := by decide
+theorem twist_projection : project 30 twistedPaths = some projection := by decide +kernel
 
 /-- In the all-under-to-over orientation the handedness sums are +2
     for each pair, i.e. -2 in the conventional oriented crossing sign. -/
@@ -132,12 +132,21 @@ def blowCertificate : List (Nat × Tangles.Dart) :=
   [(2,(-30,true)),(3,(-21,true)),(2,(-22,true)),(2,(21,true)),
    (2,(20,true)),(3,(22,true)),(1,(23,true))]
 
-set_option maxRecDepth 10000 in
+def blowCheckpoints : List ((Nat × Tangles.Dart) × Relative.Diagram) :=
+  [((2,(-30,true)), ⟨[[-1, 2, -3, -4, -5, 6, 7, 1, 8, -9, 10, 11, -12], [-7, 4, 13, -14, 15, -2, 3, -13, -16, 17, 14, -15, -18, -11, -19, 20, -21, 22, -23, 24, 25, 26, 12, 27, -17, 16, 5, -6], [-27, 18, -10, 23, 28, 21, 29, -30, -22, -28, -24, 9, -8, -25, -20, -29, 30, 19, -26]], [], [5, 6, 8, 9, 10, 11, 12, 16, 17, 19, 20, 23, 24, 26, 28]⟩),
+   ((3,(-21,true)), ⟨[[-1, 2, -3, -4, -5, 6, 7, 1, 8, -9, 10, 11, -12], [-7, 4, 13, -14, 15, -2, 3, -13, -16, 17, 14, -15, -18, -11, -19, 20, 21, -22, -23, 24, 25, 26, 12, 27, -17, 16, 5, -6], [-27, 18, -10, 23, 22, 28, 29, -30, -28, -21, -24, 9, -8, -25, -20, -29, 30, 19, -26]], [], [5, 6, 8, 9, 10, 11, 12, 16, 17, 19, 20, 23, 24, 26, 28]⟩),
+   ((2,(-22,true)), ⟨[[-1, 2, -3, -4, -5, 6, 7, 1, 8, -9, 10, 11, -12], [-7, 4, 13, -14, 15, -2, 3, -13, -16, 17, 14, -15, -18, -11, -19, 20, 21, 22, 23, 24, 12, 25, -17, 16, 5, -6], [-25, 18, -10, 26, 27, -28, -26, -21, -22, 9, -8, -23, -20, -27, 28, 19, -24]], [], [5, 6, 8, 9, 10, 11, 12, 16, 17, 19, 20, 22, 24, 26]⟩),
+   ((2,(21,true)), ⟨[[-1, 2, -3, -4, -5, 6, 7, 1, 8, -9, 10, 11, -12], [-7, 4, 13, -14, 15, -2, 3, -13, -16, 17, 14, -15, -18, -11, -19, 20, 21, 22, 12, 23, -17, 16, 5, -6], [-23, 18, -10, 24, 25, -26, -24, 9, -8, -21, -20, -25, 26, 19, -22]], [], [5, 6, 8, 9, 10, 11, 12, 16, 17, 19, 20, 22, 24]⟩),
+   ((2,(20,true)), ⟨[[-1, 2, -3, -4, -5, 6, 7, 1, 8, -9, 10, 11, -12], [-7, 4, 13, -14, 15, -2, 3, -13, -16, 17, 14, -15, -18, -11, -19, 20, 12, 21, -17, 16, 5, -6], [-21, 18, -10, 22, 23, -24, -22, 9, -8, -23, 24, 19, -20]], [], [5, 6, 8, 9, 10, 11, 12, 16, 17, 19, 20, 22]⟩),
+   ((3,(22,true)), ⟨[[-1, 2, -3, -4, -5, 6, 7, 1, 8, -9, 10, 11, -12], [-7, 4, 13, -14, 15, -2, 3, -13, -16, 17, 14, -15, -18, -11, -19, 20, 12, 21, -17, 16, 5, -6], [-21, 18, -10, 22, 23, -23, -24, 9, -8, 24, -22, 19, -20]], [], [5, 6, 8, 9, 10, 11, 12, 16, 17, 19, 20, 23]⟩),
+   ((1,(23,true)), leftBoxD)]
+
+set_option maxRecDepth 20000 in
 set_option maxHeartbeats 5000000 in
-theorem blow_certificate : Relative.run postBlow blowCertificate = some leftBoxD := by decide
+theorem blow_certificate : Relative.checkChain postBlow blowCheckpoints = some leftBoxD := by decide +kernel
 
 theorem post_blown_relative : Relative.Equiv postBlow leftBoxD :=
-  Relative.run_sound _ _ _ blow_certificate
+  Relative.chain_sound _ _ _ blow_certificate
 
 /-- Any pure braid in the three unchanged slots, in particular either
     integer full-twist power, preserves the relative reduction. Both

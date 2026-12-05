@@ -123,21 +123,20 @@ def hits (paths : List (List Point)) : Option (List Hit) := do
     if (unorderedPairs hs).any (fun (a,b) => samePosition a b) then none else some hs
 
 /-- Label crossings in lexicographic segment-pair order, beginning at base. -/
-def project (base : Nat) (paths : List (List Point)) : Option Relative.Diagram := do
-  let hs ← hits paths
-  let indices := List.range hs.length
-  let events : List (Nat × Event) := indices.flatMap fun i =>
-    match hs[i]? with
-    | none => []
-    | some h =>
-      let n := Int.ofNat (base+i)
-      [(h.first.arc, ⟨h.first.idx,h.t,h.den,if h.overFirst then n else -n⟩),
-       (h.second.arc, ⟨h.second.idx,h.u,h.den,if h.overFirst then -n else n⟩)]
-  let words := (List.range paths.length).map fun i =>
+def projectHits (base count : Nat) (hs : List Hit) : Relative.Diagram :=
+  let named := hs.zipIdx base
+  let events : List (Nat × Event) := named.flatMap fun (h,i) =>
+    let n := Int.ofNat i
+    [(h.first.arc, ⟨h.first.idx,h.t,h.den,if h.overFirst then n else -n⟩),
+     (h.second.arc, ⟨h.second.idx,h.u,h.den,if h.overFirst then -n else n⟩)]
+  let words := (List.range count).map fun i =>
     let es := (events.filter (fun e => e.1 == i)).map Prod.snd
-    (es.mergeSort ordered).map Event.visit
-  let p := (indices.filter (fun i => (hs[i]?).any (fun h => h.positive))).map (base+·)
-  pure ⟨words,[],p⟩
+    (sort ordered es).map Event.visit
+  let p := (named.filter (fun (h,_) => h.positive)).map Prod.snd
+  ⟨words,[],p⟩
+
+def project (base : Nat) (paths : List (List Point)) : Option Relative.Diagram :=
+  (hits paths).map (projectHits base paths.length)
 
 def inside (polygon : List XY) (p : XY) : Bool :=
   (polygon.zip (polygon.drop 1 ++ polygon.take 1)).all fun (a,b) =>

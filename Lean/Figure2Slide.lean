@@ -28,16 +28,16 @@ def minusCommon : Relative.Diagram :=
     [],[1,3,4,5,7,9]⟩
 
 set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 5000000 in
 theorem slide_plus_certificates :
     Relative.run (Relative.attachSide true fullPlus sweep) plusLeft = some plusCommon ∧
-    Relative.run (Relative.attachSide false fullPlus sweep) plusRight = some plusCommon := by decide
+    Relative.run (Relative.attachSide false fullPlus sweep) plusRight = some plusCommon := by decide +kernel
 
 set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 5000000 in
 theorem slide_minus_certificates :
     Relative.run (Relative.attachSide true fullMinus sweep) minusLeft = some minusCommon ∧
-    Relative.run (Relative.attachSide false fullMinus sweep) minusRight = some minusCommon := by decide
+    Relative.run (Relative.attachSide false fullMinus sweep) minusRight = some minusCommon := by decide +kernel
 
 theorem slide_plus : Relative.Equiv
     (Relative.attachSide true fullPlus sweep) (Relative.attachSide false fullPlus sweep) :=
@@ -75,7 +75,7 @@ def connector4 : Word := [-12,11,-10,9,-8,10,-11]
 theorem sweep_matches :
     Tangles.same ⟨top ++ connector1 ++ middle ++ connector2 ++ diagonal ++ connector3 ++
       bottom ++ connector4,positive⟩ ⟨FramedLinks.rebase initial 36,positive⟩ = true ∧
-    sweep = Relative.normalize ⟨[top,middle,bottom,diagonal],[],[13,14,15,17]⟩ := by decide
+    sweep = Relative.normalize ⟨[top,middle,bottom,diagonal],[],[13,14,15,17]⟩ := by decide +kernel
 
 #print axioms slide_plus_certificates
 #print axioms slide_minus_certificates

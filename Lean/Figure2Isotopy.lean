@@ -110,11 +110,15 @@ theorem middle_to_bottom_any_pure (g : Tangles.Braid) (hg : Tangles.isPure g = t
 def closedKey (d : FramedLinks.Diagram) : Relative.Diagram :=
   Detour.canonical ⟨[],d.components,d.positive⟩
 
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
 theorem b_zero_matches : closedKey (close [] b) = closedKey panelB := by decide
 
 def reversedC : FramedLinks.Diagram :=
   ⟨[(FramedLinks.rebase blackC (position (-7) blackC)).reverse,redC.reverse],[0,1],positiveC⟩
 
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
 theorem c_zero_matches : closedKey (close [] c) = closedKey reversedC := by decide
 
 def commonBlack : Word :=

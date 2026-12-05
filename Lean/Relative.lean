@@ -85,6 +85,25 @@ theorem run_sound (ms : List (Nat × Dart)) (t u : Diagram)
     | none => simp [run, hs] at h
     | some v => exact .trans (.move hs) (ih v (by simpa [run, hs] using h))
 
+/-- Verify a move sequence against explicit intermediate checkpoints.
+    Checking small steps separately prevents large nested reductions. -/
+def checkChain (t : Diagram) : List ((Nat × Dart) × Diagram) → Option Diagram
+  | [] => some t
+  | ((k,d),u) :: cs => if step t k d = some u then checkChain u cs else none
+
+theorem chain_sound (cs : List ((Nat × Dart) × Diagram)) (t u : Diagram)
+    (h : checkChain t cs = some u) : Equiv t u := by
+  induction cs generalizing t with
+  | nil =>
+    simp [checkChain] at h
+    subst u
+    exact .refl _
+  | cons c cs ih =>
+    rcases c with ⟨⟨k,d⟩,v⟩
+    by_cases hs : step t k d = some v
+    · exact .trans (.move hs) (ih v (by simpa [checkChain, hs] using h))
+    · simp [checkChain, hs] at h
+
 /-- The first three arcs are oriented (-,-,+) from left to right.
     Attach an explicitly evaluated pure braid on their left or right ends.
     Other arcs and closed components are unchanged, apart from renaming. -/

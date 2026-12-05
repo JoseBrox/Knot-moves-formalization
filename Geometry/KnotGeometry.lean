@@ -19,3 +19,4 @@ import KnotGeometry.HopfCancellation
 import KnotGeometry.MarkedDiskCollars
 import KnotGeometry.FramingWinding
 import KnotGeometry.SmoothCollarGluing
+import KnotGeometry.SourcePassages

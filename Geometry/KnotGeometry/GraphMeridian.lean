@@ -274,26 +274,32 @@ theorem progress_off (i j : ℕ) (t : Time) (l h : ℝ)
 theorem phase0_off (i : ℕ) (t : Time) (h : i ≠ 58) :
     phase0 ((i : ℝ)+t.val) = 1 := by
   rcases progress_off i 58 t (19/50) (21/50) (by norm_num) (by norm_num) (by norm_num) h with he | he
-  · norm_num at he
-    simp [phase0,progress0,he,unitExp]
-  · norm_num at he
-    simp [phase0,progress0,he,unitExp,Circle.exp_two_pi]
+  · have hh : progress0 ((i : ℝ)+t.val) = 0 := by
+      simpa only [progress0, Nat.cast_ofNat] using he
+    simp [phase0,hh,unitExp]
+  · have hh : progress0 ((i : ℝ)+t.val) = 1 := by
+      simpa only [progress0, Nat.cast_ofNat] using he
+    simp [phase0,hh,unitExp,Circle.exp_two_pi]
 
 theorem phase1_off (i : ℕ) (t : Time) (h : i ≠ 33) :
     phase1 ((i : ℝ)+t.val) = 1 := by
   rcases progress_off i 33 t (9/20) (11/20) (by norm_num) (by norm_num) (by norm_num) h with he | he
-  · norm_num at he
-    simp [phase1,progress1,he,unitExp]
-  · norm_num at he
-    simp [phase1,progress1,he,unitExp,Circle.exp_neg,Circle.exp_two_pi]
+  · have hh : progress1 ((i : ℝ)+t.val) = 0 := by
+      simpa only [progress1, Nat.cast_ofNat] using he
+    simp [phase1,hh,unitExp]
+  · have hh : progress1 ((i : ℝ)+t.val) = 1 := by
+      simpa only [progress1, Nat.cast_ofNat] using he
+    simp [phase1,hh,unitExp,Circle.exp_neg,Circle.exp_two_pi]
 
 theorem phase2_off (i : ℕ) (t : Time) (h : i ≠ 67) :
     phase2 ((i : ℝ)+t.val) = 1 := by
   rcases progress_off i 67 t (3/10) (11/30) (by norm_num) (by norm_num) (by norm_num) h with he | he
-  · norm_num at he
-    simp [phase2,progress2,he,unitExp]
-  · norm_num at he
-    simp [phase2,progress2,he,unitExp,Circle.exp_neg,Circle.exp_two_pi]
+  · have hh : progress2 ((i : ℝ)+t.val) = 0 := by
+      simpa only [progress2, Nat.cast_ofNat] using he
+    simp [phase2,hh,unitExp]
+  · have hh : progress2 ((i : ℝ)+t.val) = 1 := by
+      simpa only [progress2, Nat.cast_ofNat] using he
+    simp [phase2,hh,unitExp,Circle.exp_neg,Circle.exp_two_pi]
 
 theorem phase0_passage (t : Time) :
     blackCharacter (sample (⟨58,by decide⟩ : BlackEdge) t) = phase0 (58+t.val) := by

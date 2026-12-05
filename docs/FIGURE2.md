@@ -62,4 +62,4 @@ The three box strands and the single upper horizontal strand cross a prospective
 
 ## Remaining visual work
 
-Independently retrace D, including the crowded crossings at left and the exact box boundary. Transcribe the red and black components of C and B separately, and identify the disappearing components in A. Record all component framings, signs, crossings, twist regions and surgery hypotheses before certifying transitions. An unknot label or determinant calculation cannot replace a Reidemeister certificate.
+Independently retrace D, including the crowded crossings at left and the exact box boundary. Candidate traces of all three earlier panels, including their component framings, twist slots, signs, and the disappearing blue bridge, are now recorded in [PANELS.md](PANELS.md). Independently review their crossings and the proposed surgery hypotheses before claiming full transitions. An unknot label or determinant calculation cannot replace a Reidemeister certificate.

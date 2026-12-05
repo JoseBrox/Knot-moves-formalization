@@ -52,3 +52,24 @@ Five representative closed diagrams are planar
 ```
 
 The second CI run repeated the same Lean axiom audit successfully. The five planar examples are smoke tests only; the Lean induction is the proof for all integers.
+
+## 2026-12-05 — prompt 2: earlier panel transcriptions and partial certificates
+
+[Commit 6998537](https://github.com/JoseBrox/Knot-moves-formalization/commit/69985375ad154b6f53761bec5be5bdb22043d891) passed [Actions run 47451351527](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47451351527), job 145453638680, on Lean 4.19.0. All ten new statements passed the axiom audit. The exact results were:
+
+```text
+panel_words_valid      no axioms
+matrix_A               no axioms
+matrix_B               no axioms
+matrix_C               no axioms
+uniform_reconnection   [propext]
+middle_zero_matches    no axioms
+bridge_splice_matches  no axioms
+bridge_block_sums      no axioms
+red_pattern            no axioms
+blowdown_coefficient   no axioms
+```
+
+[FramedLinks.lean](../Lean/FramedLinks.lean) defines explicit multi-component signed words, integer coefficients, local word operations and linking arithmetic. [Figure2Panels.lean](../Lean/Figure2Panels.lean) records the zero-twist A/B/C candidates and the local calculations. Independent Python rotation-system checks performed during transcription gave 53/55, 49/51, 29/31 crossings/faces respectively. The reproducible checker [check_panels.py](../code/check_panels.py) reconstructs these from the Lean data; its CI check is added in the documentation/checker follow-up. The word splice matches B exactly, with a symbolic identity for arbitrary words inserted in the three unchanged slots. Both signs of one pure full twist contribute zero to the upper/lower crossing sum. The two remaining B/C components have the same linking matrix at zero twist; the red C visit pattern and the numerical blow-down coefficient −1 are kernel checked. None of these facts is a geometric soundness theorem.
+
+The B→C search has not established isotopy. Direct trial insertion of a full twist in the apparent red intervals failed the planar test, so no C→D word equivalence is asserted. The A→B geometric cancellation is still a proposed local explanation. The detailed trace landmarks and limitations are in [PANELS.md](../docs/PANELS.md). Figure 2 and the full paper remain incomplete. Prompt count remains two.

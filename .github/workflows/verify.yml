@@ -15,6 +15,7 @@ jobs:
         run: |
           python3 code/check_certificate.py
           python3 code/check_tangles.py
+          python3 code/check_panels.py
       - name: Install pinned Lean release
         shell: bash
         run: |

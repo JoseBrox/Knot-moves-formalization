@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'Geometry/KnotGeometry/SolidTorusExtension.lean'
+      - 'Geometry/KnotGeometry/FramingCoordinates.lean'
       - 'Geometry/KnotGeometry/DiskTwistTurn.lean'
       - 'Geometry/KnotGeometry/DiskTwistRealization.lean'
       - 'Geometry/KnotGeometry/SlabMoves.lean'
@@ -39,7 +40,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          lake env lean KnotGeometry/SolidTorusExtension.lean 2>&1 | tee "$RUNNER_TEMP/torus-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/SolidTorusExtension.olean KnotGeometry/SolidTorusExtension.lean 2>&1 | tee "$RUNNER_TEMP/torus-report.txt"
+          lake env lean KnotGeometry/FramingCoordinates.lean 2>&1 | tee -a "$RUNNER_TEMP/torus-report.txt"
           python3 - "$RUNNER_TEMP/torus-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -47,7 +49,9 @@ jobs:
           for name in ("radial_inverse", "radialTorus", "extend", "extend_core", "extend_boundary",
                        "meridianParam_coord", "circleFactor_value", "continuous_circleFactor",
                        "circleFactor_nonzero", "circleFactor_start", "circleFactor_end",
-                       "torusTurn", "torusTurn_end"):
+                       "torusTurn", "torusTurn_end", "rotation_add", "rotation_minus_one",
+                       "reframe", "reframe_removed", "reframe_core", "reframe_attach",
+                       "polynomialFactor_value", "collarMap_smooth", "collar_inverse", "rotation_slope"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

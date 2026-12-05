@@ -4,6 +4,7 @@ on:
     paths:
       - 'Geometry/KnotGeometry/GraphDisks.lean'
       - 'Geometry/KnotGeometry/PanelDisks.lean'
+      - 'Geometry/KnotGeometry/PanelDiskData.lean'
       - 'Geometry/KnotGeometry/PolygonData.lean'
       
       - 'code/check_realized_disks.py'
@@ -32,19 +33,23 @@ jobs:
         working-directory: Geometry
         run: |
           lake update
-          lake build KnotGeometry.PolygonRealization
+          lake build KnotGeometry.PolygonData
       - name: Check graph disks
         working-directory: Geometry
         shell: bash
         run: |
           set -euo pipefail
           lake env lean -o .lake/build/lib/lean/KnotGeometry/GraphDisks.olean KnotGeometry/GraphDisks.lean 2>&1 | tee "$RUNNER_TEMP/graph-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/PanelDisks.olean KnotGeometry/PanelDisks.lean 2>&1 | tee -a "$RUNNER_TEMP/graph-report.txt"
+          lake env lean KnotGeometry/PanelDiskData.lean 2>&1 | tee -a "$RUNNER_TEMP/graph-report.txt"
           python3 - "$RUNNER_TEMP/graph-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name in ("graphHomeo", "graph_range", "flatten", "flatten_graph",
-                       "height_affine", "Piece.sound", "edge_sound"):
+                       "height_affine", "Piece.sound", "edge_sound",
+                       "panelA_disk_check", "panelC_disk_check", "panelA_intersections", "panelC_intersections",
+                       "panelA_disk_boundary", "panelC_disk_boundary"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

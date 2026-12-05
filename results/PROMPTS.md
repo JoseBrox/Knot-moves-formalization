@@ -14,3 +14,5 @@ Count each human task prompt in this project once, including follow-up instructi
 | 6 | Figure 2 | Develop formal geometric realization and soundness of the diagrammatic surgery calculus. | 6 | 6 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
+
+The technical continuation of the interrupted sixth answer is likewise excluded from both counts: it resumed the same task, and the counts remain six.

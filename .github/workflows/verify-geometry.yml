@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'Geometry/**'
+      - 'Lean/**'
+      - 'code/check_realized_disks.py'
       - '.github/workflows/verify-geometry.yml'
   workflow_dispatch:
 permissions:
@@ -40,7 +42,7 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/LinkFilling.olean KnotGeometry/LinkFilling.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/HeightIsotopy.olean KnotGeometry/HeightIsotopy.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/FramedFilling.olean KnotGeometry/FramedFilling.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
-          lake env lean KnotGeometry/AmbientRotation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/AmbientRotation.olean KnotGeometry/AmbientRotation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PolygonCycle.olean KnotGeometry/PolygonCycle.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PolygonRealization.olean KnotGeometry/PolygonRealization.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PolygonData.olean KnotGeometry/PolygonData.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
@@ -48,6 +50,8 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/SlabMoves.olean KnotGeometry/SlabMoves.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/ReidemeisterModels.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/FramedUnknot.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/DiskTwistRealization.olean KnotGeometry/DiskTwistRealization.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean KnotGeometry/DiskTwistTurn.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -70,7 +74,13 @@ jobs:
                        "graphMotion_fixed", "graphMotion_filling",
                        "r1Move", "r1_moves", "r1_fixed", "r1_before_double", "r1_after_projection_injective", "highMove", "r2_moves", "r2_before_crossings", "r2_after_no_crossings", "r3_moves", "r3_top_before_middle", "r3_top_before_bottom", "r3_top_after_middle", "r3_top_after_bottom", "r3_middle_bottom", "r2_r3_endpoints",
                        "changeGluingBoth", "minusTube", "minusTube_coordinates",
-                       "exteriorHomeo", "minusTubeFilling", "minusUnknotSphere"):
+                       "exteriorHomeo", "minusTubeFilling", "minusUnknotSphere",
+                       "coeff_nonzero", "diskMultiplier", "diskMultiplier_fixed", "arcs_transport",
+                       "base_vertices", "twist_vertices", "left_segment", "right_segment",
+                       "base_middle_segment", "twist_middle_segments", "baseSystem_injective",
+                       "twistSystem_injective", "baseEmbedding", "twistEmbedding",
+                       "homFactor_nonzero", "turnHomotopy", "turnHomotopy_joint",
+                       "turnHomotopy_fixed", "turnHomotopy_start", "turnHomotopy_end"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

@@ -24,14 +24,18 @@ theorem normalize_diff_bound (x y : Q) (hx : x≠0) (hy : y≠0) :
   apply (le_div_iff₀ (norm_pos_iff.mpr hy)).mpr
   nlinarith
 
+theorem two_q_eq : (2:Q)=(2:ℝ) • (1:Q) := by
+  calc
+    (2:Q)=1+1 := one_add_one_eq_two.symm
+    _=(2:ℝ) • (1:Q) := (two_smul ℝ (1:Q)).symm
+
 theorem norm_two : ‖(2:Q)‖=2 := by
-  rw [← Quaternion.coe_natCast (R:=ℝ) 2,Quaternion.norm_coe]
+  rw [two_q_eq,norm_smul,norm_one]
   norm_num
 
 theorem normalize_two : QuaternionCharacter.normalize (2:Q)=1 := by
   unfold QuaternionCharacter.normalize
-  rw [norm_two]
-  rw [← one_add_one_eq_two,smul_add,← add_smul]
+  rw [norm_two,two_q_eq,smul_smul]
   norm_num
 
 theorem transport_raw_diff (u v : Q) (hu : PureUnit u) :

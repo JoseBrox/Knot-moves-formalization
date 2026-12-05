@@ -47,6 +47,7 @@ jobs:
           lake env lean KnotGeometry/Figure2Realizations.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/SlabMoves.olean KnotGeometry/SlabMoves.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean KnotGeometry/ReidemeisterModels.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean KnotGeometry/FramedUnknot.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -67,7 +68,9 @@ jobs:
                        "warp_inverse", "vertical", "vertical_graph", "vertical_fixed",
                        "horizontal", "horizontal_joint", "horizontal_fixed", "graphMotion_graph",
                        "graphMotion_fixed", "graphMotion_filling",
-                       "r1Move", "r1_moves", "r1_fixed", "r1_before_double", "r1_after_projection_injective", "highMove", "r2_moves", "r2_before_crossings", "r2_after_no_crossings", "r3_moves", "r3_top_before_middle", "r3_top_before_bottom", "r3_top_after_middle", "r3_top_after_bottom", "r3_middle_bottom", "r2_r3_endpoints"):
+                       "r1Move", "r1_moves", "r1_fixed", "r1_before_double", "r1_after_projection_injective", "highMove", "r2_moves", "r2_before_crossings", "r2_after_no_crossings", "r3_moves", "r3_top_before_middle", "r3_top_before_bottom", "r3_top_after_middle", "r3_top_after_bottom", "r3_middle_bottom", "r2_r3_endpoints",
+                       "changeGluingBoth", "minusTube", "minusTube_coordinates",
+                       "exteriorHomeo", "minusTubeFilling", "minusUnknotSphere"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

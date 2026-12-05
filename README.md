@@ -26,6 +26,7 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 | Complete diagrammatic chain A → B → C → D → −1 circle, every integer m | **Lean verified:** `figure2_closed`, in the explicit closed-word surgery calculus |
 | Actual geometric link realization, all four panels at m = 0 | **Lean verified:** embeddings of actual circles with exact prescribed signed projection crossings; also both derived diagrams |
 | Concrete geometric R1/R2/R3 models | **Lean verified:** actual smooth ambient maps and exact projected crossing sets for canonical local models; matching arbitrary checked faces and marked contexts remains open |
+| Actual negatively framed standard unknot tube | **Lean verified:** its actual framed-tube quotient in the unit sphere is homeomorphic to S³; smooth comparison remains open |
 | Geometric interpretation and boundary diffeomorphism | **Lean verified:** actual solid-torus twists, quotient gluing, and ±1 unknot filling homeomorphisms to S³; transport of other filling attachments, actual framed-tube filling invariance under ambient homeomorphism, isotopy of compatible height lifts, and actual smooth ambient cylinder twist diffeomorphisms also verified; diagram-to-manifold and smooth filling soundness open |
 | Full paper theorem for every m | Open |
 
@@ -41,6 +42,7 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 - [Geometric surgery arguments](docs/SOUNDNESS.md) — the boundary-preserving moves, their hypotheses and the remaining formal semantic bridge.
 - [Uniform closed-family assembly](docs/ASSEMBLY.md) — the composed all-integer theorem, its precise meaning, and the independent controls.
 - [Geometric realization of the signed diagrams](docs/REALIZATION.md) — exact polygon coordinates and the kernel-checked real-parameter embedding theorem.
+- [Actual crossing-disk controls](docs/REALIZED_DISKS.md) — exact rational disk/intersection checks on the realized m=0 polygons; not a kernel disk theorem.
 - [Geometric Lean module](Geometry/README.md) — actual topological fillings and audited smooth coordinate maps.
 - [Maintenance and publication workflow](WORKFLOW.md) — required procedure for all updates.
 - [Results ledger](results/STATUS.md) — what has actually been checked.

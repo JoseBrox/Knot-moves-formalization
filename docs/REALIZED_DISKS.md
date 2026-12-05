@@ -4,7 +4,7 @@
 
 ## Explicit disk graphs
 
-For panel A take the blue rectangle (20\le x\le40, 80\le y\le210). At the indicated grid points use these heights:
+For panel A take the blue rectangle $20\le x\le40,\ 80\le y\le210$. At the indicated grid points use these heights:
 
 | y | x=20 | x=40 |
 |---:|---:|---:|
@@ -14,7 +14,7 @@ For panel A take the blue rectangle (20\le x\le40, 80\le y\le210). At the indica
 | 200 | 1 | −1 |
 | 210 | 0 | 0 |
 
-For panel C take the red rectangle (30\le x\le80, 100\le y\le120), with the following heights:
+For panel C take the red rectangle $30\le x\le80,\ 100\le y\le120$, with the following heights:
 
 | y | x=30 | x=40 | x=50 | x=60 | x=70 | x=80 |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -22,7 +22,7 @@ For panel C take the red rectangle (30\le x\le80, 100\le y\le120), with the foll
 | 110 | 0 | 1/2 | −1 | 1 | 1 | −1 |
 | 120 | 0 | 1 | 1 | 1 | 1 | 0 |
 
-Interpolate bilinearly in each grid rectangle. The pieces agree along common edges, giving a continuous function h on the whole rectangle. The graph map ((x,y)\mapsto(x,y,h(x,y))) is a homeomorphism onto its image, with the planar projection as inverse. Thus the image is an embedded topological disk. In particular, extend h continuously to the plane by clamping x and y to the rectangle. The ambient vertical shear ((x,y,z)\mapsto(x,y,z-h(x,y))), with inverse obtained by adding h, flattens the disk. It need not be smooth.
+Interpolate bilinearly in each grid rectangle. The pieces agree along common edges, giving a continuous function h on the whole rectangle. The graph map $(x,y)\mapsto(x,y,h(x,y))$ is a homeomorphism onto its image, with the planar projection as inverse. Thus the image is an embedded topological disk. In particular, extend h continuously to the plane by clamping x and y to the rectangle. The ambient vertical shear $(x,y,z)\mapsto(x,y,z-h(x,y))$, with inverse obtained by adding h, flattens the disk. It need not be smooth.
 
 The exact control checks that the graph boundary equals the designated blue/red polygon: each rectilinear polygon edge is split at the grid lines, its endpoint heights agree, and all boundary grid segments occur exactly once.
 

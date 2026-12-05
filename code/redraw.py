@@ -42,6 +42,14 @@ def panels():
             assert m, name
             return ast.literal_eval(m[1])
         data["C-twisted"] = ([read("blownWord")], read("blownPositive"), [-1])
+    source = ROOT / "Lean" / "Figure2Isotopy.lean"
+    if source.exists():
+        def read_common(name):
+            m = re.search(r"^def " + name + r"\s*:[^=]*:=\s*(\[[^\]]*\])", source.read_text(), re.M)
+            assert m, name
+            return ast.literal_eval(m[1])
+        data["BC-common"] = ([read_common("commonBlack"),read_common("commonRed")],
+                             read_common("commonPositive"),[0,1])
     return data
 
 
@@ -167,7 +175,7 @@ def layout(words, positive):
 def svg(name, words, positive, framings, drawing):
     vertices, arrows, crossings, coords, events, components = drawing
     palette = [COLORS[0]] if name == "D" else (
-        [COLORS[0], COLORS[3]] if name in "BC" else list(COLORS))
+        [COLORS[0], COLORS[3]] if name in ("B","C","BC-common") else list(COLORS))
     # The grid is generated solely from the Gauss code by Spherogram.
     # Do not change layout using the source image.
     scale, margin = 3.2, 20

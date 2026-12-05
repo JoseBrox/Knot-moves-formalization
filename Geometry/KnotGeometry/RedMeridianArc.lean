@@ -14,7 +14,7 @@ namespace KnotGeometry.RedMeridianArc
 open Set PolygonRealization GraphDisks PanelDisks Figure2Realizations
 open StraightenedRegions RedRoundCoordinates StereographicExterior
 open GraphMeridian GraphPhaseComparison RedExteriorIdentification
-open SphericalRedTube
+open SphericalRedTube MarkedDiskCollars ComplexConjugate
 
 abbrev RSpace := RedRoundCoordinates.Space
 
@@ -28,9 +28,10 @@ theorem round_range : range roundMap = roundBlack := by
   ext p
   constructor
   · rintro ⟨x,rfl⟩
-    exact ⟨(blackCut x).val,⟨⟨blackIndex,x⟩,by decide,rfl⟩,rfl⟩
+    exact ⟨(blackCut x).val,⟨⟨blackIndex,x⟩,by change blackIndex.val ≠ 1; decide,rfl⟩,rfl⟩
   · rintro ⟨y,⟨⟨i,x⟩,hi,rfl⟩,rfl⟩
     have hlen : i.val < 2 := i.isLt
+    change i.val ≠ 1 at hi
     have he : i=blackIndex := Fin.ext (by change i.val=0; omega)
     subst i
     exact ⟨x,rfl⟩
@@ -123,7 +124,7 @@ theorem unitFactor_pos_scale (a : ℝ) (ha : 0<a) (z : ℂ) (hz : z≠0) :
   rw [norm_smul,Real.norm_of_nonneg ha.le,Complex.real_smul,Complex.ofReal_mul]
   have ha' : (a:ℂ)≠0 := Complex.ofReal_ne_zero.mpr ha.ne'
   have hn : (‖z‖:ℂ)≠0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hz)
-  field_simp [ha',hn]
+  exact mul_div_mul_left _ _ ha'
 
 def roundAngle (p : RSpace) (h : p∉roundCore) : Circle :=
   SolidTorusExtension.unitFactor (rawNormal p) (rawNormal_ne p h)
@@ -135,14 +136,13 @@ theorem black_phase_round (p : BlackDomain) (h : roundMap p∉roundCore) :
     (rawNormal (roundMap p))/(‖rawNormal (roundMap p)‖:ℂ)
   rw [sphere_normal,norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (denominator_pos _).le),
     Complex.real_smul,Complex.ofReal_mul]
-  have ha : ((denominator (roundMap p))⁻¹:ℂ)≠0 :=
-    Complex.ofReal_ne_zero.mpr (inv_ne_zero (denominator_pos _).ne')
-  have hn : (‖rawNormal (roundMap p)‖:ℂ)≠0 :=
-    Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (rawNormal_ne _ h))
-  field_simp [ha,hn]
+  exact mul_div_mul_left _ _ (Complex.ofReal_ne_zero.mpr (inv_ne_zero (denominator_pos (roundMap p)).ne'))
 
-theorem roundMap_avoids (p : BlackDomain) : roundMap p∉roundCore :=
-  surviving_disjoint _ (round_range ▸ mem_range_self p)
+theorem roundMap_avoids (p : BlackDomain) : roundMap p∉roundCore := by
+  apply surviving_disjoint
+  change roundMap p∈roundBlack
+  rw [← round_range]
+  exact mem_range_self p
 
 theorem roundAngle_re (p : RSpace) (h : p∉roundCore) :
     (roundAngle p h : ℂ).re=(p.2^2-gap p.1)/‖rawNormal p‖ := by
@@ -161,17 +161,17 @@ theorem phase_negative_center (p : BlackDomain)
   rw [black_phase_round p (roundMap_avoids p)] at h
   have hi := congrArg (fun w : Circle => (w:ℂ).im) h
   have hr := congrArg (fun w : Circle => (w:ℂ).re) h
-  change (roundAngle (roundMap p) (roundMap_avoids p):ℂ).im=0 at hi
-  change (roundAngle (roundMap p) (roundMap_avoids p):ℂ).re= -1 at hr
+  change (roundAngle (roundMap p) (roundMap_avoids p):ℂ).im=(negativeAngle:ℂ).im at hi
+  change (roundAngle (roundMap p) (roundMap_avoids p):ℂ).re=(negativeAngle:ℂ).re at hr
+  norm_num [negativeAngle,circleOf] at hi hr
   rw [roundAngle_im] at hi
   rw [roundAngle_re] at hr
   have hn := norm_pos_iff.mpr (rawNormal_ne _ (roundMap_avoids p))
   have hz : (roundMap p).2=0 := by
     have he := (div_eq_zero_iff.mp hi).resolve_right hn.ne'
     linarith
-  have hh : (roundMap p).2^2-gap (roundMap p).1<0 :=
-    (div_neg_iff.mp (show ((roundMap p).2^2-gap (roundMap p).1)/‖rawNormal (roundMap p)‖<0 by linarith)).resolve_right
-      (fun hh => (not_lt_of_ge hn.le) hh.2) |>.1
+  have hh := (div_lt_iff₀ hn).mp (show ((roundMap p).2^2-gap (roundMap p).1)/‖rawNormal (roundMap p)‖<0 by linarith [hr])
+  rw [zero_mul] at hh
   change ‖(roundMap p).1‖<1 ∧ |(roundMap p).2|<1
   rw [hz] at hh
   unfold gap at hh
@@ -208,8 +208,8 @@ theorem goodAngles_open : IsOpen goodAngles := by
   exact (isOpen_lt hre continuous_const).inter (isOpen_lt him.abs hre.neg)
 
 theorem negativeAngle_good : negativeAngle∈goodAngles := by
-  change (-1:ℝ)<0 ∧ |(0:ℝ)|< -(-1)
-  norm_num
+  change (negativeAngle:ℂ).re<0 ∧ |(negativeAngle:ℂ).im|< -(negativeAngle:ℂ).re
+  norm_num [negativeAngle,circleOf]
 
 theorem ratio_small (w : Circle) (h : w∈goodAngles) : |ratio w|<1 := by
   rw [ratio,abs_div,abs_of_pos (neg_pos.mpr h.1)]
@@ -240,7 +240,7 @@ theorem angleParam_center : angleParam 2=negativeAngle := by
   rw [angleParam,Circle.coe_inv_eq_conj]
   have he : Real.pi/2*(2:ℝ)=Real.pi := by ring
   rw [he]
-  change Complex.conj (Circle.exp Real.pi:ℂ)=-1
+  change conj (Circle.exp Real.pi:ℂ)=-1
   rw [Circle.coe_exp,Complex.exp_pi_mul_I]
   simp
 
@@ -293,7 +293,7 @@ theorem height_gap (z : ℂ) (w : Circle) (hz : ‖z‖<1) :
   have hn : 1+root z w≠0 := by linarith [root_ge_one z w hz]
   unfold heightAt
   field_simp [hn]
-  linear_combination gap z * hr
+  linear_combination gap z * (1+root z w) * hr
 
 theorem height_eq (z : ℂ) (w : Circle) (hz : ‖z‖<1) :
     2*heightAt z w=ratio w*(gap z-heightAt z w^2) := by
@@ -352,24 +352,27 @@ theorem angle_height (z : ℂ) (w : Circle) (hz : ‖z‖<1) (hw : (w:ℂ).re<0)
   rw [normal_height z w hz hw]
   have ha := div_pos (height_gap_pos z w hz) (neg_pos.mpr hw)
   rw [norm_smul,Real.norm_of_nonneg ha.le,circleNorm,mul_one,Complex.real_smul]
-  field_simp [Complex.ofReal_ne_zero.mpr ha.ne']
+  exact mul_div_cancel_left₀ _ (Complex.ofReal_ne_zero.mpr ha.ne')
 
 theorem height_unique (z : ℂ) (s : ℝ) (w : Circle) (hz : ‖z‖<1)
     (hw : (w:ℂ).re<0) (hn : (z,s)∉roundCore)
     (h : roundAngle (z,s) hn=w) : s=heightAt z w := by
   have hr := congrArg (fun v : Circle => (v:ℂ).re) h
   have hi := congrArg (fun v : Circle => (v:ℂ).im) h
+  change (roundAngle (z,s) hn:ℂ).re=(w:ℂ).re at hr
+  change (roundAngle (z,s) hn:ℂ).im=(w:ℂ).im at hi
   rw [roundAngle_re] at hr
   rw [roundAngle_im] at hi
   change (s^2-gap z)/‖rawNormal (z,s)‖=(w:ℂ).re at hr
   change 2*s/‖rawNormal (z,s)‖=(w:ℂ).im at hi
   have hp := norm_pos_iff.mpr (rawNormal_ne _ hn)
   have hgap : 0<gap z-s^2 := by
-    have he := (div_lt_iff₀ hp).mp (hr ▸ hw)
+    have he := (div_lt_iff₀ hp).mp (show (s^2-gap z)/‖rawNormal (z,s)‖<0 by rw [hr]; exact hw)
     linarith
   have he : 2*s=ratio w*(gap z-s^2) := by
     rw [ratio,← hi,← hr]
-    field_simp [hp.ne',hgap.ne'] <;> ring
+    have hden : s^2-gap z≠0 := by linarith
+    field_simp [hp.ne',hgap.ne',hden] <;> ring
   have ht := height_eq z w hz
   have hs₀ : 0≤ratio w*s := by
     have hh := mul_nonneg (sq_nonneg (ratio w)) hgap.le

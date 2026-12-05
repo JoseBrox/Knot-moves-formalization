@@ -53,3 +53,19 @@ The computation reads the kernel-checked declarations in [PolygonData.lean](../G
 The graph-disk checker is now implemented and verified in [GraphDisks.lean](../Geometry/KnotGeometry/GraphDisks.lean), [PanelDisks.lean](../Geometry/KnotGeometry/PanelDisks.lean), and [PanelDiskData.lean](../Geometry/KnotGeometry/PanelDiskData.lean). Each ramp product is affine on the certified rectilinear pieces, and exact rational endpoint/root checks prove the full real-parameter intersection theorem. The actual graph perimeters equal the designated component images, in both directions. The actual ambient flattening is a homeomorphism; [the Lean audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47477566644) passed with the three permitted axioms. Root claims check the signs of the endpoint height differences and their affine restriction; no smooth transversality at a nonsmooth grid disk is inferred.
 
 Remaining: construct marked bicollars or smooth equivalents, identify the twist and bridge replacements in these coordinates, relate the marked box collars to every integer exponent, and transport the actual tube parametrizations and compute their integer framings. Neither the independent Python calculation nor the new exact Lean graph-disk theorems alone supplies the surgery equivalence theorem.
+
+## Marked collar intervals (prompt 7)
+
+In graph-flattened coordinates take the closed slab over each rectangle with |z−h(x,y)| ≤ 1/10. The entire intersections with the other polygon components are exactly the following closed intervals (the disk-boundary component itself is not part of this test).
+
+| Disk | Component (1-based) | Edge | Closed parameter interval |
+| --- | ---: | ---: | --- |
+| Blue A | 1 | 44 | [19/40, 21/40] |
+| Blue A | 2 | 69 | [38/115, 62/115] |
+| Red C | 1 | 33 | [9/20, 11/20] |
+| Red C | 1 | 58 | [19/50, 21/50] |
+| Red C | 1 | 67 | [3/10, 11/30] |
+
+The certificate checks affine height differences on the existing rational subdivisions, exact height values at the trimmed endpoints, and exclusion of every nonintersecting piece, including the endpoints of outside pieces. The root pieces are monotone in height, so the real-parameter interval statement is not a finite sampling assertion. The [earlier audit](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47478871712) compiled all eight interval-check and real-parameter intersection declarations with exactly the permitted axioms, but the file failed on the separate bicollar homeomorphism proof. The corrected candidate [commit 69ff268](https://github.com/JoseBrox/Knot-moves-formalization/commit/69ff26864cf1f026bb3f54b868674d94db8d18bf) remains on the review branch: [audit 47479141238](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47479141238) had not passed at the time of this update. No unchecked module is promoted.
+
+The next comparison is with the standard product strands, preserving the lateral boundary and carrying the complementary arcs and tubular parametrizations; the collar intervals alone do not prove the actual diagram move or its framing transport.

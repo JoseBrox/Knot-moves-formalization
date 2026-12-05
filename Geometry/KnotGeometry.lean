@@ -35,3 +35,5 @@ import KnotGeometry.RedExteriorIdentification
 import KnotGeometry.DiskPointTransport
 import KnotGeometry.RelativeExteriorConjugation
 import KnotGeometry.CheckerExteriorTwist
+import KnotGeometry.RedMeridianArc
+import KnotGeometry.MovingPunctures

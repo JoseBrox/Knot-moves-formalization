@@ -14,7 +14,9 @@ theorem block_mixed_zero (s : Bool) (k : Nat) :
       (blockWord (blockFor s) k 1 ++ blockWord (blockFor s) k 2) = 0 := by
   unfold blockWord
   -- Relabeling every crossing of a single block is injective.
-  have hf : ∀ ⦃x y : Nat⦄, Name.block k x = Name.block k y → x = y := fun h => (Name.block.inj h).2
+  have hf : ∀ ⦃x y : Nat⦄, Name.block k x = Name.block k y → x = y := by
+    intro x y h
+    exact (Name.block.inj h).2
   simp only [tag_map (Name.block k), ← List.map_append,mixed_map _ hf]
   cases s <;> decide +kernel
 

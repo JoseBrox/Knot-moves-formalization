@@ -18,7 +18,7 @@ def signedVisit (v : Visit Name) : Int :=
 def jsonList [ToString α] (xs : List α) : String :=
   "[" ++ String.intercalate "," (xs.map toString) ++ "]"
 
-def export (m : Int) (label : String) (d : Named.Diagram) : IO Unit := do
+def emit (m : Int) (label : String) (d : Named.Diagram) : IO Unit := do
   let ws := "[" ++ String.intercalate "," (d.components.map (jsonList ∘ List.map signedVisit)) ++ "]"
   let p := jsonList ((d.components.flatten.filter Visit.positive).map (nameNumber ∘ Visit.name)).eraseDups
   IO.println ("UNIFORM " ++ toString m ++ " " ++ label ++ " [" ++ ws ++ "," ++ p ++ "," ++ jsonList d.framings ++ "]")
@@ -26,17 +26,17 @@ def export (m : Int) (label : String) (d : Named.Diagram) : IO Unit := do
 def snapshot (m : Int) : IO Unit := do
   let g := blockFor (decide ((-m)<0))
   let ks := List.range m.natAbs
-  export m "A" (A g ks)
-  export m "B" (B g ks)
-  export m "C" (C g ks)
-  export m "CRev" (CRev g ks)
-  export m "diskInput" (plug (diskContext g ks) 0 (fromFixed disk.source))
-  export m "diskOutput" (plug (disk.after (diskContext g ks)) 0 (fromFixed (disk.orient Blowdown.projection)))
-  export m "blown" (blown g ks)
-  export m "Dold" (Dold g ks)
-  export m "DlayersL" (Dlayers g ks [])
-  export m "DlayersR" (Dlayers g [] ks)
-  export m "Dprinted" (Dprinted g ks)
+  emit m "A" (A g ks)
+  emit m "B" (B g ks)
+  emit m "C" (C g ks)
+  emit m "CRev" (CRev g ks)
+  emit m "diskInput" (plug (diskContext g ks) 0 (fromFixed disk.source))
+  emit m "diskOutput" (plug (disk.after (diskContext g ks)) 0 (fromFixed (disk.orient Blowdown.projection)))
+  emit m "blown" (blown g ks)
+  emit m "Dold" (Dold g ks)
+  emit m "DlayersL" (Dlayers g ks [])
+  emit m "DlayersR" (Dlayers g [] ks)
+  emit m "Dprinted" (Dprinted g ks)
 
 #eval ([-3,-2,-1,0,1,2,3] : List Int).forM snapshot
 

@@ -59,7 +59,7 @@ def timeInv (p : Space) : ℝ :=
 def inverse (p : Space) : Space :=
   (E.timeInv p,E.normalCoord p,p.2.2-E.z0-(E.z1-E.z0)*E.timeInv p)
 
-def source : Set Space := {q | |q.2.1|<1}
+def source (_E : Data) : Set Space := {q | |q.2.1|<1}
 def target : Set Space := {p | |E.normalCoord p|<1}
 
 theorem normal_forward (q : Space) : E.normalCoord (E.forward q)=q.2.1 := by
@@ -153,7 +153,7 @@ def chart : PartialHomeomorph Space Space where
 
 theorem forward_injectiveOn : Set.InjOn E.forward E.source := by
   intro p hp q hq he
-  rw [← E.inverse_forward p hp,he,E.inverse_forward q hq]
+  exact (E.inverse_forward p hp).symm.trans ((congrArg E.inverse he).trans (E.inverse_forward q hq))
 
 def startSide (p : Space) : ℝ := E.longCoord p-E.a*E.normalCoord p
 def endSide (p : Space) : ℝ := E.longCoord p-E.L-E.b*E.normalCoord p
@@ -245,8 +245,9 @@ theorem cross_source (ρ : ℝ) (hρ : 0<ρ) (hρ' : ρ≤1)
   have hr : ρ^2≤1 := by nlinarith [mul_nonneg (sub_nonneg.mpr hρ') (show 0≤1+ρ by linarith)]
   by_contra hn
   push_neg at hn
-  have hh : 1≤|q.2.1|^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hn)
-    (show 0≤|q.2.1|+1 by positivity)]
+  have hm : 0 ≤ |q.2.1|+1 := by positivity
+  have hp := mul_nonneg (sub_nonneg.mpr hn) hm
+  have hh : 1 ≤ |q.2.1|^2 := by nlinarith
   rw [sq_abs] at hh
   nlinarith [sq_nonneg q.2.2]
 
@@ -278,8 +279,11 @@ theorem vertex_open_patch {F : Data} (h : Join E F)
   · refine ⟨⟨(1,u,v),⟨by norm_num,hc⟩,rfl⟩,?_⟩
     exact ⟨(0,u,v),⟨by norm_num,hc⟩,(E.join_face h u v).symm⟩
   · rintro p ⟨⟨q,hq,hq'⟩,⟨r,hr,hr'⟩⟩
-    have hh := E.join_plane h p
-    rw [← hq',E.endSide_forward, hq',← hr',F.startSide_forward] at hh
+    have hE := E.endSide_forward q
+    rw [hq'] at hE
+    have hF := F.startSide_forward r
+    rw [hr'] at hF
+    have hh := hE.symm.trans ((E.join_plane h p).trans hF)
     by_cases hside : q.1≤1
     · left
       exact ⟨q,⟨hq.1.le,hside,hq.2⟩,hq'⟩

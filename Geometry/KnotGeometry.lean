@@ -37,3 +37,4 @@ import KnotGeometry.RelativeExteriorConjugation
 import KnotGeometry.CheckerExteriorTwist
 import KnotGeometry.RedMeridianArc
 import KnotGeometry.MovingPunctures
+import KnotGeometry.TubeBoundaryCharacter

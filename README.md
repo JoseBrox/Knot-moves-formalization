@@ -79,6 +79,8 @@ The preceding main integration [audit 47517092296](https://github.com/JoseBrox/K
 
 [MovingPunctures.lean](Geometry/KnotGeometry/MovingPunctures.lean) constructs mutually separated support disks around any ordered triple of distinct interior punctures, and a jointly continuous, boundary-fixed torus homeomorphism transporting those three centers to any sufficiently small continuous motion. The angular coordinate is extended around the complementary circle by a continuous folded/clamped parameter, agreeing exactly with the given arc. All eleven declarations passed [47534015737](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47534015737). The actual source-to-checker assembly using these two results remains under audit.
 
+[TubeBoundaryCharacter.lean](Geometry/KnotGeometry/TubeBoundaryCharacter.lean) proves that a homotopy of circle-valued maps on a compact metric parameter space changes its endpoints by a continuous real phase, using finitely many uniformly close comparisons. Shrinking a genuine disk-product tube to its core and lifting its core phase yields the complete boundary character with meridional exponent zero and longitudinal exponent equal to the core winding. Thus any continuous actual black source tube with the specified core has red-angle boundary character (0,-1). All six declarations passed [47535233114](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47535233114). This removes the red-on-black boundary-character assumption once an actual tube is supplied; the reciprocal black character and preferred longitude are still separate obligations.
+
 ## Start here
 
 - [Master proof plan](docs/PLAN.md) — scope, proof obligations and acceptance criteria.

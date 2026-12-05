@@ -55,3 +55,4 @@ import KnotGeometry.QuaternionMeridianFamily
 import KnotGeometry.QuaternionFarField
 import KnotGeometry.SmoothFillingTransitions
 import KnotGeometry.FramingOrientation
+import KnotGeometry.CompactBlackCharacter

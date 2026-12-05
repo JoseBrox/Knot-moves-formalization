@@ -93,7 +93,9 @@ theorem disk_intersections (p : R2) (hp : inRectangle p)
       show P.at (next ⟨67,by decide⟩)=(⟨80,110,1,27,true⟩ : V) from rfl] at hproj
     right; right
     rw [← hproj]
-    apply Prod.ext <;> norm_num [projection,PolygonRealization.segment,lerp,ht',puncture]
+    change projection (PolygonRealization.segment (P.at ⟨67,by decide⟩) (P.at (next ⟨67,by decide⟩)) t) = (220/3,110)
+    rw [show P.at ⟨67,by decide⟩=(⟨70,110,0,0,false⟩ : V) from rfl, show P.at (next ⟨67,by decide⟩)=(⟨80,110,1,27,true⟩ : V) from rfl]
+    apply Prod.ext <;> norm_num [projection,PolygonRealization.segment,lerp,ht']
 
 def xCut (i : ℕ) : ℝ := if i=0 then 30 else if i=1 then 45 else if i=2 then 65 else 80
 def yCut (j : ℕ) : ℝ := if j=0 then 100 else 120

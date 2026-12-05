@@ -74,7 +74,7 @@ def invertCharacter {F : Boundary → Circle} {a b : ℤ}
       rw [show (-c.correction x)=((-1:ℤ):ℝ)*c.correction x by push_cast; ring,
         unitExp_zpow,zpow_neg_one]]
     rw [mul_inv_rev,mul_inv_rev,zpow_neg,zpow_neg]
-    ac_rfl
+    simp only [mul_comm, mul_left_comm, mul_assoc]
 
 def reverseCharacter {F : Boundary → Circle} {a b : ℤ}
     (c : BoundaryCharacter F a b) :

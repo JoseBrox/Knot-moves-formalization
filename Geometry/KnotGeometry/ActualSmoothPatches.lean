@@ -175,7 +175,8 @@ theorem leftToSeam_source (h : Angular) :
     let q : overlap := ⟨p,hp⟩
     refine ⟨hp.2,?_⟩
     change (leftPatch h).symm p∈collarSet h
-    rw [← inner_overlap_coord q,leftPatch_inv]
+    have he : innerCoord (overlapInner q)=p := inner_overlap_coord q
+    rw [← he,leftPatch_inv]
     exact left_overlap h q
 
 theorem rightToSeam_source (h : Angular) :
@@ -197,7 +198,8 @@ theorem rightToSeam_source (h : Angular) :
     let q : overlap := ⟨p,hp⟩
     refine ⟨hp.2,?_⟩
     change (rightPatch h).symm p∈collarSet h
-    rw [← inner_overlap_coord q,rightPatch_inv]
+    have he : innerCoord (overlapInner q)=p := inner_overlap_coord q
+    rw [← he,rightPatch_inv]
     exact right_overlap h q
 
 theorem leftToSeam_value (h : Boundary ≃ₘ⟮BoundaryModel,BoundaryModel⟯ Boundary)
@@ -247,8 +249,10 @@ theorem leftToSeam_inverse_value (h : Boundary ≃ₘ⟮BoundaryModel,BoundaryMo
   have he := leftToSeam_value h q
   change e (e.symm x)=leftCoord h q at he
   rw [e.right_inv hx] at he
-  rw [he]
-  exact (leftBack_inverse h q).symm
+  calc
+    e.symm x = q.val := rfl
+    _ = leftBack h (leftCoord h q) := (leftBack_inverse h q).symm
+    _ = leftBack h x := by rw [← he]
 
 theorem rightToSeam_inverse_value (h : Angular) (x : Boundary × ℝ)
     (hx : x∈(rightToSeam h).target) :
@@ -261,17 +265,19 @@ theorem rightToSeam_inverse_value (h : Angular) (x : Boundary × ℝ)
   have he := rightToSeam_value h q
   change e (e.symm x)=rightCoord q at he
   rw [e.right_inv hx] at he
-  rw [he]
-  exact (rightBack_inverse q).symm
+  calc
+    e.symm x = q.val := rfl
+    _ = rightBack (rightCoord q) := (rightBack_inverse q).symm
+    _ = rightBack x := by rw [← he]
 
 theorem leftToSeam_inverse_smooth (h : Boundary ≃ₘ⟮BoundaryModel,BoundaryModel⟯ Boundary) :
     ContMDiffOn SeamModel AmbientModel ∞ (leftToSeam h.toHomeomorph).symm
       (leftToSeam h.toHomeomorph).target :=
-  (leftBack_smooth h).contMDiffOn.congr (fun x hx => (leftToSeam_inverse_value h x hx).symm)
+  (leftBack_smooth h).contMDiffOn.congr (fun x hx => leftToSeam_inverse_value h x hx)
 
 theorem rightToSeam_inverse_smooth (h : Angular) :
     ContMDiffOn SeamModel AmbientModel ∞ (rightToSeam h).symm (rightToSeam h).target :=
-  rightBack_smooth.contMDiffOn.congr (fun x hx => (rightToSeam_inverse_value h x hx).symm)
+  rightBack_smooth.contMDiffOn.congr (fun x hx => rightToSeam_inverse_value h x hx)
 
 #print axioms patchOf_source
 #print axioms patchOf_target

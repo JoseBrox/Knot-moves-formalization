@@ -11,12 +11,12 @@ open QuaternionCharacter PolygonCycle PolygonRealization
 open scoped Quaternion BigOperators
 
 theorem normalize_diff_bound (x y : Q) (hx : x≠0) (hy : y≠0) :
-    ‖normalize x-normalize y‖ ≤ 2*‖x-y‖/‖y‖ := by
-  have he : ‖y‖ • (normalize x-normalize y)=
-      (‖y‖-‖x‖) • normalize x+(x-y) := by
+    ‖QuaternionCharacter.normalize x-QuaternionCharacter.normalize y‖ ≤ 2*‖x-y‖/‖y‖ := by
+  have he : ‖y‖ • (QuaternionCharacter.normalize x-QuaternionCharacter.normalize y)=
+      (‖y‖-‖x‖) • QuaternionCharacter.normalize x+(x-y) := by
     rw [smul_sub,sub_smul,normalize_scale y hy,normalize_scale x hx]
     abel
-  have ht := norm_add_le ((‖y‖-‖x‖) • normalize x) (x-y)
+  have ht := norm_add_le ((‖y‖-‖x‖) • QuaternionCharacter.normalize x) (x-y)
   rw [← he,norm_smul,norm_smul,Real.norm_of_nonneg (norm_nonneg y),
     Real.norm_eq_abs,normalize_norm x hx,mul_one] at ht
   have hd : |‖y‖-‖x‖|≤‖x-y‖ := by
@@ -25,24 +25,30 @@ theorem normalize_diff_bound (x y : Q) (hx : x≠0) (hy : y≠0) :
   nlinarith
 
 theorem norm_two : ‖(2:Q)‖=2 := by
-  rw [show (2:Q)=((2:ℝ):Q) by norm_num,Quaternion.norm_coe]
+  rw [← Quaternion.coe_natCast (R:=ℝ) 2,Quaternion.norm_coe]
   norm_num
 
-theorem normalize_two : normalize (2:Q)=1 := by
-  unfold normalize
+theorem normalize_two : QuaternionCharacter.normalize (2:Q)=1 := by
+  unfold QuaternionCharacter.normalize
   rw [norm_two]
-  apply Quaternion.ext <;> norm_num
+  rw [← one_add_one_eq_two,smul_add,← add_smul]
+  norm_num
 
 theorem transport_raw_diff (u v : Q) (hu : PureUnit u) :
     transportRaw u v-2= -(v-u)*u := by
   rw [neg_mul,sub_mul,pure_square hu]
   unfold transportRaw
+  rw [← one_add_one_eq_two]
   abel
 
 theorem transport_diff_bound (u v : Q) (hu : PureUnit u) (hv : v≠ -u) :
     ‖transport u v-1‖≤‖v-u‖ := by
-  have ht := normalize_diff_bound (transportRaw u v) (2:Q) (raw_nonzero hu hv)
-    (by norm_num)
+  have h2 : (2:Q)≠0 := by
+    intro h
+    have hn := norm_two
+    rw [h,norm_zero] at hn
+    norm_num at hn
+  have ht := normalize_diff_bound (transportRaw u v) (2:Q) (raw_nonzero hu hv) h2
   rw [normalize_two,transport_raw_diff u v hu,norm_mul,norm_neg,hu.2,mul_one,norm_two] at ht
   unfold transport
   linarith
@@ -113,8 +119,8 @@ theorem coord_diff_bound (a u : Q) (hu : ‖u‖=1) :
 def vertexQ (v : V) : Q := delta v (0,0,0)
 
 theorem delta_decompose (v : V) (p : R3) :
-    delta v p=vertexQ v-pure p := by
-  apply Quaternion.ext <;> simp [delta,vertexQ,pure]
+    delta v p=vertexQ v-QuaternionCharacter.pure p := by
+  apply Quaternion.ext <;> simp [delta,vertexQ,QuaternionCharacter.pure]
 
 def vertexBound (P : Polygon) : ℝ :=
   ∑ i : Edge P.n, ‖vertexQ (P.at i)‖
@@ -129,8 +135,8 @@ theorem vertex_le (P : Polygon) (i : Edge P.n) :
     (fun _ _ => norm_nonneg _) (Finset.mem_univ i)
 
 theorem radial_diff_bound (P : Polygon) (p : Complement P)
-    (hp : vertexBound P<‖pure p.val‖) (i j : Edge P.n) :
-    ‖radial P p j-radial P p i‖≤4*vertexBound P/(‖pure p.val‖-vertexBound P) := by
+    (hp : vertexBound P<‖QuaternionCharacter.pure p.val‖) (i j : Edge P.n) :
+    ‖radial P p j-radial P p i‖≤4*vertexBound P/(‖QuaternionCharacter.pure p.val‖-vertexBound P) := by
   let B := vertexBound P
   let x := delta (P.at j) p.val
   let y := delta (P.at i) p.val
@@ -142,27 +148,27 @@ theorem radial_diff_bound (P : Polygon) (p : Complement P)
     rw [hdiff]
     have h := norm_sub_le (vertexQ (P.at j)) (vertexQ (P.at i))
     linarith [vertex_le P i,vertex_le P j]
-  have hy : ‖pure p.val‖-B≤‖y‖ := by
-    have h := norm_sub_norm_le (pure p.val) (vertexQ (P.at i))
+  have hy : ‖QuaternionCharacter.pure p.val‖-B≤‖y‖ := by
+    have h := norm_sub_norm_le (QuaternionCharacter.pure p.val) (vertexQ (P.at i))
     rw [norm_sub_rev,← delta_decompose] at h
     linarith [vertex_le P i]
-  have hpos : 0<‖pure p.val‖-B := sub_pos.mpr hp
+  have hpos : 0<‖QuaternionCharacter.pure p.val‖-B := sub_pos.mpr hp
   have hB : 0≤B := vertexBound_nonneg P
-  change ‖normalize x-normalize y‖≤4*B/(‖pure p.val‖-B)
+  change ‖QuaternionCharacter.normalize x-QuaternionCharacter.normalize y‖≤4*B/(‖QuaternionCharacter.pure p.val‖-B)
   calc
     _ ≤ 2*‖x-y‖/‖y‖ :=
       normalize_diff_bound x y (vertex_delta_ne P p j) (vertex_delta_ne P p i)
     _ ≤ 2*(2*B)/‖y‖ := by gcongr
-    _ ≤ 2*(2*B)/(‖pure p.val‖-B) := by gcongr
+    _ ≤ 2*(2*B)/(‖QuaternionCharacter.pure p.val‖-B) := by gcongr
     _ = _ := by ring
 
 /-- The factor 16 is deliberately coarse. What matters is the uniform
 vanishing of the right side, not a sharp numerical estimate. -/
 theorem far_field_bound (P : Polygon) (p : Complement P)
-    (hp : vertexBound P<‖pure p.val‖) :
+    (hp : vertexBound P<‖QuaternionCharacter.pure p.val‖) :
     ‖(polygonCharacter P p : ℂ)-1‖≤
-      16*((P.n+1:ℕ):ℝ)*vertexBound P/(‖pure p.val‖-vertexBound P) := by
-  let d := 4*vertexBound P/(‖pure p.val‖-vertexBound P)
+      16*((P.n+1:ℕ):ℝ)*vertexBound P/(‖QuaternionCharacter.pure p.val‖-vertexBound P) := by
+  let d := 4*vertexBound P/(‖QuaternionCharacter.pure p.val‖-vertexBound P)
   have h := product_diff_bound (directions P p)
     (fun i => radial_unit P p (edgeNat P i))
     (directions_nonantipodal P p) d
@@ -176,7 +182,7 @@ theorem far_field_bound (P : Polygon) (p : Complement P)
     _ = _ := by unfold d; ring
 
 theorem far_field_epsilon (P : Polygon) (ε : ℝ) (hε : 0<ε) :
-    ∃ R : ℝ, ∀ p : Complement P, R<‖pure p.val‖ →
+    ∃ R : ℝ, ∀ p : Complement P, R<‖QuaternionCharacter.pure p.val‖ →
       ‖(polygonCharacter P p : ℂ)-1‖<ε := by
   let B := vertexBound P
   let K := 16*((P.n+1:ℕ):ℝ)*B
@@ -185,11 +191,11 @@ theorem far_field_epsilon (P : Polygon) (ε : ℝ) (hε : 0<ε) :
   refine ⟨B+K/ε+1,?_⟩
   intro p hp
   have hdiv : 0≤K/ε := div_nonneg hK hε.le
-  have h : B<‖pure p.val‖ := by linarith
+  have h : B<‖QuaternionCharacter.pure p.val‖ := by linarith
   apply (far_field_bound P p h).trans_lt
-  change K/(‖pure p.val‖-B)<ε
+  change K/(‖QuaternionCharacter.pure p.val‖-B)<ε
   apply (div_lt_iff₀ (sub_pos.mpr h)).mpr
-  have hh : K/ε<‖pure p.val‖-B := by linarith
+  have hh : K/ε<‖QuaternionCharacter.pure p.val‖-B := by linarith
   have hm := (div_lt_iff₀ hε).mp hh
   simpa only [mul_comm] using hm
 

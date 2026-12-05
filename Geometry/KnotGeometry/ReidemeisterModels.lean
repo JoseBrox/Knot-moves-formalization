@@ -101,10 +101,9 @@ theorem r1_before_double (s t : ℝ) :
     rcases square_one hs with he | he
     · left; simp [he]
     · right; simp [he]
-  · rintro (⟨rfl,rfl⟩ | ⟨rfl,rfl⟩)
-    have hp : bump (1:ℝ)=1 := bump_one (by norm_num)
+  · have hp : bump (1:ℝ)=1 := bump_one (by norm_num)
     have hn : bump (-1:ℝ)=1 := bump_one (by norm_num)
-    norm_num [project,R1before,hp,hn]
+    rintro (⟨rfl,rfl⟩ | ⟨rfl,rfl⟩) <;> norm_num [project,R1before,hp,hn]
 
 theorem r1_after_projection_injective : Function.Injective (project ∘ R1after) := by
   intro s t h

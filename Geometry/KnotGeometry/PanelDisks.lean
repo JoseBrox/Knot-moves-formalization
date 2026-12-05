@@ -172,7 +172,7 @@ def checkPanel (L : Link) (g : Rectangle) (c : Nat) (ds : Data)
       ps.flatMap Piece.root == expected e.1.val e.2.val
 
 theorem panel_intersection (L : Link) (g : Rectangle) (c : Nat) (ds : Data)
-    (expected : Nat → Nat → List ℚ) (h : checkPanel L g c ds = true)
+    (expected : Nat → Nat → List ℚ) (h : checkPanel L g c ds expected = true)
     (e : E L) (hn : e.1.val ≠ c) (t : Time) :
     onDisk g (linkMap L (sampleLink L e t)) ↔
       ∃ r ∈ expected e.1.val e.2.val, t.val=(r : ℝ) := by
@@ -183,7 +183,7 @@ theorem panel_intersection (L : Link) (g : Rectangle) (c : Nat) (ds : Data)
   exact edge_sound g _ _ _ he.1 t
 
 theorem panel_boundary (L : Link) (g : Rectangle) (c : Nat) (ds : Data)
-    (expected : Nat → Nat → List ℚ) (h : checkPanel L g c ds = true)
+    (expected : Nat → Nat → List ℚ) (h : checkPanel L g c ds expected = true)
     (e : E L) (he : e.1.val=c) (t : Time) :
     perimeter g (linkMap L (sampleLink L e t)) := by
   unfold checkPanel at h
@@ -195,7 +195,7 @@ theorem panel_boundary (L : Link) (g : Rectangle) (c : Nat) (ds : Data)
 /-! Every point of the actual graph perimeter lies on the indicated
 component, using the checked coverage of all four sides. -/
 theorem panel_perimeter (L : Link) (g : Rectangle) (c : Nat) (ds : Data)
-    (expected : Nat → Nat → List ℚ) (h : checkPanel L g c ds = true)
+    (expected : Nat → Nat → List ℚ) (h : checkPanel L g c ds expected = true)
     (xs ys : List Piece)
     (hb : sideOK L c true g.ymin g.xmin g.xmax xs)
     (ht : sideOK L c true g.ymax g.xmin g.xmax xs)
@@ -221,7 +221,8 @@ theorem panel_perimeter (L : Link) (g : Rectangle) (c : Nat) (ds : Data)
     rw [sample_value] at hb' ⊢
     have hq := sub_eq_zero.mp hb'.1.2
     have hz' := sub_eq_zero.mp hz
-    change (atR (start L e) (finish L e) t.val).2.2 = _ at hq
+    change (atR (start L e) (finish L e) t.val).2.2 =
+      heightR g.terms (projection (atR (start L e) (finish L e) t.val)) at hq
     change p.2.2 = _ at hz'
     rw [hp,← hz'] at hq
     exact Prod.ext (congrArg Prod.fst hp) (Prod.ext (congrArg Prod.snd hp) hq)

@@ -1,7 +1,5 @@
-import Mathlib.Topology.Instances.Real
+import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic
 
 /-!
 A geometric uniqueness statement for lifts of a *fixed* planar

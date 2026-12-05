@@ -39,8 +39,8 @@ theorem pure_continuous : Continuous pure := by
 
 theorem pure_injective : Function.Injective pure := by
   intro p q h
-  exact Prod.ext (congrArg Quaternion.imI h)
-    (Prod.ext (congrArg Quaternion.imJ h) (congrArg Quaternion.imK h))
+  exact Prod.ext (congrArg (fun q : Q => q.imI) h)
+    (Prod.ext (congrArg (fun q : Q => q.imJ) h) (congrArg (fun q : Q => q.imK) h))
 
 def normalize (a : Q) : Q := ‖a‖⁻¹ • a
 
@@ -152,9 +152,9 @@ theorem coord_continuous {X : Type*} [TopologicalSpace X] (a u : X → Q)
 circle whose imaginary axis is the initial radial direction. -/
 theorem coord_norm (a u : Q) (ha : ‖a‖=1) (hu : PureUnit u)
     (hc : a*u=u*a) : ‖coord a u‖=1 := by
-  have hI := congrArg Quaternion.imI hc
-  have hJ := congrArg Quaternion.imJ hc
-  have hK := congrArg Quaternion.imK hc
+  have hI := congrArg (fun q : Q => q.imI) hc
+  have hJ := congrArg (fun q : Q => q.imJ) hc
+  have hK := congrArg (fun q : Q => q.imK) hc
   simp only [Quaternion.mul_imI,Quaternion.mul_imJ,Quaternion.mul_imK,hu.1,
     zero_mul,mul_zero,add_zero,zero_add] at hI hJ hK
   have h1 : a.imJ*u.imK-a.imK*u.imJ=0 := by linarith
@@ -198,9 +198,9 @@ theorem delta_continuous (v : V) : Continuous (delta v) :=
 theorem vertex_delta_ne (P : Polygon) (p : Complement P) (i : Edge P.n) :
     delta (P.at i) p.val≠0 := by
   intro h
-  have hx := congrArg Quaternion.imI h
-  have hy := congrArg Quaternion.imJ h
-  have hz := congrArg Quaternion.imK h
+  have hx := congrArg (fun q : Q => q.imI) h
+  have hy := congrArg (fun q : Q => q.imJ) h
+  have hz := congrArg (fun q : Q => q.imK) h
   change ((P.at i).x:ℝ)-p.val.1=0 at hx
   change ((P.at i).y:ℝ)-p.val.2.1=0 at hy
   change ((P.at i).z:ℝ)-p.val.2.2=0 at hz
@@ -242,10 +242,12 @@ theorem radial_nonantipodal (P : Polygon) (p : Complement P) (i : Edge P.n) :
   have hb : B • radial P p (next i)=delta b p.val :=
     normalize_scale _ (vertex_delta_ne P p (next i))
   have hsum : B • delta a p.val + A • delta b p.val=0 := by
-    rw [← ha,← hb,he,smul_neg,smul_smul,smul_smul,mul_comm A B,add_neg_cancel]
-  have hx := congrArg Quaternion.imI hsum
-  have hy := congrArg Quaternion.imJ hsum
-  have hz := congrArg Quaternion.imK hsum
+    rw [← ha,← hb,he]
+    simp only [smul_neg,smul_smul]
+    rw [mul_comm B A,add_neg_cancel]
+  have hx := congrArg (fun q : Q => q.imI) hsum
+  have hy := congrArg (fun q : Q => q.imJ) hsum
+  have hz := congrArg (fun q : Q => q.imK) hsum
   change B*((a.x:ℝ)-p.val.1)+A*((b.x:ℝ)-p.val.1)=0 at hx
   change B*((a.y:ℝ)-p.val.2.1)+A*((b.y:ℝ)-p.val.2.1)=0 at hy
   change B*((a.z:ℝ)-p.val.2.2)+A*((b.z:ℝ)-p.val.2.2)=0 at hz

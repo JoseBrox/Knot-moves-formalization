@@ -32,3 +32,5 @@ import KnotGeometry.RedRoundCoordinates
 import KnotGeometry.GraphPhaseComparison
 import KnotGeometry.LocalizedSurgeryTwist
 import KnotGeometry.RedExteriorIdentification
+import KnotGeometry.DiskPointTransport
+import KnotGeometry.RelativeExteriorConjugation

@@ -8,8 +8,8 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **10** | In progress |
-| Entire paper (cumulative, including Figure 2) | **10** | In progress; Figure 2 first |
+| First image — Figure 2 | **11** | In progress |
+| Entire paper (cumulative, including Figure 2) | **11** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
@@ -70,6 +70,8 @@ The preceding main integration [audit 47517092296](https://github.com/JoseBrox/K
 [RedExteriorIdentification.lean](Geometry/KnotGeometry/RedExteriorIdentification.lean) proves that the actual red source maps precisely to the core of the spherical +1 tube, that the whole surviving black source embeds in a genuine solid-torus exterior with a nonzero tube radius, and that the truncated actual graph disk is the meridian disk of that exterior at phase −1. The actual canonical exterior meridian angle has winding −1 along the whole black component, in the chosen coordinate convention; the continuous real correction is established on the entire red complement. All thirteen declarations passed [47527726818](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47527726818). This completes the stated topological exterior identification at m=0, not the matching to the checker replacement or normalized black framed tube.
 
 **Prompt 10 audit:** the [integrated geometry audit 47528761186](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47528761186) passed on [b9de8d7](https://github.com/JoseBrox/Knot-moves-formalization/commit/b9de8d7306d3a082c06fbe86b334614e7d81b878). The 49 newly accepted end declarations (including the recovered pending proofs) are integrated. The actual red exterior identification at m=0 is verified. Five further review candidates for the exact relative twist, disk point transport and core-to-boundary character reduction await their complete audits; see the [status ledger](https://github.com/JoseBrox/Knot-moves-formalization/blob/main/results/STATUS.md#prompt-10-verified-aggregate-audit-and-remaining-review-work). Neither Figure 2 nor the full-paper theorem is complete.
+
+**Prompt 11.** [DiskPointTransport.lean](Geometry/KnotGeometry/DiskPointTransport.lean) proves that any two ordered triples of distinct interior disk points can be matched by an actual ambient homeomorphism fixing the disk boundary, using explicit contraction-based local bump translations and connectedness of a finitely punctured disk. All twelve declarations passed [47529907489](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47529907489). [RelativeExteriorConjugation.lean](Geometry/KnotGeometry/RelativeExteriorConjugation.lean) proves that a jointly continuous family of boundary-fixed disk maps gives a genuine torus homeomorphism and that conjugation preserves the +1 attaching equation, the other filling attachments, and the full complementary angular region. All eight declarations passed [47529862101](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47529862101). These are general geometric theorems; the jointly continuous family matching the actual moving source punctures to the checker is the next application.
 
 ## Start here
 

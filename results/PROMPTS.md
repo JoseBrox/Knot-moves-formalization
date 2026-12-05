@@ -16,6 +16,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 8 | Figure 2 | Identify the actual band-slide and twist regions, prove preferred-longitude framing transport, and develop smooth surgery gluing. | 8 | 8 |
 | 9 | Figure 2 | Finish collar straightening and relative surgery models; prove preferred-longitude transport, smooth surgery atlases and uniform move soundness. | 9 | 9 |
 | 10 | Figure 2 | Complete actual red exterior and checker twist comparison, surviving framing and blue cancellation; finish global smooth and uniform geometric soundness. | 10 | 10 |
+| 11 | Figure 2 | Finish relative checker identification, surviving black framing, blue cancellation and global smooth and uniform geometric soundness. | 11 | 11 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

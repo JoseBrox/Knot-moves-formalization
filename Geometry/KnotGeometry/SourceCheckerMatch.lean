@@ -467,9 +467,8 @@ theorem relative_replacement (N : Match) :
       rw [replacement_fixed N y hw]
       exact ⟨hy,hw⟩
   · rintro (hx|hx)
-    · obtain ⟨s,hs,hx⟩ := mem_iUnion.mp hx
-      -- The second union is indexed by the membership proof.
-      obtain ⟨hh,hx⟩ := mem_iUnion.mp hs
+    · simp only [inserted,mem_iUnion] at hx
+      obtain ⟨s,hh,hx⟩ := hx
       rw [← hpre s hh] at hx
       exact image_subset _ inter_subset_left hx
     · exact ⟨x,hx.1,replacement_fixed N x hx.2⟩

@@ -248,7 +248,7 @@ theorem C_intervening_vertices :
 
 theorem A_marked_pairs :
     [(visitAt panelA ⟨0,by decide⟩ ⟨44,by decide⟩,visitAt panelA ⟨0,by decide⟩ ⟨45,by decide⟩),
-     (visitAt panelA ⟨1,by decide⟩ ⟨67,by decide⟩,visitAt panelA ⟨1,by decide⟩ ⟨71,by decide⟩)] =
+     (visitAt panelA ⟨1,by decide⟩ ⟨68,by decide⟩,visitAt panelA ⟨1,by decide⟩ ⟨71,by decide⟩)] =
       [(-50,51),(52,-53)] := by decide +kernel
 
 theorem A_intervening_vertices :

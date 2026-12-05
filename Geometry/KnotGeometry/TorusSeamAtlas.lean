@@ -15,7 +15,7 @@ open SmoothCollarGluing FramingCoordinates
 abbrev OneModel := EuclideanSpace ℝ (Fin 1)
 abbrev BoundaryModel := (𝓡 1).prod (𝓡 1)
 abbrev SeamModel := BoundaryModel.prod (𝓘(ℝ,ℝ))
-abbrev Model := (OneModel × OneModel) × ℝ
+abbrev Model := ModelProd (ModelProd OneModel OneModel) ℝ
 abbrev Q := Collar Boundary
 
 local instance : Fact (Module.finrank ℝ ℂ = 1+1) := finrank_real_complex_fact'
@@ -29,10 +29,21 @@ theorem power_smooth (n : ℤ) :
   have hm (w : Circle) : polynomialFactor n w.val ∈ Metric.sphere (0 : ℂ) 1 := by
     rw [polynomialFactor_value]
     exact (w^n).property
-  have hd := h.codRestrict_sphere hm
+  have hd := h.codRestrict_sphere (n := 1) hm
   convert hd using 1
   funext w
   exact Subtype.ext (polynomialFactor_value n w).symm
+
+theorem first_rotation_smooth (n : ℤ) :
+    ContMDiff BoundaryModel (𝓡 1) ∞ (fun b : Boundary => b.2^n*b.1) := by
+  have hc : ContMDiff (𝓡 1) (𝓘(ℝ,ℂ)) ∞ ((↑) : Circle → ℂ) :=
+    contMDiff_coe_sphere
+  have h : ContMDiff BoundaryModel (𝓘(ℝ,ℂ)) ∞
+      (fun b : Boundary => ((b.2^n : Circle) : ℂ)*b.1.val) :=
+    (hc.comp ((power_smooth n).comp contMDiff_snd)).mul (hc.comp contMDiff_fst)
+  have hm (b : Boundary) : ((b.2^n : Circle) : ℂ)*b.1.val ∈ Metric.sphere (0 : ℂ) 1 :=
+    (b.2^n*b.1).property
+  exact h.codRestrict_sphere (n := 1) hm
 
 def boundaryRotation (n : ℤ) : Boundary ≃ₘ⟮BoundaryModel,BoundaryModel⟯ Boundary where
   toEquiv := {
@@ -50,8 +61,8 @@ def boundaryRotation (n : ℤ) : Boundary ≃ₘ⟮BoundaryModel,BoundaryModel�
       · change b.2^n*(b.2^(-n)*b.1) = b.1
         rw [← mul_assoc,← zpow_add,add_neg_cancel,zpow_zero,one_mul]
       · rfl }
-  contMDiff_toFun := (((power_smooth n).comp contMDiff_snd).mul contMDiff_fst).prodMk contMDiff_snd
-  contMDiff_invFun := (((power_smooth (-n)).comp contMDiff_snd).mul contMDiff_fst).prodMk contMDiff_snd
+  contMDiff_toFun := (first_rotation_smooth n).prodMk contMDiff_snd
+  contMDiff_invFun := (first_rotation_smooth (-n)).prodMk contMDiff_snd
 
 def boundarySwap : Boundary ≃ₘ⟮BoundaryModel,BoundaryModel⟯ Boundary where
   toEquiv := Equiv.prodComm _ _

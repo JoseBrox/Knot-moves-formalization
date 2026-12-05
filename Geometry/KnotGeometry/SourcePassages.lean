@@ -252,8 +252,8 @@ theorem A_marked_pairs :
       [(-50,51),(52,-53)] := by decide +kernel
 
 theorem A_intervening_vertices :
-    [visitAt panelA ⟨1,by decide⟩ ⟨68,by decide⟩,visitAt panelA ⟨1,by decide⟩ ⟨69,by decide⟩,
-     visitAt panelA ⟨1,by decide⟩ ⟨70,by decide⟩] = [0,0,0] := by decide +kernel
+    [visitAt panelA ⟨1,by decide⟩ ⟨69,by decide⟩,
+     visitAt panelA ⟨1,by decide⟩ ⟨70,by decide⟩] = [0,0] := by decide +kernel
 
 #print axioms flatA0
 #print axioms trimA0

@@ -34,7 +34,7 @@ def clip (x : ℝ) : ℝ := max 0 (min 1 x)
 theorem clip_nonneg (x : ℝ) : 0 ≤ clip x := le_max_left _ _
 theorem clip_le_one (x : ℝ) : clip x ≤ 1 :=
   max_le (by norm_num) (min_le_left _ _)
-theorem clip_continuous : Continuous clip := continuous_const.max (continuous_const.min continuous_id)
+@[fun_prop] theorem clip_continuous : Continuous clip := continuous_const.max (continuous_const.min continuous_id)
 
 theorem clip_zero {x : ℝ} (h : x ≤ 0) : clip x = 0 :=
   max_eq_left ((min_le_right _ _).trans h)
@@ -75,7 +75,9 @@ def coeff (z : ℝ) : ℂ :=
     81*clip (z-1)-81*clip (z-2)-76*clip (z-3)+76*clip (z-4)⟩
 
 theorem coeff_continuous : Continuous coeff := by
-  unfold coeff
+  have he (r i : ℝ) : (⟨r,i⟩ : ℂ) = (r : ℂ)+(i : ℂ)*Complex.I := by
+    apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im]
+  simp only [coeff,he]
   fun_prop
 
 theorem coeff_left {z : ℝ} (h : z ≤ 1) : coeff z = 69 := by
@@ -263,7 +265,7 @@ theorem arcs_transport (i : Strand) (z : ℝ) :
         curve_right _ _ h' (coeff_right h')]
     rw [curve_middle _ _ (le_of_not_ge h) (le_of_not_ge h'),
       curve_middle _ _ (le_of_not_ge h) (le_of_not_ge h'),factor]
-    field_simp [baseCoeff_nonzero z]
+    field_simp [baseCoeff_nonzero z] <;> ring
   · rfl
 
 /-! Exact identification with the source's polygonal paths. -/
@@ -276,15 +278,18 @@ theorem base_vertices (i : Strand) :
     (basePaths.get i).map point =
       [(leftEnd i,0),(69*direction i,1),(88*direction i,5),(rightEnd i,6)] := by
   fin_cases i <;> norm_num [basePaths,point,leftEnd,rightEnd,direction,endpoints,
-    complexXY,DiskProjection.scale] <;> apply Complex.ext <;> norm_num
+    complexXY,DiskProjection.scale] <;>
+    norm_num [Complex.ext_iff,Complex.mul_re,Complex.mul_im]
 
 theorem twist_vertices (i : Strand) :
     (twistedPaths.get i).map point =
       [(leftEnd i,0),(69*direction i,1),(81*Complex.I*direction i,2),
        (-71*direction i,3),(-76*Complex.I*direction i,4),(88*direction i,5),
        (rightEnd i,6)] := by
+  have hr : List.range 5 = [0,1,2,3,4] := rfl
   fin_cases i <;> norm_num [twistedPaths,point,leftEnd,rightEnd,direction,endpoints,
-    complexXY,DiskProjection.scale,quarterTurn,scales] <;> apply Complex.ext <;> norm_num
+    complexXY,DiskProjection.scale,quarterTurn,scales,hr,Function.comp_def] <;>
+    norm_num [Complex.ext_iff,Complex.mul_re,Complex.mul_im]
 
 theorem left_segment (c : ℝ → ℂ) (i : Strand) (t : ℝ)
     (h : 0 ≤ t) (h' : t ≤ 1) (hc : c t = 69) :
@@ -350,10 +355,10 @@ theorem mix_separated (a b c d : ℂ) (t : ℝ)
   have hi := congrArg Complex.im he
   simp [mix,Complex.mul_re,Complex.mul_im] at hr hi
   have h1 : (1-t)*detC (a-c) (b-d) = 0 := by
-    simp [detC]
+    simp only [detC,Complex.sub_re,Complex.sub_im]
     linear_combination (b.im-d.im)*hr-(b.re-d.re)*hi
   have h2 : t*detC (a-c) (b-d) = 0 := by
-    simp [detC]
+    simp only [detC,Complex.sub_re,Complex.sub_im]
     linear_combination (a.re-c.re)*hi-(a.im-c.im)*hr
   exact h (by linear_combination h1+h2)
 
@@ -407,7 +412,7 @@ theorem twistSystem_injective : Function.Injective twistSystem := by
   simpa only [twistSystem_transport] using he
 
 theorem continuous_baseSystem : Continuous baseSystem := by
-  apply continuous_of_discreteTopology_prod_left
+  apply continuous_prod_of_discrete_left.mpr
   intro i
   exact (curve_continuous baseCoeff baseCoeff_continuous i).comp continuous_subtype_val
 

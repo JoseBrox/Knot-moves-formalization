@@ -31,3 +31,4 @@ import KnotGeometry.SphericalRedTube
 import KnotGeometry.RedRoundCoordinates
 import KnotGeometry.GraphPhaseComparison
 import KnotGeometry.LocalizedSurgeryTwist
+import KnotGeometry.RedExteriorIdentification

@@ -310,10 +310,11 @@ theorem cap_with_band :
       (∀ i w,‖(blueSphere (LinkReferenceTubes.core BlueReferenceSystem.idx i w)).val.1‖<R.r) ∧
       (∀ p : Rect,‖(blueSphere (band 0 p)).val.1‖<R.r) := by
   let K := blueRetained ∪ range (fun p : Rect => blueSphere (band 0 p))
-  have hb₀ : Continuous (fun p : Rect => ((0:ℝ),p)) :=
-    continuous_const.prodMk continuous_id
-  have hb₁ : Continuous (fun p : Rect => band 0 p) :=
-    BlueParallelBand.band_continuous_joint.comp hb₀
+  have hb₁ : Continuous (fun p : Rect => band 0 p) := by
+    have h : (fun p : Rect => band 0 p) = BlueSourceBand.band 0 :=
+      funext band_zero
+    rw [h]
+    exact BlueSourceBand.band_continuous 0
   have hb : Continuous (fun p : Rect => blueSphere (band 0 p)) :=
     blueSphere_continuous.comp hb₁
   have hk : IsCompact K := blue_retained_compact.union (isCompact_range hb)

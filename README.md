@@ -8,13 +8,15 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **16** | In progress |
-| Entire paper (cumulative, including Figure 2) | **16** | In progress; Figure 2 first |
+| First image — Figure 2 | **17** | In progress |
+| Entire paper (cumulative, including Figure 2) | **17** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 16):** 180 additional audited declarations accepted, including the actual intrinsic red blow-down for the realized m=0 panel-C source, a genuine smooth standard sphere endpoint for every integral meridional rotation, and general disjoint-tube restoration and staged surgery. Figure 2 is not complete.
+**Latest checkpoint (prompt 17):** 45 additional audited declarations, including a genuine core/meridian surgery cancellation relative to the whole outer torus and standard smooth ±1 slope endpoints. Actual blue-band identification, full red output comparison and uniform geometric soundness remain open. Figure 2 is not complete. See the [status ledger](results/STATUS.md#prompt-17--audited-relative-coremeridian-cancellation-and-smooth-1-endpoints).
+
+**Previous checkpoint (prompt 16):** 180 additional audited declarations accepted, including the actual intrinsic red blow-down for the realized m=0 panel-C source, a genuine smooth standard sphere endpoint for every integral meridional rotation, and general disjoint-tube restoration and staged surgery. Figure 2 is not complete.
 
 **Prompt 16 — recovered geometric audits.** `RedCellDegree` ([audit 47591877427](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47591877427)) proves the three actual cell circulations and outer circulation +2π on the actual red graph disk; `IntrinsicLongitude` ([audit 47591882618](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47591882618)) proves uniqueness of the normalized longitude using restoration and lifting on the sphere. All 19 named declarations passed, with only the permitted axioms. The exact audited modules are integrated; the reciprocal core assembly and actual red replacement passed subsequent audits in this prompt. No completion gate has been relaxed.
 
@@ -28,7 +30,7 @@ Counts refer to all human task prompts in this project, not internal tool calls,
 | Final panel D, arbitrary integer m | **Lean verified: uniform combinatorial unknot reduction** (candidate transcription) |
 | C → D: +1 blow-down | **Lean verified:** explicit disk-twist projection, seven relative moves, all-integer closed-family box transfer; actual intrinsic red blow-down and surgery-quotient homeomorphism for the realized m=0 source; identification of the complete planar D output and smooth uniform soundness remain open |
 | B → C: isotopy | **Lean verified:** 23 + 21 relative moves to a common 22-crossing tangle, glued into the explicit closed family for every integer m |
-| A → B: interior surgery / cancellation | **Lean verified:** uniform framed word splice, all-integer mixed crossing sum zero, blue disk pattern; standard Hopf-pair geometric filling proved; actual band-sum/context cancellation remains |
+| A → B: interior surgery / cancellation | **Lean verified:** uniform framed word splice, all-integer mixed crossing sum zero, blue disk pattern; standard Hopf-pair filling and relative core/meridian cancellation proved; actual band-sum and framed source identification remain |
 | Complete diagrammatic chain A → B → C → D → −1 circle, every integer m | **Lean verified:** `figure2_closed`, in the explicit closed-word surgery calculus |
 | Actual geometric link realization, all four panels at m = 0 | **Lean verified:** embeddings of actual circles with exact prescribed signed projection crossings; also both derived diagrams |
 | Concrete geometric R1/R2/R3 models | **Lean verified:** actual smooth ambient maps and exact projected crossing sets for canonical local models; matching arbitrary checked faces and marked contexts remains open |
@@ -471,3 +473,20 @@ The following review candidates are kept separate from accepted main-branch resu
 The first core-meridian tube audit [47605480078](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47605480078) succeeded, but the explicit zero disk needed to be named rather than left to auto-implicit elaboration. The corrected declaration requires a new audit. The cancellation candidates still require successful elaboration and the named-axiom audit; notation projection errors and hypothesis scoping in earlier revisions were corrected without weakening the geometric statements. No new candidate is counted as verified here. The last accepted aggregate run preceding this resumption was [47597198732](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47597198732); each newly integrated module has its own passing audit. Local Lean remains unavailable. The enlarged main audit has a 40-minute timeout with the same checks and trust policy.
 
 Next in dependency order: (1) finish and audit the relative core/meridian cancellation model; identify it with the actual blue-band slide, framing and retained exterior, rather than infer A-to-B from an abstract cancellation; (2) identify the actual red replacement with the full target panel, and establish geometric soundness of the marked detours and Reidemeister moves; (3) extend the actual source realizations and compatible smooth surgery comparisons uniformly in the integer parameter; (4) complete independent source review and the final geometric statement/axiom audit. Do not start the full-paper phase until Figure 2 meets the acceptance criteria.
+
+
+## Prompt 17 — audited relative core/meridian cancellation and smooth ±1 endpoints
+
+The five outstanding prompt-16 review candidates have passed their named-declaration audits. The exact audited blobs and their unchanged transitive source dependencies are integrated; the only pre-existing Lean-file differences in the review branches were aggregate imports. The 45 newly accepted named declarations use only `propext`, `Classical.choice`, and `Quot.sound`. Both cumulative prompt counts advance to 17 for this substantive task; technical resumptions remain excluded.
+
+| Module (exact audited revision) | Named declarations | Audit | Job |
+| --- | ---: | --- | ---: |
+| [SmoothUnknotEndpoints](https://github.com/JoseBrox/Knot-moves-formalization/blob/4f4af77e4d4eaa5d65b1ae7e07a1aecf55b5cd89/Geometry/KnotGeometry/SmoothUnknotEndpoints.lean) | 12 | [47605850767](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47605850767) | 145944143272 |
+| [ParallelAnnulus](https://github.com/JoseBrox/Knot-moves-formalization/blob/b3391e7322373cbf39f9a43afa1192d8cf4130ac/Geometry/KnotGeometry/ParallelAnnulus.lean) | 2 | [47605930209](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47605930209) | 145944401062 |
+| [CoreMeridianTube](https://github.com/JoseBrox/Knot-moves-formalization/blob/d1e1c2bfc0aa73fb3e3e76d1d792f409fd2e83d5/Geometry/KnotGeometry/CoreMeridianTube.lean) | 10 | [47605938319](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47605938319) | 145944426784 |
+| [CoreMeridianCancellation](https://github.com/JoseBrox/Knot-moves-formalization/blob/6ba5d44c0d22745c9393c1725a1669ff9b74d902/Geometry/KnotGeometry/CoreMeridianCancellation.lean) | 14 | [47606243286](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47606243286) | 145945364140 |
+| [RelativeMeridianCancellation](https://github.com/JoseBrox/Knot-moves-formalization/blob/947bc3336e94b815524e5b8deb49241e0608a737/Geometry/KnotGeometry/RelativeMeridianCancellation.lean) | 7 | [47606247392](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47606247392) | 145945377143 |
+
+The actual two-tube model has disjoint embedded core and meridian, with an explicit cancellation homeomorphism of its actual simultaneous surgery quotient to the original solid torus, equal to the identity on the entire marked outer boundary. `withContext` extends this over an arbitrary complementary piece without changing its points. `meridian_circle` identifies the second core as an actual geometric meridian. These are topological theorems with explicit tube parametrizations, not a proof of the actual blue slide or its intrinsic preferred-framing comparison. `SmoothUnknotEndpoints` identifies the original ±1 attaching maps with the smooth integer-rotation fillings, yielding genuine diffeomorphisms from the standard slope quotients to the usual smooth sphere, with atlases constructed before the comparison. The actual framed polygon surgery quotients are not thereby identified with these smooth endpoints.
+
+The next dependency is to construct the actual source band slide in A relative to the other arcs and identify the resulting pair of parametrized tubes with the cancellation model. The full red checker-to-D comparison, marked Reidemeister/detour soundness, all-integer realized twist family and panel-specific smooth gluing remain open. No source transcription changed, no completion criterion was relaxed, and the paper phase has not begun. Local Lean is unavailable; the module audits above are the verification evidence, with a new aggregate audit requested by the integration push.

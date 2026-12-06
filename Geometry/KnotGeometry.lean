@@ -90,3 +90,8 @@ import KnotGeometry.MeridionalSphereForward
 import KnotGeometry.CutRestore
 import KnotGeometry.DisjointPairFilling
 import KnotGeometry.MeridionalSphereInverse
+import KnotGeometry.SmoothUnknotEndpoints
+import KnotGeometry.ParallelAnnulus
+import KnotGeometry.CoreMeridianTube
+import KnotGeometry.CoreMeridianCancellation
+import KnotGeometry.RelativeMeridianCancellation

@@ -22,6 +22,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 14 | Figure 2 | Finish reciprocal degree, relative replacements, and global smooth realization for all integers. | 14 | 14 |
 | 15 | Figure 2 | Assess missing reusable background and trusted libraries; continue remaining obligations and complete Figure 2 if possible. | 15 | 15 |
 | 16 | Figure 2 | Continue the master plan, minimize context usage, and close remaining geometric obligations before the full-paper phase. | 16 | 16 |
+| 17 | Figure 2 | Complete actual blue-band cancellation, red output identification, marked move soundness and uniform smooth compatibility. | 17 | 17 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

@@ -78,3 +78,4 @@ import KnotGeometry.ActualReciprocalDegree
 import KnotGeometry.IntrinsicFraming
 import KnotGeometry.SmoothMeridianProfile
 import KnotGeometry.SourceBlackCoefficient
+import KnotGeometry.ActualRedPair

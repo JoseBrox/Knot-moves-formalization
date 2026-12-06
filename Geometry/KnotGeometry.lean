@@ -95,3 +95,4 @@ import KnotGeometry.ParallelAnnulus
 import KnotGeometry.CoreMeridianTube
 import KnotGeometry.CoreMeridianCancellation
 import KnotGeometry.RelativeMeridianCancellation
+import KnotGeometry.NestedGluing

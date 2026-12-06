@@ -12,7 +12,8 @@ noncomputable section
 namespace KnotGeometry.SmoothPairCancellation
 open Set SlabMoves
 open scoped ContDiff Manifold
-set_option maxHeartbeats 8000000
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
 
 def radiusSq (c : ℝ) (p : Plane) : ℝ := (p.1-c)^2+p.2^2
 
@@ -98,14 +99,15 @@ theorem rotate_smooth (c : ℝ) :
   exact ((contDiff_const.add (hc.mul hx)).sub (hs.mul hy)).prodMk
     ((hs.mul hx).add (hc.mul hy))
 
-theorem rotate_backward_smooth (c : ℝ) :
-    ContDiff ℝ ∞ (fun p : ℝ × Plane => rotate c (-p.1) p.2) := by
-  let g : ℝ × Plane → ℝ × Plane := fun p => (-p.1,p.2)
-  have hg : ContDiff ℝ ∞ g :=
-    (contDiff_fst.neg.prodMk contDiff_snd)
-  have hf : ContDiff ℝ ∞ (fun p : ℝ × Plane => rotate c p.1 p.2) :=
-    rotate_smooth c
+theorem reverse_parameter_smooth (f : ℝ × Plane → Plane) (hf : ContDiff ℝ ∞ f) :
+    ContDiff ℝ ∞ (fun p : ℝ × Plane => f (-p.1,p.2)) := by
+  have hg : ContDiff ℝ ∞ (fun p : ℝ × Plane => (-p.1,p.2)) :=
+    contDiff_fst.neg.prodMk contDiff_snd
   exact hf.comp hg
+
+theorem rotate_backward_smooth (c : ℝ) :
+    ContDiff ℝ ∞ (fun p : ℝ × Plane => rotate c (-p.1) p.2) :=
+  reverse_parameter_smooth (fun p => rotate c p.1 p.2) (rotate_smooth c)
 
 def planar (c : ℝ) : PlanarMotion where
   forward := fun p => rotate c p.1 p.2
@@ -168,24 +170,33 @@ theorem profile_smooth (sign : ℝ) : ContDiff ℝ ∞ (profile sign) :=
 def motion (c sign s : ℝ) : Space ≃ₘ[ℝ] Space :=
   horizontal (planar c) (profile sign) (profile_smooth sign) s
 
+theorem motion_value (c sign s : ℝ) (p : Space) :
+    motion c sign s p=(rotate c (s*profile sign p.2) p.1,p.2) := rfl
+
 theorem motion_joint (c sign : ℝ) :
     Continuous (fun p : ℝ × Space => motion c sign p.1 p.2) :=
   horizontal_joint _ _ _
 
 theorem motion_add (c sign s t : ℝ) (p : Space) :
     motion c sign s (motion c sign t p)=motion c sign (s+t) p := by
-  change (rotate c (s*profile sign p.2) (rotate c (t*profile sign p.2) p.1),p.2)=
-    (rotate c ((s+t)*profile sign p.2) p.1,p.2)
-  rw [rotate_add,add_mul]
+  rw [motion_value c sign t p,motion_value,motion_value]
+  apply Prod.ext
+  · change rotate c (s*profile sign p.2) (rotate c (t*profile sign p.2) p.1)=
+      rotate c ((s+t)*profile sign p.2) p.1
+    rw [rotate_add,add_mul]
+  · rfl
 
 theorem motion_fixed (c sign s : ℝ) (p : Space)
     (hp : p.2≤0 ∨ 2≤p.2 ∨ 1≤radiusSq c p.1) :
     motion c sign s p=p := by
-  change (rotate c (s*profile sign p.2) p.1,p.2)=p
-  rcases hp with h|h|h
-  · rw [profile,excursion_left _ h,mul_zero,mul_zero,rotate_zero]
-  · rw [profile,excursion_right _ h,mul_zero,mul_zero,rotate_zero]
-  · rw [rotate_off c _ _ h]
+  rw [motion_value]
+  apply Prod.ext
+  · change rotate c (s*profile sign p.2) p.1=p.1
+    rcases hp with h|h|h
+    · rw [profile,excursion_left _ h,mul_zero,mul_zero,rotate_zero]
+    · rw [profile,excursion_right _ h,mul_zero,mul_zero,rotate_zero]
+    · exact rotate_off c _ _ h
+  · rfl
 
 def left (c : ℝ) : Plane := (c-1/2,0)
 def right (c : ℝ) : Plane := (c+1/2,0)
@@ -201,7 +212,9 @@ theorem pair_separate (c sign x : ℝ) : leftStrand c sign x≠rightStrand c sig
   linarith
 
 theorem left_at_half (c : ℝ) : leftStrand c (-1) (1/2)=((c,1/2),1/2) := by
-  change (rotate c (1*profile (-1) (1/2)) (left c),1/2)=_
+  unfold leftStrand
+  rw [motion_value]
+  dsimp only
   have h : cutoff c (left c)=1 := cutoff_inside c _ (by unfold radiusSq left; ring_nf; norm_num)
   unfold rotate profile
   rw [excursion_half,h]
@@ -210,7 +223,9 @@ theorem left_at_half (c : ℝ) : leftStrand c (-1) (1/2)=((c,1/2),1/2) := by
   <;> ring
 
 theorem right_at_half (c : ℝ) : rightStrand c (-1) (1/2)=((c,-1/2),1/2) := by
-  change (rotate c (1*profile (-1) (1/2)) (right c),1/2)=_
+  unfold rightStrand
+  rw [motion_value]
+  dsimp only
   have h : cutoff c (right c)=1 := cutoff_inside c _ (by unfold radiusSq right; ring_nf; norm_num)
   unfold rotate profile
   rw [excursion_half,h]
@@ -219,7 +234,9 @@ theorem right_at_half (c : ℝ) : rightStrand c (-1) (1/2)=((c,-1/2),1/2) := by
   <;> ring
 
 theorem left_at_middle (c : ℝ) : leftStrand c (-1) 1=(right c,1) := by
-  change (rotate c (1*profile (-1) 1) (left c),1)=_
+  unfold leftStrand
+  rw [motion_value]
+  dsimp only
   have h : cutoff c (left c)=1 := cutoff_inside c _ (by unfold radiusSq left; ring_nf; norm_num)
   unfold rotate profile
   rw [excursion_middle,h]
@@ -256,6 +273,7 @@ theorem inactive_fixed (c sign s x : ℝ) :
 #print axioms excursion_half
 #print axioms excursion_three_halves
 #print axioms motion
+#print axioms motion_value
 #print axioms motion_joint
 #print axioms motion_fixed
 #print axioms pair_separate

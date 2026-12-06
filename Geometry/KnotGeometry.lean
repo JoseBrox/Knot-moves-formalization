@@ -68,3 +68,4 @@ import KnotGeometry.SquarePhaseDegree
 import KnotGeometry.RedLocalNormal
 import KnotGeometry.RelativeFramingTransport
 import KnotGeometry.ActualFillingRotation
+import KnotGeometry.SequentialGluing

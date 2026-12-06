@@ -36,10 +36,7 @@ def frames (i : Fin 3) : MiterTube.Frames (P i) :=
   RectilinearFrames.frames _ (goodFrames i)
 
 def testEdge (i : Fin 3) : Edge (P i).n :=
-  match i with
-  | 0 => ⟨0,by decide +kernel⟩
-  | 1 => ⟨1,by decide +kernel⟩
-  | 2 => ⟨1,by decide +kernel⟩
+  ⟨if i=0 then 0 else 1,by fin_cases i <;> decide +kernel⟩
 
 theorem horizontal_integer (i : Fin 3) :
     (RectilinearFrames.raw (P i) (testEdge i)).dy=0 ∧

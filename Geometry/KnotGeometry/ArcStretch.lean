@@ -104,8 +104,9 @@ theorem stretch_injective : Function.Injective (stretch b) := by
   obtain ⟨s,hs,hx⟩ := AddCircle.eq_coe_Ico x
   obtain ⟨t,ht,hy⟩ := AddCircle.eq_coe_Ico y
   rw [← hx,← hy,stretch_value b s hs,stretch_value b t ht] at h
-  have he := (AddCircle.coe_eq_coe_iff_of_mem_Ico (warp_mem b hb hb' s hs)
-    (warp_mem b hb hb' t ht)).mp h
+  have hs' : warp b s ∈ Ico (0:ℝ) (0+1) := by simpa using warp_mem b hb hb' s hs
+  have ht' : warp b t ∈ Ico (0:ℝ) (0+1) := by simpa using warp_mem b hb hb' t ht
+  have he := (AddCircle.coe_eq_coe_iff_of_mem_Ico hs' ht').mp h
   have hst := (warp_strict b hb hb').injective he
   rw [← hx,← hy,hst]
 
@@ -120,12 +121,12 @@ def stretchHomeo : AddCircle (4:ℝ) ≃ₜ AddCircle (1:ℝ) := by
   have hc := isCompact_range timeHomeo.continuous
   rw [timeHomeo.surjective.range_eq] at hc
   letI : CompactSpace (AddCircle (4:ℝ)) := ⟨hc⟩
-  exact (Equiv.ofBijective (stretch b) ⟨stretch_injective b hb hb',stretch_surjective b hb hb'⟩).
-    toHomeomorphOfContinuousClosed (stretch_continuous b) (stretch_continuous b).isClosedMap
+  exact (Equiv.ofBijective (stretch b) ⟨stretch_injective b hb hb',stretch_surjective b hb hb'⟩).toHomeomorphOfContinuousClosed
+    (stretch_continuous b) (stretch_continuous b).isClosedMap
 
 def turnShift (a : ℝ) : Circle ≃ₜ Circle where
-  toFun w := Circle.exp (2*Real.pi*a)*w
-  invFun w := (Circle.exp (2*Real.pi*a))⁻¹*w
+  toFun w := (_root_.Circle.exp (2*Real.pi*a) : KnotGeometry.Circle)*w
+  invFun w := ((_root_.Circle.exp (2*Real.pi*a) : KnotGeometry.Circle))⁻¹*w
   left_inv := by intro w; simp [← mul_assoc]
   right_inv := by intro w; simp [← mul_assoc]
   continuous_toFun := continuous_const.mul continuous_id
@@ -136,11 +137,11 @@ def chart (a : ℝ) : SquarePhaseDegree.Perimeter ≃ₜ Circle :=
     ((AddCircle.homeomorphCircle (by norm_num : (1:ℝ)≠0)).trans (turnShift a)))
 
 theorem chart_right (a : ℝ) (v : Time) :
-    chart b hb hb' a (SquarePhaseDegree.right v)=Circle.exp (2*Real.pi*(a+b*v.val)) := by
+    chart b hb hb' a (SquarePhaseDegree.right v)=(_root_.Circle.exp (2*Real.pi*(a+b*v.val)) : KnotGeometry.Circle) := by
   change turnShift a (AddCircle.homeomorphCircle (by norm_num : (1:ℝ)≠0)
     (stretchHomeo b hb hb' (timeHomeo (SquarePhaseDegree.right v))))=_
   rw [right_time]
-  change Circle.exp (2*Real.pi*a)*AddCircle.homeomorphCircle (by norm_num : (1:ℝ)≠0)
+  change (_root_.Circle.exp (2*Real.pi*a) : KnotGeometry.Circle)*AddCircle.homeomorphCircle (by norm_num : (1:ℝ)≠0)
     (stretch b (v.val:AddCircle (4:ℝ)))=_
   rw [stretch_value b v.val ⟨v.property.1,by linarith [v.property.2]⟩,
     warp_left b _ v.property.2,AddCircle.homeomorphCircle_apply,AddCircle.toCircle_apply_mk,

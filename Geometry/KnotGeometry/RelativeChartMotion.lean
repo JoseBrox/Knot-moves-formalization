@@ -49,14 +49,16 @@ theorem image_boundary (x : ↥(image C))
 variable (H : K ≃ₜ K)
 variable (hH : ∀ k : K,k∉C.inside → H k=k)
 
+include hH in
 theorem inv_fixed (k : K) (hk : k∉C.inside) : H.symm k=k := by
   apply H.injective
   rw [Homeomorph.apply_symm_apply,hH k hk]
 
 def localMap (x : ↥(image C)) : X := C.map (H ((chartHomeo C).symm x))
 
-def extended (x : X) : X :=
-  if h : x∈image C then localMap C H ⟨x,h⟩ else x
+def extended (x : X) : X := by
+  classical
+  exact if h : x∈image C then localMap C H ⟨x,h⟩ else x
 
 theorem extended_on (k : K) : extended C H (C.map k)=C.map (H k) := by
   unfold extended
@@ -87,7 +89,10 @@ theorem continuous_closed_cover {A B : Type*} [TopologicalSpace A] [TopologicalS
   have he : f ⁻¹' V=(f ⁻¹' V∩s)∪(f ⁻¹' V∩t) := by
     rw [← Set.inter_union_distrib_left,hu,Set.inter_univ]
   rw [he]
-  exact ((hs.isClosed_inter_preimage h₁ hV)).union (ht.isClosed_inter_preimage h₂ hV)
+  obtain ⟨s',hs',he₁⟩ := continuousOn_iff_isClosed.mp h₁ V hV
+  obtain ⟨t',ht',he₂⟩ := continuousOn_iff_isClosed.mp h₂ V hV
+  rw [he₁,he₂]
+  exact (hs'.inter hs).union (ht'.inter ht)
 
 include hH in
 theorem extended_continuous : Continuous (extended C H) := by
@@ -103,7 +108,8 @@ theorem extended_continuous : Continuous (extended C H) := by
   · rw [continuousOn_iff_continuous_restrict]
     have he : (image C).restrict (extended C H)=localMap C H := by
       funext x
-      exact dif_pos x.property
+      unfold extended
+      rw [dif_pos x.property]
     rw [he]
     exact C.continuous_map.comp (H.continuous.comp (chartHomeo C).symm.continuous)
   · apply continuous_id.continuousOn.congr
@@ -165,7 +171,8 @@ theorem ambient_joint :
         C.map ∘ (fun p : T × K => M p.1 p.2) ∘ j := by
       funext p
       change extended C (M p.val.1) p.val.2=_
-      exact dif_pos p.property
+      unfold extended
+      rw [dif_pos p.property]
     rw [he]
     exact C.continuous_map.comp (hc.comp hj)
   · apply continuous_snd.continuousOn.congr

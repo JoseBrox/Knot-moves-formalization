@@ -65,7 +65,7 @@ def r1Chart : Space ≃ₘ[ℝ] Space where
       apply Prod.ext
       · apply Prod.ext <;> dsimp [r1Forward,r1Back] <;> ring
       · rfl⟩
-  contMDiff_toFun := (show ContDiff ℝ ∞ r1Forward by unfold r1Forward; fun_prop).contMDiff
+  contMDiff_toFun := (show ContDiff ℝ ∞ r1Forward by unfold r1Forward; simp only [div_eq_mul_inv]; fun_prop).contMDiff
   contMDiff_invFun := (show ContDiff ℝ ∞ r1Back by unfold r1Back; fun_prop).contMDiff
 
 /-- Smooth conjugation, also proving joint continuity of the family. -/
@@ -75,8 +75,10 @@ theorem conjugate_value (C : Space ≃ₘ[ℝ] Space) (t : ℝ) (p : Space) :
     conjugate C t p=C.symm (rotateMotion t (C p)) := rfl
 theorem conjugate_joint (C : Space ≃ₘ[ℝ] Space) :
     Continuous (fun p : ℝ × Space => conjugate C p.1 p.2) := by
-  exact C.symm.continuous.comp (rotate_joint.comp
-    (continuous_fst.prodMk (C.continuous.comp continuous_snd)))
+  change Continuous (fun p : ℝ × Space => C.symm (rotateMotion p.1 (C p.2)))
+  have hc : Continuous (fun p : ℝ × Space => (p.1,C p.2)) :=
+    continuous_fst.prodMk (C.continuous.comp continuous_snd)
+  exact C.symm.continuous.comp (rotate_joint.comp hc)
 theorem conjugate_start (C : Space ≃ₘ[ℝ] Space) (p : Space) :
     conjugate C 0 p=p := by rw [conjugate_value,rotate_start]; exact C.symm_apply_apply p
 theorem conjugate_fixed (C : Space ≃ₘ[ℝ] Space) (t : ℝ) (p : Space)
@@ -88,18 +90,24 @@ theorem conjugate_fixed (C : Space ≃ₘ[ℝ] Space) (t : ℝ) (p : Space)
 def r1 (t : ℝ) : Space ≃ₘ[ℝ] Space := conjugate r1Chart t
 
 theorem r1_before (x : ℝ) : r1Chart (R1before x)=((0,-bump x*x/4),x) := by
+  change r1Forward (R1before x)=_
+  unfold r1Forward R1before
   apply Prod.ext
-  · apply Prod.ext <;> change _ = _ <;> dsimp [r1Chart,r1Forward,R1before] <;> ring
+  · apply Prod.ext <;> dsimp only <;> ring
   · rfl
 theorem r1_after (x : ℝ) : r1Chart (R1after x)=((0,bump x*x/4),x) := by
+  change r1Forward (R1after x)=_
+  unfold r1Forward R1after
   apply Prod.ext
-  · apply Prod.ext <;> change _ = _ <;> dsimp [r1Chart,r1Forward,R1after] <;> ring
+  · apply Prod.ext <;> dsimp only <;> ring
   · rfl
 
 theorem r1_endpoint (x : ℝ) : r1 1 (R1before x)=R1after x := by
   apply r1Chart.injective
   change r1Chart (r1Chart.symm (rotateMotion 1 (r1Chart (R1before x))))=_
-  rw [Diffeomorph.apply_symm_apply,r1_before,r1_after,rotate_value]
+  rw [Diffeomorph.apply_symm_apply]
+  change rotateMotion 1 (r1Chart (R1before x))=r1Chart (R1after x)
+  rw [r1_before,r1_after,rotate_value]
   by_cases hx : x^2≤4
   · have hb := bump_nonneg x
     have hb' := bump_le_one x
@@ -150,8 +158,8 @@ def highChart (c : ℝ → ℝ) (hc : ContDiff ℝ ∞ c) : Space ≃ₘ[ℝ] Sp
       apply Prod.ext
       · apply Prod.ext <;> dsimp [highForward,highBack] <;> ring
       · rfl⟩
-  contMDiff_toFun := (show ContDiff ℝ ∞ (highForward c) by unfold highForward; fun_prop).contMDiff
-  contMDiff_invFun := (show ContDiff ℝ ∞ (highBack c) by unfold highBack; fun_prop).contMDiff
+  contMDiff_toFun := (show ContDiff ℝ ∞ (highForward c) by unfold highForward; simp only [div_eq_mul_inv]; fun_prop).contMDiff
+  contMDiff_invFun := (show ContDiff ℝ ∞ (highBack c) by unfold highBack; simp only [div_eq_mul_inv]; fun_prop).contMDiff
 
 def high (c : ℝ → ℝ) (hc : ContDiff ℝ ∞ c) (t : ℝ) : Space ≃ₘ[ℝ] Space :=
   conjugate (highChart c hc) t
@@ -172,6 +180,8 @@ theorem high_endpoint (c : ℝ → ℝ) (hc : ContDiff ℝ ∞ c) (x : ℝ) :
     apply Prod.ext
     · apply Prod.ext <;> ring
     · rfl
+  change rotateMotion 1 (highChart c hc ((x,c x-bump x),1/2))=
+    highChart c hc ((x,c x+bump x),1/2)
   rw [h₀,h₁,rotate_value]
   by_cases hx : x^2≤4
   · have hb := bump_nonneg x
@@ -261,7 +271,7 @@ theorem r1_box_fixed (t : ℝ) (p : Space)
   rcases h with hx|hy|h
   · have hdist : 4≤|p.1.1-p.2^2| := by
       have hh := abs_sub_abs_le_abs_sub p.1.1 (p.2^2)
-      rw [abs_of_nonneg (sq_nonneg _)] at hh
+      rw [abs_of_nonneg (sq_nonneg p.2)] at hh
       linarith
     have hh : 16≤(p.1.1-p.2^2)^2 := by
       by_cases hn : 0≤p.1.1-p.2^2

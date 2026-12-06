@@ -22,11 +22,11 @@ local notation "M" => meridianTube r hr hr' P hP
 local notation "hd" => core_disjoint_meridian r hr hr' P hP
 local notation "F" => exchangeHomeo r hr hr'
 
-def toE (U : Set Torus) (x : Cut (L.removed∪U)) : E r hr hr' :=
+def toE (U : Set Torus) (x : Cut ((L).removed∪U)) : E r hr hr' :=
   ⟨x.val,fun hp => x.property (Or.inl hp)⟩
 
 def nested (U : Set Torus) :
-    Cut (L.removed∪U) ≃ₜ Cut ((Subtype.val : E r hr hr' → Torus) ⁻¹' U) where
+    Cut ((L).removed∪U) ≃ₜ Cut ((Subtype.val : E r hr hr' → Torus) ⁻¹' U) where
   toFun x := ⟨toE r hr hr' U x,fun hp => x.property (Or.inr hp)⟩
   invFun x := ⟨x.val.val,fun hp => hp.elim x.val.property x.property⟩
   left_inv := fun _ => Subtype.ext rfl
@@ -35,12 +35,12 @@ def nested (U : Set Torus) :
   continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
 
 theorem moved_parallel :
-    movedSet F ((Subtype.val : E r hr hr' → Torus) ⁻¹' M.removed) =
+    movedSet F ((Subtype.val : E r hr hr' → Torus) ⁻¹' (M).removed) =
       (Subtype.val : E r hr hr' → Torus) ⁻¹' P.removed := by
   ext x
   constructor
   · intro hx
-    change (angularExchange r hr hr' x).val∈M.removed at hx
+    change (angularExchange r hr hr' x).val∈(M).removed at hx
     obtain ⟨i,t,ht,he⟩ := (mem_removed M _).mp hx
     cases i
     have hh : meridianE r hr hr' P hP t=angularExchange r hr hr' x := Subtype.ext he
@@ -52,26 +52,26 @@ theorem moved_parallel :
     obtain ⟨i,t,ht,he⟩ := (mem_removed P _).mp hx
     cases i
     have hh : parallelE r hr hr' P hP t=x := Subtype.ext he
-    change (angularExchange r hr hr' x).val∈M.removed
+    change (angularExchange r hr hr' x).val∈(M).removed
     rw [← hh,exchange_parallel]
     exact (mem_removed M _).mpr ⟨(),t,ht,rfl⟩
 
 def commonSwap : CommonExterior L M ≃ₜ CommonExterior L P :=
-  (nested r hr hr' M.removed).trans
-    ((cutHomeo F ((Subtype.val : E r hr hr' → Torus) ⁻¹' M.removed)).trans
+  (nested r hr hr' (M).removed).trans
+    ((cutHomeo F ((Subtype.val : E r hr hr' → Torus) ⁻¹' (M).removed)).trans
       ((cutEq (moved_parallel r hr hr' P hP)).trans (nested r hr hr' P.removed).symm))
 
 theorem commonSwap_value (x : CommonExterior L M) :
     (commonSwap r hr hr' P hP x).val=
-      (angularExchange r hr hr' (toE r hr hr' M.removed x)).val := by
+      (angularExchange r hr hr' (toE r hr hr' (M).removed x)).val := by
   change ((cutEq (moved_parallel r hr hr' P hP)
-    (cutHomeo F ((Subtype.val : E r hr hr' → Torus) ⁻¹' M.removed)
-      (nested r hr hr' M.removed x))).val).val=_
+    (cutHomeo F ((Subtype.val : E r hr hr' → Torus) ⁻¹' (M).removed)
+      (nested r hr hr' (M).removed x))).val).val=_
   rw [cutEq_val]
   rfl
 
 include hP in
-theorem old_avoids (i : Unit) (x : Torus) : L.tube i x∉P.removed := by
+theorem old_avoids (i : Unit) (x : Torus) : (L).tube i x∉P.removed := by
   cases i
   exact left_off L P (core_disjoint_parallel r hr hr' P hP) x
 
@@ -89,7 +89,7 @@ def firstFilling :
 
 theorem first_exterior_value (x : CommonExterior L M) :
     (firstFilling r hr hr' P hP (Quot.mk _ (.inl x))).val=
-      (angularExchange r hr hr' (toE r hr hr' M.removed x)).val :=
+      (angularExchange r hr hr' (toE r hr hr' (M).removed x)).val :=
   commonSwap_value r hr hr' P hP x
 
 theorem second_seam (b : Port Unit) :
@@ -109,7 +109,7 @@ def cancelToParallel :
 
 theorem cancel_exterior (x : Exterior (pair L M hd)) :
     ∃ p : Exterior P,
-      p.val=(angularExchange r hr hr' (toE r hr hr' M.removed (exterior L M hd x))).val ∧
+      p.val=(angularExchange r hr hr' (toE r hr hr' (M).removed (exterior L M hd x))).val ∧
       cancelToParallel r hr hr' P hP (Quot.mk _ (.inl x))=Quot.mk _ (.inl p) := by
   let p := firstFilling r hr hr' P hP (Quot.mk _ (.inl (exterior L M hd x)))
   exact ⟨p,first_exterior_value r hr hr' P hP _,rfl⟩

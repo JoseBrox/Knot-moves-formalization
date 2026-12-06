@@ -12,7 +12,7 @@ noncomputable section
 namespace KnotGeometry.SmoothPairCancellation
 open Set SlabMoves
 open scoped ContDiff Manifold
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 8000000
 
 def radiusSq (c : ℝ) (p : Plane) : ℝ := (p.1-c)^2+p.2^2
 
@@ -69,9 +69,9 @@ theorem rotate_add (c t u : ℝ) (p : Plane) :
       Real.sin a*(Real.sin b*(p.1-c)+Real.cos b*p.2),
       Real.sin a*(c+Real.cos b*(p.1-c)-Real.sin b*p.2-c)+
       Real.cos a*(Real.sin b*(p.1-c)+Real.cos b*p.2)) =
-    (c+Real.cos (a+b)*(p.1-c)-Real.sin (a+b)*p.2,
-      Real.sin (a+b)*(p.1-c)+Real.cos (a+b)*p.2)
-  rw [Real.cos_add,Real.sin_add]
+    (c+Real.cos (Real.pi*(t+u)*cutoff c p)*(p.1-c)-Real.sin (Real.pi*(t+u)*cutoff c p)*p.2,
+      Real.sin (Real.pi*(t+u)*cutoff c p)*(p.1-c)+Real.cos (Real.pi*(t+u)*cutoff c p)*p.2)
+  rw [he,Real.cos_add,Real.sin_add]
   apply Prod.ext <;> dsimp only <;> ring
 
 theorem rotate_zero (c : ℝ) (p : Plane) : rotate c 0 p=p := by
@@ -98,6 +98,15 @@ theorem rotate_smooth (c : ℝ) :
   exact ((contDiff_const.add (hc.mul hx)).sub (hs.mul hy)).prodMk
     ((hs.mul hx).add (hc.mul hy))
 
+theorem rotate_backward_smooth (c : ℝ) :
+    ContDiff ℝ ∞ (fun p : ℝ × Plane => rotate c (-p.1) p.2) := by
+  let g : ℝ × Plane → ℝ × Plane := fun p => (-p.1,p.2)
+  have hg : ContDiff ℝ ∞ g :=
+    (contDiff_fst.neg.prodMk contDiff_snd)
+  have hf : ContDiff ℝ ∞ (fun p : ℝ × Plane => rotate c p.1 p.2) :=
+    rotate_smooth c
+  exact hf.comp hg
+
 def planar (c : ℝ) : PlanarMotion where
   forward := fun p => rotate c p.1 p.2
   backward := fun p => rotate c (-p.1) p.2
@@ -108,10 +117,7 @@ def planar (c : ℝ) : PlanarMotion where
     intro t p
     rw [rotate_add,add_neg_cancel,rotate_zero]
   smooth_forward := rotate_smooth c
-  smooth_backward := by
-    have hc : ContDiff ℝ ∞ (fun p : ℝ × Plane => (-p.1,p.2)) :=
-      contDiff_fst.neg.prodMk contDiff_snd
-    exact (rotate_smooth c).comp hc
+  smooth_backward := rotate_backward_smooth c
   start := rotate_zero c
 
 /-- The signed angular excursion of the two opposite crossings. -/
@@ -226,8 +232,13 @@ circular excursion, fixing its complete exterior and the inactive lane. -/
 theorem cancel_pair (c sign x : ℝ) :
     motion c sign (-1) (leftStrand c sign x)=(left c,x) ∧
     motion c sign (-1) (rightStrand c sign x)=(right c,x) := by
-  constructor <;> unfold leftStrand rightStrand <;>
-    rw [motion_add,neg_add_cancel] <;> exact horizontal_start _ _ _ _
+  constructor
+  · unfold leftStrand
+    rw [motion_add,neg_add_cancel]
+    exact horizontal_start _ _ _ _
+  · unfold rightStrand
+    rw [motion_add,neg_add_cancel]
+    exact horizontal_start _ _ _ _
 
 theorem inactive_fixed (c sign s x : ℝ) :
     motion c sign s ((c+3/2,0),x)=((c+3/2,0),x) := by

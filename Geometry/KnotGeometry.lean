@@ -140,3 +140,4 @@ import KnotGeometry.CompactDetourMotion
 import KnotGeometry.DetourProtectedRays
 import KnotGeometry.TwoStageDetour
 import KnotGeometry.BlueRadialCollarChart
+import KnotGeometry.BlueRadialBand

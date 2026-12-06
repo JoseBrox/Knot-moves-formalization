@@ -253,7 +253,7 @@ theorem lower_side (ρ : ℝ) (v : Time) :
     chartA.symm (BlueSourceBand.flatBand 0 (oneTime,v))
   rw [q_one,forward_lower ρ finishQ v.val 0 finish_pos.le]
   apply congrArg chartA.symm
-  have hf : ((30:ℝ)-0,200-finishQ,(v.val-1/2)/10)=
+  have hf : ((30-0,200-finishQ,(v.val-1/2)/10) : R3)=
     (30,2200/23,BlueSourceBand.height v) := by norm_num [finishQ,BlueSourceBand.height]
   rw [hf]
   have ha : ax (30,2200/23,BlueSourceBand.height v)=(30,2200/23,BlueSourceBand.height v) := by

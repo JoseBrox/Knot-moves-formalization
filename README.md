@@ -710,3 +710,12 @@ The preceding aggregate main audit [47660730680](https://github.com/JoseBrox/Kno
 3. For uniform smooth soundness, the all-integer fixed-collar braid embedding and the explicit supported R2 model are now verified. Match the circular R2 model to the marked strand realization, construct actual source charts for R1/R2/R3 and rerouting, glue the fixed box into each marked panel, and transport preferred framings. Construct independent compatible global smooth surgery atlases and verify the assembled maps and inverses are smooth. Then perform P9 and only after its successful audit declare Figure 2 complete.
 
 Figure 2 remains incomplete; the paper phase has not begun. Human prompt counts remain 20. Local Lean is unavailable; GitHub Actions provides kernel evidence. No source transcription or completion gate has been changed. Review failures are retained in the branch histories.
+
+### Prompt 21 — verified enlarged filler collar and supported detour model
+
+Two corrected review modules are now promoted with their exact audited blobs and unchanged geometric dependencies:
+
+- `FilledTubeCollar.lean`: a genuine larger embedded closed solid torus in the filled quotient, with open interior containing the attached solid torus; exact model maps on the filler and outer boundary. All 11 declarations passed the allowed-axiom audit ([run 47691911859](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47691911859)).
+- `AmbientDetour.lean`: explicit supported continuous ambient homeomorphism family in the rectangular 3D model, with the right-edge arc mapped to the other three edges at the endpoint and the remote boundary fixed. All 11 declarations passed the allowed-axiom audit ([run 47692608214](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47692608214)).
+
+Together with the 31 recovered declarations, prompt 21 has integrated 53 named audited declarations so far. Neither result identifies the actual three-dimensional chart at the upper attaching seam, or proves the framed cancellation to B. The actual source-band chart, enlarged upper source, and specialized filled-collar coordinates remain under review; the C-to-D identification and uniform smooth marked-move soundness remain open.

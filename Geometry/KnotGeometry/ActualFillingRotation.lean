@@ -65,7 +65,10 @@ theorem patch_inverse_smooth (p : PartialHomeomorph X M) (L : A ≃L[ℝ] E)
       intro z hz
       have hpz := p.symm_mapsTo hz.1
       have hez : p.symm z∈e.source :=
-        ⟨hpz,by change p (p.symm z)∈a.source; rwa [p.right_inv hz.1]⟩
+        ⟨hpz,by
+          change p (p.symm z)∈a.source
+          rw [p.right_inv hz.1]
+          exact hz.2⟩
       have hh := e.map_source hez
       change a (p (p.symm z))∈e.target at hh
       rwa [p.right_inv hz.1] at hh)

@@ -31,13 +31,13 @@ jobs:
         run: |
           lake update
           set -euo pipefail
-          lake build KnotGeometry.CorrectedMeridionalSphere KnotGeometry.SmoothRadialInverse
-          lake env lean KnotGeometry/MeridionalInverseCoordinates.lean 2>&1 | tee "$RUNNER_TEMP/geometry-report.txt"
+          lake build KnotGeometry.MeridionalInverseCoordinates KnotGeometry.MeridionalSphereForward KnotGeometry.StandardSphereCoordinates
+          lake env lean KnotGeometry/MeridionalSphereInverse.lean 2>&1 | tee "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import sys, re
           report = open(sys.argv[1]).read()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for name in ("scale_norm", "direction_scaled", "recover_scaled", "left_recover", "right_recover", "left_second_ne", "right_first_ne", "right_ratio_inner", "seam_recover", "seam_nonzero", "left_patch_recover", "right_patch_recover", "seam_patch_recover", "seam_patch_nonzero"):
+          for name in ("direction_smoothAt", "left_inverse_smoothAt", "right_inverse_smoothAt", "seam_inverse_smoothAt", "val_inverse", "inverse_patch_smooth", "inverse_smooth", "forward_smooth", "standardMeridionalDiffeomorph", "standardIntegerFilling"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

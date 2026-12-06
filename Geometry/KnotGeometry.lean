@@ -64,3 +64,4 @@ import KnotGeometry.RedPunctureGrid
 import KnotGeometry.ActualSmoothPatches
 import KnotGeometry.PuncturedTubeCharacter
 import KnotGeometry.ActualFillingAtlas
+import KnotGeometry.SquarePhaseDegree

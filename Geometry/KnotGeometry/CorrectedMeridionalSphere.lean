@@ -14,6 +14,8 @@ open SmoothMeridianProfile SmoothRadialDisk ActualFillingCollar
 open TorusSeamAtlas (boundarySwap)
 open FramedUnknot
 
+local instance : Fact (Module.finrank ℝ ℂ = 1+1) := finrank_real_complex_fact'
+
 abbrev h : Angular := boundarySwap.toHomeomorph
 
 def torusCorrection : Torus ≃ₜ Torus := diskHomeo.prodCongr (Homeomorph.refl Circle)
@@ -38,7 +40,9 @@ theorem normalized_scale (s : ℝ) (p : ℂ × ℂ) (hs : 0<s) :
     normalizedVector (s • p)=normalizedVector p := by
   simp only [normalizedVector,radius_scale s p hs.le,smul_smul]
   congr 1
-  rw [mul_inv_rev₀,mul_assoc,inv_mul_cancel₀ hs.ne',mul_one]
+  by_cases hr : KnotGeometry.radius p=0
+  · simp [hr]
+  · field_simp [hs.ne',hr]
 
 theorem corrected_left (x : Torus) :
     (correctedSphere (left h x)).val=normalizedVector (x.1.val,x.2.val) := rfl

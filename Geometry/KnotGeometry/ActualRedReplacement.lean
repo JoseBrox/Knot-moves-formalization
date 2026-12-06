@@ -19,6 +19,7 @@ open RelativeFramingTransport RelativeExteriorConjugation
 open LocalizedSurgeryTwist CutMeridionalFilling SequentialGluing
 open BlackSourceTube RedExteriorIdentification SphericalRedTube PolygonCycle
 open GraphMeridian (BlackDomain)
+open BoundaryDegree FramingOrientation
 
 variable (N : Match) (D : Data N.R)
 
@@ -63,8 +64,7 @@ theorem newTubeMap_injective (l : ℤ) : Function.Injective (newTubeMap N D l) :
 
 theorem newTubeMap_image (l : ℤ) :
     newTubeMap N D l '' tubeInterior=newRemoved N D := by
-  rw [newTubeMap,newRemoved,movedSet_eq_image,Set.image_comp,Set.image_comp,normalization_interior]
-  rfl
+  rw [newTubeMap,newRemoved,movedSet_eq_image,Set.image_comp,Set.image_comp,normalization_interior] <;> rfl
 
 theorem newTubeMap_open (l : ℤ) : IsOpen (newTubeMap N D l '' tubeInterior) := by
   rw [newTubeMap_image]

@@ -130,6 +130,7 @@ theorem cutHomeo_left (hopen : IsOpen U) (hu : ∀ b,meridional b∉U) (x : Cut 
 theorem cutHomeo_right (hopen : IsOpen U) (hu : ∀ b,meridional b∉U) (x : Torus) :
     (cutHomeoBidisk U hU hopen hu (Quot.mk _ (.inr x))).val=rightEmbedding x := rfl
 
+include hU in
 theorem embeddedRemoved_open (hopen : IsOpen U) : IsOpen (embeddedRemoved U) := by
   let h := TorusSeamAtlas.boundarySwap.toHomeomorph
   let f : Inner → BidiskBoundary := meridionalBidisk ∘ leftInner h

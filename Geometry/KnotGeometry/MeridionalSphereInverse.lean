@@ -65,7 +65,9 @@ theorem right_inverse_smoothAt (p : ℂ × ℂ) (hp : p.1≠0)
   have hc : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => ‖x.1‖⁻¹ • x.2) p :=
     (hn.inv (norm_ne_zero_iff.mpr hp)).smul contDiff_snd.contDiffAt
   have he : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => unradial (‖x.1‖⁻¹ • x.2)) p :=
-    (unradial_smoothAt _ hr).comp p hc
+    by
+      have hu : ContDiffAt ℝ ∞ unradial (‖p.1‖⁻¹ • p.2) := unradial_smoothAt _ hr
+      exact hu.comp p hc
   have hd : ContMDiffAt 𝓘(ℝ,ℂ × ℂ) (𝓡 1) ∞ (fun x : ℂ × ℂ => direction x.1) p :=
     (direction_smoothAt p.1 hp).comp p contDiff_fst.contDiffAt.contMDiffAt
   exact he.contMDiffAt.prodMk hd
@@ -175,8 +177,10 @@ theorem inverse_smooth :
     inverseMap.continuous.continuousAt.eventually ((seamPatch h).open_source.mem_nhds hS)
   have hs := (patch_smooth (seamPatch h) linearS (chartS_mem h)).contMDiffAt
     ((seamPatch h).open_source.mem_nhds hS)
+  have hs' : ContinuousAt (fun z : Q h => (seamPatch h z).2) (inverseMap x) :=
+    continuous_snd.continuousAt.comp hs.continuousAt
   have hsc : ContinuousAt (fun y : StandardSphere => (seamPatch h (inverseMap y)).2) x :=
-    (continuous_snd.continuousAt.comp hs.continuousAt).comp inverseMap.continuous.continuousAt
+    hs'.comp (inverseMap.continuous.continuousAt : ContinuousAt inverseMap x)
   have ht : ∀ᶠ y in 𝓝 x, -(1/4:ℝ)<(seamPatch h (inverseMap y)).2 :=
     hsc.eventually (Ioi_mem_nhds (by change -(1/4:ℝ)<(seamPatch h q).2; rw [hz]; norm_num))
   filter_upwards [hn,ht] with y hy hy'

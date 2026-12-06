@@ -52,13 +52,15 @@ theorem cancelInTube_outer (x : Outer Q U) :
 
 section NoOtherCuts
 
-def emptyCutHomeo : Cut (∅ : Set X) ≃ₜ X where
-  toFun := Subtype.val
-  invFun := fun x => ⟨x,by simp⟩
-  left_inv := by intro x; rfl
-  right_inv := by intro x; rfl
-  continuous_toFun := continuous_subtype_val
-  continuous_invFun := continuous_id.subtype_mk _
+def emptyCutHomeo (Y : Type*) [TopologicalSpace Y] :
+    Cut (∅ : Set Y) ≃ₜ Y := by
+  refine ⟨⟨Subtype.val,fun y => ⟨y,Set.not_mem_empty y⟩,?_,?_⟩,
+    continuous_subtype_val,?_⟩
+  · intro y
+    exact Subtype.ext rfl
+  · intro y
+    rfl
+  · exact continuous_id.subtype_mk _
 
 def emptyExterior :
     Exterior (nestedTube Q (source A) (source_inside A)) ≃ₜ
@@ -79,7 +81,7 @@ def actualNestedFilling :
     (nestedTube Q (source A) (source_inside A)).surgeryAttach
     (sourceAttach Q (source A) (source_inside A) ∅ (fun _ => by simp))
     pieceInclusion (emptyExterior A Q) (emptyExterior_seam A Q)).trans
-    ((cancelInTube A Q ∅ (fun _ => by simp) isOpen_empty).trans emptyCutHomeo)
+    ((cancelInTube A Q ∅ (fun _ => by simp) isOpen_empty).trans (emptyCutHomeo X))
 
 def exteriorPoint (x : Exterior Q) :
     Exterior (nestedTube Q (source A) (source_inside A)) :=
@@ -92,10 +94,9 @@ theorem actualNestedFilling_exterior (x : Exterior Q) :
       outerMap Q (source A) (source_inside A) ∅ y := by
     apply Subtype.ext
     exact cutEq_val _ _
-  change emptyCutHomeo (cancelInTube A Q ∅ (fun _ => by simp) isOpen_empty
+  change emptyCutHomeo X (cancelInTube A Q ∅ (fun _ => by simp) isOpen_empty
     (Quot.mk _ (.inl (emptyExterior A Q (exteriorPoint A Q x)))))=x.val
-  rw [he,cancelInTube_outer]
-  rfl
+  rw [he,cancelInTube_outer] <;> rfl
 
 end NoOtherCuts
 end KnotGeometry.EmbeddedMeridianCancellation

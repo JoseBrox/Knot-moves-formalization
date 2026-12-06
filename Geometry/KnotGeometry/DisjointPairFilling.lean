@@ -67,12 +67,14 @@ def exterior : Exterior (pair L M hd) ≃ₜ CommonExterior L M :=
 theorem exterior_val (p : Exterior (pair L M hd)) :
     (exterior L M hd p).val=p.val := cutEq_val _ _
 
+include hd in
 theorem left_off (x : Torus) : L.tube () x∉M.removed := by
   intro hp
   obtain ⟨i,y,_,he⟩ := (mem_removed M _).mp hp
   cases i
   exact hd x y he.symm
 
+include hd in
 theorem right_off (y : Torus) : M.tube () y∉L.removed := by
   intro hp
   obtain ⟨i,x,_,he⟩ := (mem_removed L _).mp hp

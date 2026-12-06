@@ -734,3 +734,14 @@ The cyclic square perimeter chart and its radial disk extension are verified, pr
 ### Prompt 20 (technical resumption) — detour rectangle homeomorphism (verified)
 
 [DetourRectangle](https://github.com/JoseBrox/Knot-moves-formalization/blob/722adebc33bb03a93bdb00ac2a262d9ffe1a81ea/Geometry/KnotGeometry/DetourRectangle.lean) passed [audit 47658864385](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47658864385), job 146111533059, with 9 named declarations using only the allowed axioms. The band and attached meridian disk quotient is now proved homeomorphic to an ordinary rectangle, given a disk chart taking its right edge to the prescribed attaching arc. The lower attaching side becomes exactly the right side of the combined rectangle. The chart for the actual A longitude and the ambient closed-embedding theorem are under audit. No additional human prompt. Accepted prompt-20 total: 135.
+
+### Prompt 20 (technical resumption) — actual red relative isotopy and Hausdorff filling (verified)
+
+The following exact review revisions passed their restricted-axiom audits and are integrated. All 27 named declarations have the permitted axiom set, bringing the accepted prompt-20 total to 162.
+
+| Module | Declarations | Audit | Job |
+| --- | ---: | ---: | --- |
+| [RedRelativeIsotopy](https://github.com/JoseBrox/Knot-moves-formalization/blob/11874bffa7688791e4a836b4067e2c19f8c77d66/Geometry/KnotGeometry/RedRelativeIsotopy.lean) | 17 | [47657652026](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47657652026) | 146107680427 |
+| [ClosedSeam](https://github.com/JoseBrox/Knot-moves-formalization/blob/39e0407a0d6d962bb6e7bea72265ca674a8b1531/Geometry/KnotGeometry/ClosedSeam.lean) | 10 | [47658869941](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47658869941) | 146111551865 |
+
+`RedRelativeIsotopy` now constructs a jointly continuous ambient isotopy on the independently restored physical sphere comparing the complete actual red replacement with the plain checker twist on the actual source, fixing the restored filling torus and the complementary angular region. It is not yet a comparison to the independently transcribed D polygon or a diffeomorphism theorem. `ClosedSeam` proves that gluing compact Hausdorff spaces along injective continuous maps from a compact seam gives a Hausdorff quotient, proves this for an actual upper-component filling, and upgrades the detour surface to a genuine closed embedding when its physical band hypotheses hold. The common-radius actual A detour assembly has residual Lean errors corrected on its review branch; the actual seam-adapted longitude chart and local ambient neighbourhood remain separate. No additional human prompt.

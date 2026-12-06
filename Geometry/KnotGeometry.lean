@@ -118,3 +118,5 @@ import KnotGeometry.SquareBoundaryChart
 import KnotGeometry.RadialDiskChart
 import KnotGeometry.BlueBandAvoidance
 import KnotGeometry.DetourRectangle
+import KnotGeometry.RedRelativeIsotopy
+import KnotGeometry.ClosedSeam

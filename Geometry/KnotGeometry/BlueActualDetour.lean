@@ -160,6 +160,7 @@ theorem upper_exact (p : Rect) (t : Torus)
     rw [h]
     change blueSphere (D.Q.tube 0 t')=_
     rw [D.reference]
+    rfl
   have hi : Function.Injective (MiterTube.tube BlueParallelBand.frames D.ρ) := by
     have hh : D.Q.tube 0=MiterTube.tube BlueParallelBand.frames D.ρ :=
       funext (D.reference 0)
@@ -171,11 +172,24 @@ theorem upper_exact (p : Rect) (t : Torus)
   rw [← h,← band_upper]
   exact congrArg (physicalBand D) (Prod.ext hp rfl)
 
+theorem slice_continuous {A B C : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    [TopologicalSpace C] (F : A × B → C) (hF : Continuous F) (a : A) :
+    Continuous (fun b => F (a,b)) :=
+  hF.comp (continuous_const.prodMk continuous_id)
+
+theorem physicalBand_continuous : Continuous (physicalBand D) := by
+  have hb : Continuous (fun p : Rect => BlueParallelBand.band D.ρ p) :=
+    slice_continuous (fun x : ℝ × Rect => BlueParallelBand.band x.1 x.2)
+      BlueParallelBand.band_continuous_joint D.ρ
+  exact blueSphere_continuous.comp hb
+
 def detourBand : DetourDisk.Band (upper D) (longitude D) (-1) where
   map := physicalBand D
-  continuous_map := blueSphere_continuous.comp
-    (BlueParallelBand.band_continuous_joint.comp (continuous_const.prodMk continuous_id))
-  injective_map := blueSphere_injective.comp (BlueParallelBand.band_injective D.ρ)
+  continuous_map := physicalBand_continuous D
+  injective_map := by
+    intro p q h
+    apply BlueParallelBand.band_injective D.ρ
+    exact blueSphere_injective h
   tube_exact := upper_exact D
   upper := band_upper D
 
@@ -210,12 +224,14 @@ def retainedExterior (i : Components) (hi : i≠(.inr 0 : Components)) (t : Toru
     intro h
     obtain ⟨j,u,hu,he⟩ := (mem_removed _ _).mp h
     cases j
+    change (actual D).tube (.inr 0) u=(actual D).tube i t at he
     exact hi ((actual D).component_of_eq he).symm⟩
 
 theorem retained_closed_avoid (i : Components) (hi : i≠(.inr 0 : Components))
     (t u : Torus) :
     (upper D).tube () u≠(retainedExterior D i hi t).val := by
   intro h
+  change (actual D).tube (.inr 0) u=(actual D).tube i t at h
   exact hi ((actual D).component_of_eq h).symm
 
 def retainedClass (i : Components) (hi : i≠(.inr 0 : Components)) (t : Torus) :
@@ -244,6 +260,7 @@ theorem lower_core_value (w : Circle) :
     (actual D).tube (.inr 1) (zeroDisk,w)=
       blueSphere (polygonMap (BlueReferenceSystem.P 1)
         ((domainHomeo (BlueReferenceSystem.P 1).n).symm w)) := by
+  unfold actual
   rw [normalized_core]
   change blueSphere (D.Q.tube 1 (zeroDisk,w))=_
   rw [D.reference,MiterTube.tube_core]

@@ -264,13 +264,8 @@ theorem ideal_ne (i : Fin 3) (p : Perimeter) : ideal i p≠0 := by
   fin_cases i <;> simp [ideal] at h1 h2 <;> simp [h1,h2] at h
 
 def target (i : Fin 3) (p : Perimeter) : Circle := unitFactor (ideal i p) (ideal_ne i p)
-theorem target_continuous (i : Fin 3) : Continuous (target i) := by
-  apply continuous_unitFactor
-  · fin_cases i <;> simp [ideal] <;> fun_prop
-  · exact ideal_ne i
-
 theorem ideal0 (p : Perimeter) : ideal 0 p=(((quarter^2:Circle):ℂ)*conj (xy p.val)) := by
-  rw [Circle.coe_pow]
+  rw [pow_two,Circle.coe_mul]
   apply Complex.ext <;> simp [ideal,xy,quarter,circleOf,Complex.I_sq,Complex.mul_re,Complex.mul_im]
 theorem ideal1 (p : Perimeter) : ideal 1 p=quarter.val*xy p.val := by
   apply Complex.ext <;> simp [ideal,xy,quarter,circleOf,Complex.mul_re,Complex.mul_im]
@@ -285,25 +280,50 @@ theorem factor_conj (z : ℂ) (hz : z≠0) (hn : conj z≠0) :
   change conj z/(‖conj z‖:ℂ)=conj (z/(‖z‖:ℂ))
   rw [Complex.norm_conj,map_div,Complex.conj_ofReal]
 
+theorem factor_congr {z w : ℂ} (he : z=w) (hz : z≠0) (hw : w≠0) :
+    unitFactor z hz=unitFactor w hw := by
+  subst w
+  rfl
+
 theorem target0 (p : Perimeter) : target 0 p=quarter^2*(phase p)⁻¹ := by
-  unfold target
-  rw [ideal0,factor_mul,factor_conj]
-  rfl
+  have hn : conj (xy p.val)≠0 := by
+    intro he
+    exact xy_ne p (by simpa using congrArg conj he)
+  calc
+    _ = unitFactor (((quarter^2:Circle):ℂ)*conj (xy p.val))
+        (mul_ne_zero (Circle.coe_ne_zero _) hn) := factor_congr (ideal0 p) _ _
+    _ = quarter^2*unitFactor (conj (xy p.val)) hn := factor_mul _ _ _
+    _ = _ := by rw [factor_conj _ (xy_ne p) hn] <;> rfl
+
 theorem target1 (p : Perimeter) : target 1 p=quarter*phase p := by
-  unfold target
-  rw [ideal1,factor_mul]
-  rfl
+  calc
+    _ = unitFactor (quarter.val*xy p.val)
+        (mul_ne_zero (Circle.coe_ne_zero _) (xy_ne p)) := factor_congr (ideal1 p) _ _
+    _ = _ := factor_mul _ _ _
+
 theorem target2 (p : Perimeter) : target 2 p=quarter⁻¹*phase p := by
-  unfold target
-  rw [ideal2,factor_mul]
-  rfl
+  calc
+    _ = unitFactor (((quarter⁻¹:Circle):ℂ)*xy p.val)
+        (mul_ne_zero (Circle.coe_ne_zero _) (xy_ne p)) := factor_congr (ideal2 p) _ _
+    _ = _ := factor_mul _ _ _
+
+theorem target_continuous (i : Fin 3) : Continuous (target i) := by
+  fin_cases i
+  · rw [show target 0=(fun p => quarter^2*(phase p)⁻¹) from funext target0]
+    exact continuous_const.mul phase_continuous.inv
+  · rw [show target 1=(fun p => quarter*phase p) from funext target1]
+    exact continuous_const.mul phase_continuous
+  · rw [show target 2=(fun p => quarter⁻¹*phase p) from funext target2]
+    exact continuous_const.mul phase_continuous
 
 theorem target_degree (i : Fin 3) :
     changeAngle (target i) (target_continuous i)=
       (if i=0 then (-1:ℝ) else 1)*(2*Real.pi) := by
   fin_cases i
   · have he : target 0=(fun p => quarter^2*(phase p)⁻¹) := funext target0
-    rw [he,changeAngle_const_mul _ phase_continuous.inv]
+    rw [he]
+    have h := changeAngle_const_mul (fun p => (phase p)⁻¹) phase_continuous.inv (quarter^2)
+    rw [h]
     have hh := changeAngle_pow phase phase_continuous (-1)
     simp only [zpow_neg_one,Int.cast_neg,Int.cast_one,square_degree] at hh
     simpa using hh

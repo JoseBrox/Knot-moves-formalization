@@ -203,7 +203,9 @@ theorem normal_im2 (p : R2) (hy : p.2=110) (hx : |p.1-220/3|≤1/10) :
   rw [he] at h
   change normal 2 p=(tau 2 s,0,-s) at h
   rw [h]
-  rfl
+  change -s= _
+  unfold s
+  ring
 
 def cell (i : Fin 3) : RectangleShrink.Cell where
   xl := xCut i.val
@@ -271,7 +273,10 @@ theorem localTube_continuous (ρ : ℝ) (hρ : 0<ρ) (i : Fin 3) :
   have hd : Continuous (localDisk ρ hρ i) := by
     apply Continuous.subtype_mk
     change Continuous (fun p : Local ρ i => (⟨(normal i p.val).2.1/ρ,(normal i p.val).2.2/ρ⟩:ℂ))
-    fun_prop
+    convert (Complex.continuous_ofReal.comp (hn.snd.fst.div_const ρ)).add
+      ((Complex.continuous_ofReal.comp (hn.snd.snd.div_const ρ)).mul continuous_const) using 1
+    funext p
+    apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im]
   have hs : Continuous (fun t : Time => sample (edge i) t) :=
     continuous_quot_mk.comp (continuous_const.prodMk continuous_id)
   exact hd.prodMk ((domainHomeo P.n).continuous.comp (hs.comp ht))

@@ -61,7 +61,7 @@ theorem disk_lower (v : Time) :
     apply (coordinates D).injective
     rw [Homeomorph.apply_symm_apply]
     exact (BlueMeridianChart.rectangle_lower D.ρ v).symm
-  unfold disk Function.comp_def
+  change detour D ((coordinates D).symm (oneTime,v))=_
   rw [he]
   change DetourDisk.outsideClass (upper D) (longitude D) (-1) (detourBand D) (oneTime,v)=_
   apply congrArg (fun x : Exterior (upper D) =>

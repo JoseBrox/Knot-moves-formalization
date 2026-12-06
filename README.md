@@ -14,7 +14,7 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 20, technical resumption):** 112 further audited declarations: intrinsic A framing, actual upper preferred-parallel band, detour quotient, square/radial meridian charts, relative disk isotopy, and all-integer smooth braid insertion. The actual framed slide and complete panel comparisons remain open.
+**Latest checkpoint (prompt 20, technical resumption):** 126 further audited declarations: intrinsic A framing, actual upper preferred-parallel band with exact closed-tube avoidance, detour quotient and meridian charts, relative disk isotopy, and all-integer smooth braid insertion. The actual framed slide and complete panel comparisons remain open.
 
 **Previous checkpoint (prompt 19):** 40 further audited declarations: supported integer framing correction, actual simultaneous A source tubes, and a general intrinsic meridian test for flat horizontal reference sections. Figure 2 is not complete.
 
@@ -633,3 +633,7 @@ The preceding full main audit [47654324806](https://github.com/JoseBrox/Knot-mov
 | [RadialDiskChart](https://github.com/JoseBrox/Knot-moves-formalization/blob/311d56cfa627517367fcf72ab65507d3c3777025/Geometry/KnotGeometry/RadialDiskChart.lean) | 10 | [47654198694](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47654198694) | 146096769959 |
 
 The cyclic square perimeter chart and its radial disk extension are verified, preserving an arbitrary specified boundary chart on the right edge. These are geometric parametrizations; the actual preferred longitude must still be matched to the right edge and the resulting detour surface given a relative ambient neighborhood. The avoidance, arc-stretch and red relative comparison audits exposed residual proof/elaboration errors. Technical resumption does not increment the prompt count. Accepted prompt-20 total: 112.
+
+### Prompt 20 (technical resumption) — actual closed-tube avoidance (verified)
+
+[BlueBandAvoidance](https://github.com/JoseBrox/Knot-moves-formalization/blob/ebe830a4ce129f2f100b087ad9c170daa5ad9c32/Geometry/KnotGeometry/BlueBandAvoidance.lean) passed [audit 47657647308](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47657647308), job 146107665492, with 14 named declarations using only the allowed axioms. The exact audited module gives a common small-radius bound excluding all nonattaching upper and lower edges and the full red tube, and identifies the precise intersection with the entire closed upper tube. The physical band can be accommodated with the retained link in the exterior cap of the closed blue tube. The lower core meets the band precisely along its intended attaching interval; the entire lower tube is not claimed disjoint. The common-radius intrinsic assembly and closed embedded detour are still separate review obligations. No additional human prompt. Accepted prompt-20 total: 126.

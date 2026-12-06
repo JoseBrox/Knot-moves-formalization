@@ -76,3 +76,4 @@ import KnotGeometry.RedCellDegree
 import KnotGeometry.IntrinsicLongitude
 import KnotGeometry.ActualReciprocalDegree
 import KnotGeometry.IntrinsicFraming
+import KnotGeometry.SmoothMeridianProfile

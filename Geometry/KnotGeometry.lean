@@ -74,3 +74,4 @@ import KnotGeometry.RedPerimeterDegree
 import KnotGeometry.CutMeridionalFilling
 import KnotGeometry.RedCellDegree
 import KnotGeometry.IntrinsicLongitude
+import KnotGeometry.ActualReciprocalDegree

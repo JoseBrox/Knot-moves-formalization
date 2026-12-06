@@ -14,9 +14,11 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 16):** 19 additional audited declarations accepted, including actual red-cell circulation and intrinsic longitude uniqueness. Figure 2 is not complete.
+**Latest checkpoint (prompt 16):** 22 additional audited declarations accepted, including actual reciprocal degree and the −1 transported black boundary character. Figure 2 is not complete.
 
 **Prompt 16 — recovered geometric audits.** `RedCellDegree` ([audit 47591877427](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47591877427)) proves the three actual cell circulations and outer circulation +2π on the actual red graph disk; `IntrinsicLongitude` ([audit 47591882618](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47591882618)) proves uniqueness of the normalized longitude using restoration and lifting on the sphere. All 19 named declarations passed, with only the permitted axioms. The exact audited modules are integrated; the reciprocal core assembly and actual red replacement still await their repaired audits. No completion gate has been relaxed.
+
+**Prompt 16 — actual reciprocal degree and framing change.** [`ActualReciprocalDegree.lean`](https://github.com/JoseBrox/Knot-moves-formalization/blob/ed187d340c7b0b738dc08cd2592bc29e78c0b4f0/Geometry/KnotGeometry/ActualReciprocalDegree.lean) passed all three named declarations in [audit 47593978491](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47593978491), job 145906581304. The actual red core character has exponent +1 with a continuous real correction; the normalized orientation makes the two reciprocal inputs −1. The source black tube can be normalized and its actual supported checker filling transports a meridian-normalized character of longitudinal exponent −1. This discharges the reciprocal degree input without assuming linking symmetry, but the complete source-to-target pair quotient comparison and intrinsic framing of the whole original and target sphere exteriors are separate review candidates.
 
 ## At a glance — what is formalized?
 

@@ -95,7 +95,10 @@ theorem correction_invariant (F G : Perimeter → Circle)
       _ = phaseChange (fun t => G (p t)*unitExp (a (p t)))
           ((hG.comp hp).mul (unitExp_continuous.comp (ha.comp hp))) :=
         phaseChange_congr _ _ (fun t => he (p t))
-      _ = _ := by rw [phaseChange_mul,phaseChange_exp (a ∘ p) (ha.comp hp)]
+      _ = _ := by
+        rw [phaseChange_mul]
+        have h := phaseChange_exp (fun t => a (p t)) (ha.comp hp)
+        rw [h]
   change phaseChange (F ∘ bottom) _+phaseChange (F ∘ right) _-
     phaseChange (F ∘ top) _-phaseChange (F ∘ left) _ =
     phaseChange (G ∘ bottom) _+phaseChange (G ∘ right) _-
@@ -110,10 +113,11 @@ theorem changeAngle_pow (F : Perimeter → Circle) (hF : Continuous F) (k : ℤ)
     phaseChange (fun t => F (top t)^k) _-phaseChange (fun t => F (left t)^k) _ =
     (k:ℝ)*(phaseChange (F ∘ bottom) _+phaseChange (F ∘ right) _-
       phaseChange (F ∘ top) _-phaseChange (F ∘ left) _)
-  rw [phaseChange_zpow (F ∘ bottom) (hF.comp bottom_continuous) k,
-      phaseChange_zpow (F ∘ right) (hF.comp right_continuous) k,
-      phaseChange_zpow (F ∘ top) (hF.comp top_continuous) k,
-      phaseChange_zpow (F ∘ left) (hF.comp left_continuous) k]
+  have hb := phaseChange_zpow (fun t => F (bottom t)) (hF.comp bottom_continuous) k
+  have hr := phaseChange_zpow (fun t => F (right t)) (hF.comp right_continuous) k
+  have ht := phaseChange_zpow (fun t => F (top t)) (hF.comp top_continuous) k
+  have hl := phaseChange_zpow (fun t => F (left t)) (hF.comp left_continuous) k
+  rw [hb,hr,ht,hl]
   ring
 
 theorem changeAngle_const_mul (F : Perimeter → Circle) (hF : Continuous F) (w : Circle) :
@@ -124,8 +128,10 @@ theorem changeAngle_const_mul (F : Perimeter → Circle) (hF : Continuous F) (w 
 
 def xy (p : XY) : ℂ := ⟨p.1,p.2⟩
 theorem xy_continuous : Continuous xy := by
-  unfold xy
-  fun_prop
+  convert (Complex.continuous_ofReal.comp continuous_fst).add
+    ((Complex.continuous_ofReal.comp continuous_snd).mul continuous_const) using 1
+  funext p
+  apply Complex.ext <;> simp [xy,Complex.mul_re,Complex.mul_im]
 
 theorem xy_ne (p : Perimeter) : xy p.val≠0 := by
   intro he
@@ -165,9 +171,10 @@ theorem reverse_linear (t : Interval) : linear (reverse t)= -linear t := by
 theorem phaseChange_reverse (f : Interval → Circle) (hf : Continuous f) :
     phaseChange (f ∘ reverse) (hf.comp reverse_continuous)= -phaseChange f hf := by
   obtain ⟨a,ha,he⟩ := path_lift f hf
-  rw [phaseChange_eq _ _ (a ∘ reverse) (ha.comp reverse_continuous) (fun t => he (reverse t)),
-    phaseChange_eq _ _ a ha he]
-  change a (reverse hi)-a (reverse lo)= -(a hi-a lo)
+  have h₁ : phaseChange (f ∘ reverse) (hf.comp reverse_continuous) =
+      a (reverse hi)-a (reverse lo) :=
+    phaseChange_eq (f ∘ reverse) _ (a ∘ reverse) (ha.comp reverse_continuous) (fun t => he (reverse t))
+  rw [h₁,phaseChange_eq f hf a ha he]
   rw [reverse_hi,reverse_lo]
   ring
 
@@ -196,15 +203,19 @@ theorem right_end : phase (right hi)=quarter*phase (right lo) := by
   have he : xy (right hi).val=quarter.val*xy (right lo).val := by
     apply Complex.ext <;> norm_num [xy,right,quarter,circleOf,linear_hi,linear_lo,Complex.mul_re,Complex.mul_im]
   unfold phase
+  apply Subtype.ext
+  change _ / (‖_‖ : ℂ) = _
   rw [he]
-  exact factor_mul _ _ _
+  exact congrArg Subtype.val (factor_mul _ _ _)
 
 theorem right_change :
     phaseChange (phase ∘ right) (phase_continuous.comp right_continuous)=Real.pi/2 := by
   let a (t : Interval) := Complex.arg (phase (right t)).val
   have ha : Continuous a := right_arg_continuous
   have hcov (t : Interval) : unitExp (a t)=phase (right t) := Circle.exp_arg _
-  rw [phaseChange_eq _ _ a ha hcov]
+  have hh : phaseChange (phase ∘ right) (phase_continuous.comp right_continuous)=a hi-a lo :=
+    phaseChange_eq (phase ∘ right) _ a ha hcov
+  rw [hh]
   have hq : unitExp (Real.pi/2)=quarter := by
     have he := Circle.exp_arg quarter
     change Circle.exp (Complex.arg Complex.I)=quarter at he
@@ -234,25 +245,31 @@ theorem bottom_phase (t : Interval) :
     rw [Circle.coe_inv_eq_conj]
     apply Complex.ext <;> simp [xy,bottom,right,quarter,circleOf,Complex.mul_re,Complex.mul_im]
   unfold phase
+  apply Subtype.ext
+  change _ / (‖_‖ : ℂ) = _
   rw [he]
-  exact factor_mul _ _ _
+  exact congrArg Subtype.val (factor_mul _ _ _)
 
 theorem top_phase (t : Interval) :
     phase (top t)=quarter*phase (right (reverse t)) := by
   have he : xy (top t).val=quarter.val*xy (right (reverse t)).val := by
     apply Complex.ext <;> simp [xy,top,right,quarter,circleOf,reverse_linear,Complex.mul_re,Complex.mul_im]
   unfold phase
+  apply Subtype.ext
+  change _ / (‖_‖ : ℂ) = _
   rw [he]
-  exact factor_mul _ _ _
+  exact congrArg Subtype.val (factor_mul _ _ _)
 
 theorem left_phase (t : Interval) :
     phase (left t)=quarter^2*phase (right (reverse t)) := by
   have he : xy (left t).val=((quarter^2:Circle):ℂ)*xy (right (reverse t)).val := by
-    rw [Circle.coe_pow]
+    rw [pow_two,Circle.coe_mul]
     apply Complex.ext <;> simp [xy,left,right,quarter,circleOf,reverse_linear,Complex.I_sq,Complex.mul_re,Complex.mul_im]
   unfold phase
+  apply Subtype.ext
+  change _ / (‖_‖ : ℂ) = _
   rw [he]
-  exact factor_mul _ _ _
+  exact congrArg Subtype.val (factor_mul _ _ _)
 
 /-- The actual counterclockwise square perimeter has one positive turn. -/
 theorem square_degree : changeAngle phase phase_continuous=2*Real.pi := by

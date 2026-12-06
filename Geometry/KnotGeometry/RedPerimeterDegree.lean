@@ -49,7 +49,7 @@ theorem round_outer (p : Perimeter) :
   apply Prod.ext
   · have hs : squareRadius (xy p.val)=1 := (square_mem p.val).mp p.property
     change (squareRadius (xy p.val)/‖xy p.val‖) • xy p.val = xy p.val/(‖xy p.val‖:ℂ)
-    rw [hs,Complex.real_smul,Complex.ofReal_div,Complex.ofReal_one,div_eq_mul_inv,one_mul,mul_comm]
+    rw [hs,Complex.real_smul,Complex.ofReal_div,Complex.ofReal_one,one_div,mul_comm,div_eq_mul_inv]
   · rfl
 
 theorem round_stereo (w : Circle) : (sphereEmbed (w.val,0)).val=(w.val,0) := by

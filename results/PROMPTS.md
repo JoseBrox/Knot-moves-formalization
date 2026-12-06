@@ -32,3 +32,5 @@ The technical resumption of the interrupted seventh answer was also excluded. Pr
 The technical resumption of the interrupted ninth answer is also excluded; both cumulative counts remain nine.
 
 The technical resumption of the interrupted eleventh answer is likewise excluded; both cumulative counts remain eleven.
+
+The technical resumption of the interrupted sixteenth answer is excluded; both cumulative counts remain sixteen.

@@ -83,3 +83,5 @@ import KnotGeometry.SmoothRadialDisk
 import KnotGeometry.SmoothRadialInverse
 import KnotGeometry.StandardSphereCoordinates
 import KnotGeometry.CorrectedMeridionalSphere
+import KnotGeometry.ActualRedReplacement
+import KnotGeometry.ActualRedBlowdown

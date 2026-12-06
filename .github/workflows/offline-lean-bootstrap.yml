@@ -1,0 +1,778 @@
+name: Offline Lean bootstrap
+on:
+  push:
+    branches: [infra/offline-lean-bootstrap]
+    paths: ['.github/workflows/offline-lean-bootstrap.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  toolchain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare official Lean distribution
+        run: |
+          set -euo pipefail
+          mkdir -p .offline-export
+          test "$(cat Geometry/lean-toolchain)" = leanprover/lean4:v4.19.0
+          curl --fail --location --retry 3 --silent --show-error https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" --version
+          (cd "$RUNNER_TEMP"; sha256sum lean.tar.zst) > .offline-export/lean.sha256
+          split -b 64M -d -a 3 "$RUNNER_TEMP/lean.tar.zst" .offline-export/lean.part
+          test ! -f .offline-export/lean.part006
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-checksum
+          path: .offline-export/lean.sha256
+          include-hidden-files: true
+          retention-days: 7
+      - name: Export lean part 000
+        if: ${{ hashFiles('.offline-export/lean.part000') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lean-000
+          path: .offline-export/lean.part000
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export lean part 001
+        if: ${{ hashFiles('.offline-export/lean.part001') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lean-001
+          path: .offline-export/lean.part001
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export lean part 002
+        if: ${{ hashFiles('.offline-export/lean.part002') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lean-002
+          path: .offline-export/lean.part002
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export lean part 003
+        if: ${{ hashFiles('.offline-export/lean.part003') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lean-003
+          path: .offline-export/lean.part003
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export lean part 004
+        if: ${{ hashFiles('.offline-export/lean.part004') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lean-004
+          path: .offline-export/lean.part004
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export lean part 005
+        if: ${{ hashFiles('.offline-export/lean.part005') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lean-005
+          path: .offline-export/lean.part005
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+  geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+      - name: Obtain exact dependencies and smoke test
+        working-directory: Geometry
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake build DiagramCore
+          printf 'import Mathlib.Data.Real.Basic\nexample : (1 : ℝ) + 1 = 2 := by norm_num\n' > "$RUNNER_TEMP/Smoke.lean"
+          lake env lean "$RUNNER_TEMP/Smoke.lean"
+      - name: Prepare compressed relocatable dependency snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p .offline-export
+          git rev-parse HEAD > .offline-export/project.commit
+          git archive --format=tar HEAD | zstd -3 -T0 -o "$RUNNER_TEMP/project.tar.zst"
+          tar --zstd -cf "$RUNNER_TEMP/geometry.tar.zst" Geometry/lake-manifest.json Geometry/.lake
+          (cd "$RUNNER_TEMP"; sha256sum geometry.tar.zst project.tar.zst) > .offline-export/geometry.sha256
+          split -b 64M -d -a 3 "$RUNNER_TEMP/geometry.tar.zst" .offline-export/geometry.part
+          test ! -f .offline-export/geometry.part064
+          cp "$RUNNER_TEMP/project.tar.zst" .offline-export/project.tar.zst
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: geometry-metadata
+          path: |
+            .offline-export/geometry.sha256
+            .offline-export/project.tar.zst
+            .offline-export/project.commit
+          include-hidden-files: true
+          retention-days: 7
+      - name: Export geometry part 000
+        if: ${{ hashFiles('.offline-export/geometry.part000') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-000
+          path: .offline-export/geometry.part000
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 001
+        if: ${{ hashFiles('.offline-export/geometry.part001') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-001
+          path: .offline-export/geometry.part001
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 002
+        if: ${{ hashFiles('.offline-export/geometry.part002') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-002
+          path: .offline-export/geometry.part002
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 003
+        if: ${{ hashFiles('.offline-export/geometry.part003') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-003
+          path: .offline-export/geometry.part003
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 004
+        if: ${{ hashFiles('.offline-export/geometry.part004') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-004
+          path: .offline-export/geometry.part004
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 005
+        if: ${{ hashFiles('.offline-export/geometry.part005') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-005
+          path: .offline-export/geometry.part005
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 006
+        if: ${{ hashFiles('.offline-export/geometry.part006') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-006
+          path: .offline-export/geometry.part006
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 007
+        if: ${{ hashFiles('.offline-export/geometry.part007') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-007
+          path: .offline-export/geometry.part007
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 008
+        if: ${{ hashFiles('.offline-export/geometry.part008') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-008
+          path: .offline-export/geometry.part008
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 009
+        if: ${{ hashFiles('.offline-export/geometry.part009') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-009
+          path: .offline-export/geometry.part009
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 010
+        if: ${{ hashFiles('.offline-export/geometry.part010') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-010
+          path: .offline-export/geometry.part010
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 011
+        if: ${{ hashFiles('.offline-export/geometry.part011') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-011
+          path: .offline-export/geometry.part011
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 012
+        if: ${{ hashFiles('.offline-export/geometry.part012') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-012
+          path: .offline-export/geometry.part012
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 013
+        if: ${{ hashFiles('.offline-export/geometry.part013') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-013
+          path: .offline-export/geometry.part013
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 014
+        if: ${{ hashFiles('.offline-export/geometry.part014') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-014
+          path: .offline-export/geometry.part014
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 015
+        if: ${{ hashFiles('.offline-export/geometry.part015') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-015
+          path: .offline-export/geometry.part015
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 016
+        if: ${{ hashFiles('.offline-export/geometry.part016') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-016
+          path: .offline-export/geometry.part016
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 017
+        if: ${{ hashFiles('.offline-export/geometry.part017') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-017
+          path: .offline-export/geometry.part017
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 018
+        if: ${{ hashFiles('.offline-export/geometry.part018') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-018
+          path: .offline-export/geometry.part018
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 019
+        if: ${{ hashFiles('.offline-export/geometry.part019') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-019
+          path: .offline-export/geometry.part019
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 020
+        if: ${{ hashFiles('.offline-export/geometry.part020') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-020
+          path: .offline-export/geometry.part020
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 021
+        if: ${{ hashFiles('.offline-export/geometry.part021') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-021
+          path: .offline-export/geometry.part021
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 022
+        if: ${{ hashFiles('.offline-export/geometry.part022') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-022
+          path: .offline-export/geometry.part022
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 023
+        if: ${{ hashFiles('.offline-export/geometry.part023') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-023
+          path: .offline-export/geometry.part023
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 024
+        if: ${{ hashFiles('.offline-export/geometry.part024') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-024
+          path: .offline-export/geometry.part024
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 025
+        if: ${{ hashFiles('.offline-export/geometry.part025') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-025
+          path: .offline-export/geometry.part025
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 026
+        if: ${{ hashFiles('.offline-export/geometry.part026') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-026
+          path: .offline-export/geometry.part026
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 027
+        if: ${{ hashFiles('.offline-export/geometry.part027') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-027
+          path: .offline-export/geometry.part027
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 028
+        if: ${{ hashFiles('.offline-export/geometry.part028') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-028
+          path: .offline-export/geometry.part028
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 029
+        if: ${{ hashFiles('.offline-export/geometry.part029') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-029
+          path: .offline-export/geometry.part029
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 030
+        if: ${{ hashFiles('.offline-export/geometry.part030') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-030
+          path: .offline-export/geometry.part030
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 031
+        if: ${{ hashFiles('.offline-export/geometry.part031') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-031
+          path: .offline-export/geometry.part031
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 032
+        if: ${{ hashFiles('.offline-export/geometry.part032') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-032
+          path: .offline-export/geometry.part032
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 033
+        if: ${{ hashFiles('.offline-export/geometry.part033') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-033
+          path: .offline-export/geometry.part033
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 034
+        if: ${{ hashFiles('.offline-export/geometry.part034') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-034
+          path: .offline-export/geometry.part034
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 035
+        if: ${{ hashFiles('.offline-export/geometry.part035') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-035
+          path: .offline-export/geometry.part035
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 036
+        if: ${{ hashFiles('.offline-export/geometry.part036') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-036
+          path: .offline-export/geometry.part036
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 037
+        if: ${{ hashFiles('.offline-export/geometry.part037') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-037
+          path: .offline-export/geometry.part037
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 038
+        if: ${{ hashFiles('.offline-export/geometry.part038') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-038
+          path: .offline-export/geometry.part038
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 039
+        if: ${{ hashFiles('.offline-export/geometry.part039') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-039
+          path: .offline-export/geometry.part039
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 040
+        if: ${{ hashFiles('.offline-export/geometry.part040') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-040
+          path: .offline-export/geometry.part040
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 041
+        if: ${{ hashFiles('.offline-export/geometry.part041') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-041
+          path: .offline-export/geometry.part041
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 042
+        if: ${{ hashFiles('.offline-export/geometry.part042') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-042
+          path: .offline-export/geometry.part042
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 043
+        if: ${{ hashFiles('.offline-export/geometry.part043') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-043
+          path: .offline-export/geometry.part043
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 044
+        if: ${{ hashFiles('.offline-export/geometry.part044') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-044
+          path: .offline-export/geometry.part044
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 045
+        if: ${{ hashFiles('.offline-export/geometry.part045') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-045
+          path: .offline-export/geometry.part045
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 046
+        if: ${{ hashFiles('.offline-export/geometry.part046') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-046
+          path: .offline-export/geometry.part046
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 047
+        if: ${{ hashFiles('.offline-export/geometry.part047') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-047
+          path: .offline-export/geometry.part047
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 048
+        if: ${{ hashFiles('.offline-export/geometry.part048') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-048
+          path: .offline-export/geometry.part048
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 049
+        if: ${{ hashFiles('.offline-export/geometry.part049') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-049
+          path: .offline-export/geometry.part049
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 050
+        if: ${{ hashFiles('.offline-export/geometry.part050') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-050
+          path: .offline-export/geometry.part050
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 051
+        if: ${{ hashFiles('.offline-export/geometry.part051') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-051
+          path: .offline-export/geometry.part051
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 052
+        if: ${{ hashFiles('.offline-export/geometry.part052') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-052
+          path: .offline-export/geometry.part052
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 053
+        if: ${{ hashFiles('.offline-export/geometry.part053') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-053
+          path: .offline-export/geometry.part053
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 054
+        if: ${{ hashFiles('.offline-export/geometry.part054') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-054
+          path: .offline-export/geometry.part054
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 055
+        if: ${{ hashFiles('.offline-export/geometry.part055') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-055
+          path: .offline-export/geometry.part055
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 056
+        if: ${{ hashFiles('.offline-export/geometry.part056') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-056
+          path: .offline-export/geometry.part056
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 057
+        if: ${{ hashFiles('.offline-export/geometry.part057') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-057
+          path: .offline-export/geometry.part057
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 058
+        if: ${{ hashFiles('.offline-export/geometry.part058') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-058
+          path: .offline-export/geometry.part058
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 059
+        if: ${{ hashFiles('.offline-export/geometry.part059') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-059
+          path: .offline-export/geometry.part059
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 060
+        if: ${{ hashFiles('.offline-export/geometry.part060') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-060
+          path: .offline-export/geometry.part060
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 061
+        if: ${{ hashFiles('.offline-export/geometry.part061') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-061
+          path: .offline-export/geometry.part061
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 062
+        if: ${{ hashFiles('.offline-export/geometry.part062') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-062
+          path: .offline-export/geometry.part062
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export geometry part 063
+        if: ${{ hashFiles('.offline-export/geometry.part063') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geometry-063
+          path: .offline-export/geometry.part063
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error

@@ -81,3 +81,4 @@ import KnotGeometry.SourceBlackCoefficient
 import KnotGeometry.ActualRedPair
 import KnotGeometry.SmoothRadialDisk
 import KnotGeometry.SmoothRadialInverse
+import KnotGeometry.StandardSphereCoordinates

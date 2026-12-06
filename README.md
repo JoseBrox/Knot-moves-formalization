@@ -14,7 +14,7 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 22):** 44 named declarations integrated, proving actual filled-collar coordinates, staged framed tube transport and the actual exterior band neighborhood. Full seam neighborhood, A/B cancellation, red output comparison and uniform smooth soundness remain open. See [active handoff](docs/HANDOFF.md).
+**Latest checkpoint (prompt 22):** 44 named declarations integrated, proving actual filled-collar coordinates, staged framed tube transport and the actual exterior band neighborhood. Seven exact review candidates develop the two-stage detour through overlapping actual neighborhoods. Their audits are not yet accepted. Actual framed slide and A/B cancellation, red output comparison and uniform smooth soundness remain open. See [active handoff](docs/HANDOFF.md).
 
 **Previous checkpoint (prompt 21):** 61 named audited declarations integrated, including the actual detour-arc motion, sequential filling with retained tubes, explicit supported ambient detour model, enlarged filler collar and actual doubled upper source tube. Four exact review candidates address the physical band and seam coordinates, actual filled-collar specialization and source-specific framed transport. The full ambient slide/cancellation, red D comparison and uniform smooth soundness remain open. See the [active handoff](docs/HANDOFF.md) and [status ledger](results/STATUS.md#prompt-21--checkpoint).
 

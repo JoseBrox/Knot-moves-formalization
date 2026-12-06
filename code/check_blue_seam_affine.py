@@ -28,3 +28,12 @@ assert s.simplify(H.subs(L, 0) - (v - s.Rational(1, 2)) / 10) == 0
 assert s.simplify(((4 - q / 120) * t - 2 + q / 120).subs(q, rho) - (v - s.Rational(1, 2)) / 10) == 0
 assert s.simplify((4 - q / 120) * t - 2 + q / 120 - ((v - s.Rational(1, 2)) / 10 + (q - rho) * (1 - t) / 120)) == 0
 print("Exact interpolation determinant, adjugate inverse, both endpoint charts, upper seam and height deviation identities verified.")
+
+# Central radialized band and seam-normal geometry (prompt 22).
+h = (v - s.Rational(1, 2)) / 10
+assert s.simplify(X.subs(w, 0) - (L * (20 + 20 * t) + (1 - L) * 30)) == 0
+assert s.simplify(H.subs(w, 0) - (h + L * (q - rho) * (1 - t) / 120)) == 0
+assert s.Rational(1, 20) + s.Rational(2, 120) == s.Rational(1, 15) < s.Rational(1, 10)
+z = (-q + s.I * q * w) / (2 * rho)
+assert s.simplify(s.expand_complex(z * s.conjugate(z)) - q*q*(1+w*w)/(4*rho*rho)) == 0
+print(s.__version__, "radialized central band and normal-sector identities verified exactly")

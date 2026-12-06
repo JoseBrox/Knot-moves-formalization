@@ -14,10 +14,12 @@ noncomputable section
 namespace KnotGeometry.RedCheckerOpenChart
 open Set PolygonCycle FramedTubes
 open SourceCheckerMatch RedCheckerChartIsotopy
-open PhysicalRedReplacement SphericalRedTube
+open PhysicalRedReplacement SphericalRedTube SolidTorusExtension RedExteriorIdentification
 open CheckerExteriorTwist
 open scoped Topology
 set_option maxHeartbeats 6000000
+
+local instance : Fact (0<(4:ℝ)) := ⟨by norm_num⟩
 
 abbrev Interval := ↥(Ioo (0:ℝ) 4)
 abbrev InnerDisk := ↥{z : ℂ | ‖z‖<1}
@@ -27,9 +29,12 @@ def angle (s : Interval) : Circle := meridianParam (s.val:AddCircle (4:ℝ))
 theorem angle_injective : Function.Injective angle := by
   intro s t h
   apply Subtype.ext
-  exact (AddCircle.coe_eq_coe_iff_of_mem_Ico
-    (Ioo_subset_Ico_self s.property) (Ioo_subset_Ico_self t.property)).mp
-      (meridianParam.injective h)
+  have hs : s.val∈Ico (0:ℝ) (0+4) := by
+    simpa using (Ioo_subset_Ico_self s.property)
+  have ht : t.val∈Ico (0:ℝ) (0+4) := by
+    simpa using (Ioo_subset_Ico_self t.property)
+  exact (AddCircle.coe_eq_coe_iff_of_mem_Ico hs ht).mp
+    (meridianParam.injective h)
 
 theorem angle_continuous : Continuous angle :=
   (meridianParam.continuous.comp (AddCircle.continuous_mk' (4:ℝ))).comp
@@ -60,8 +65,11 @@ theorem diskMap_open : IsOpenMap diskMap := by
 def torusMap (p : InnerDisk × Interval) : Torus :=
   (diskMap p.1,angle p.2)
 
+theorem diskMap_continuous : Continuous diskMap :=
+  continuous_subtype_val.subtype_mk _
+
 theorem torusMap_continuous : Continuous torusMap :=
-  (continuous_subtype_val.subtype_mk _ |>.comp continuous_fst).prodMk
+  (diskMap_continuous.comp continuous_fst).prodMk
     (angle_continuous.comp continuous_snd)
 
 theorem torusMap_injective : Function.Injective torusMap := by
@@ -87,7 +95,7 @@ theorem left_interior_image :
     change max ‖x.val.1‖ ‖x.val.2‖=1 at h
     change ‖x.val.1‖<1 at hx
     have h₂ : ‖x.val.2‖=1 := by
-      have hb : ‖x.val.2‖≤1 := (le_max_right _ _).trans_eq h
+      have hb : ‖x.val.2‖≤1 := by rw [← h]; exact le_max_right _ _
       by_contra hn
       have hs : max ‖x.val.1‖ ‖x.val.2‖<1 :=
         max_lt hx (lt_of_le_of_ne hb hn)
@@ -190,6 +198,7 @@ theorem index_height (t : ℝ) (h₁ : 1≤t) (h₅ : t≤5) :
     index (2-N.ε) (2+N.ε) (height N t)=t := by
   have he : (height N t-(2-N.ε))/((2+N.ε)-(2-N.ε))=(t-1)/4 := by
     unfold height
+    rw [show (2+N.ε)-(2-N.ε)=2*N.ε by ring]
     field_simp [N.pos.ne']
     <;> ring
   unfold index

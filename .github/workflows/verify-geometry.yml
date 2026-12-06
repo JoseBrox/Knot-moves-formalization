@@ -31,13 +31,13 @@ jobs:
         run: |
           lake update
           set -euo pipefail
-          lake build KnotGeometry.IntrinsicLongitude
-          lake env lean KnotGeometry/IntrinsicFraming.lean 2>&1 | tee "$RUNNER_TEMP/geometry-report.txt"
+          lake build KnotGeometry.IntrinsicFraming KnotGeometry.ActualSourceFraming
+          lake env lean KnotGeometry/SourceBlackCoefficient.lean 2>&1 | tee "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import sys, re
           report = open(sys.argv[1]).read()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for name in ("reframeExterior", "reframe_peripheral", "coefficient_unique", "coefficient_reframe", "preferred_zero", "preferred_core", "preferred_removed", "reframe_preferred", "coefficientSurgery", "negative_one_preferred"):
+          for name in ("rawTube", "sourceBlack_removed", "sourceBlack_core", "sourceBlack_boundary", "wholeComp", "wholeCharacter_continuous", "whole_boundary", "source_coefficient_zero", "source_preferred_exists", "source_intrinsic_zero"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

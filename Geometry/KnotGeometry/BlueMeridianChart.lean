@@ -61,7 +61,8 @@ def perimeter (ρ : ℝ) : SquarePhaseDegree.Perimeter ≃ₜ Circle :=
 
 theorem perimeter_right (ρ : ℝ) (v : Time) :
     perimeter ρ (SquarePhaseDegree.right v)=longitude (topTime ρ v) := by
-  rw [perimeter,ArcStretch.chart_right,longitude_affine]
+  exact (ArcStretch.chart_right (b ρ) (b_pos ρ) (b_lt ρ) (a ρ) v).trans
+    (longitude_affine ρ v).symm
 
 def chart (ρ : ℝ) : DetourDisk.Rectangle ≃ₜ Disk :=
   RadialDiskChart.diskChart (perimeter ρ)

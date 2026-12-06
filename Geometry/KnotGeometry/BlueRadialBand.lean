@@ -91,7 +91,7 @@ theorem band_joint : Continuous (fun x : ℝ × BlueActualDetour.Rect => band x.
   change Continuous (fun x : ℝ × BlueActualDetour.Rect =>
     (xValue x.1 (qAt x.1 x.2.1) x.2.2.val 0,200-qAt x.1 x.2.1,
       hValue x.1 (qAt x.1 x.2.1) x.2.2.val 0))
-  unfold xValue hValue xCenter hCenter aa bb cc dd weight radius
+  unfold xValue hValue xCenter hCenter aa bb cc dd weight BlueSeamAffine.radius
   fun_prop
 
 theorem planar_x (ρ q : ℝ) (v : Time) :
@@ -176,7 +176,7 @@ theorem ax_inner (p : R3) : gridA.innerR (ax p) ↔ gridA.innerR p := by
         exact h ⟨hx.1,hx.2,lt_of_not_ge hy,lt_of_not_ge hn⟩
       unfold ax
       apply xStraight_fixed _ _ _ _ _ _ _ _ _ (by norm_num)
-      exact Or.inr (Or.inr (Or.inr (Or.inl hyy)))
+      exact Or.inr (Or.inr (Or.inr (Or.inl (by linarith))))
 
 theorem flat_inner (ρ : ℝ) (p : BlueActualDetour.Rect) : gridA.innerR (flat ρ p) := by
   change gridA.innerR (ax (planar ρ p))
@@ -273,14 +273,14 @@ theorem source_sides (ρ : ℝ) (p : BlueActualDetour.Rect) (h : band ρ p∈oth
     exact ⟨hm,flat_box ρ p⟩
   rcases hb with ⟨s,_,_,h⟩|⟨s,_,_,h⟩
   · have hy := congrArg (fun x : R3 => x.2.1) h
+    change (flat ρ p).2.1=200 at hy
     rw [flat_y] at hy
-    change 200-qAt ρ p.1=200 at hy
     have hr : rad ρ=0 := by linarith [(q_bounds ρ p.1).1,(rad_bounds ρ).1]
     have hq : qAt ρ p.1=qAt ρ zeroTime := by rw [q_zero,hr]; linarith
     exact Or.inr ⟨q_injective ρ hq,hr⟩
   · have hy := congrArg (fun x : R3 => x.2.1) h
+    change (flat ρ p).2.1=2200/23 at hy
     rw [flat_y] at hy
-    change 200-qAt ρ p.1=2200/23 at hy
     have hq : qAt ρ p.1=qAt ρ oneTime := by rw [q_one]; unfold finishQ; linarith
     exact Or.inl (q_injective ρ hq)
 

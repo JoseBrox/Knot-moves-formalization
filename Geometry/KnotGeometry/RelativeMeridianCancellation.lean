@@ -8,7 +8,7 @@ The source-specific blue band slide and identification with this
 model remain additional obligations. -/
 noncomputable section
 namespace KnotGeometry.RelativeMeridianCancellation
-open Set FramedTubes CoreTubeFilling CoreMeridianTube
+open Set FramedTubes CoreTubeFilling CoreMeridianTube FramingCoordinates
 open CoreMeridianCancellation DisjointPairFilling ParallelAnnulus
 
 structure Model (r : ℝ) (hr : 0<r) (hr' : r<1) where

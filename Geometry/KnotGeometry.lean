@@ -100,3 +100,6 @@ import KnotGeometry.BlueRoundCoordinates
 import KnotGeometry.LocalTubeCancellation
 import KnotGeometry.BlueSourceBand
 import KnotGeometry.EmbeddedMeridianCancellation
+import KnotGeometry.LinkReferenceTubes
+import KnotGeometry.BlueZeroFilling
+import KnotGeometry.PolygonSphereCharacter

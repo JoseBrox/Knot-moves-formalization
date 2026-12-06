@@ -137,30 +137,49 @@ theorem exterior_removed (p : Exterior (plusTube R)) :
     change plusExterior R ⟨sourceTube D.ρ x,_⟩=plusExterior R p
     exact congrArg (plusExterior R) (Subtype.ext he)
 
-def sourceExterior (l : ℤ) : Exterior (pair D l) ≃ₜ Cut (U D) where
-  toFun p := ⟨plusExterior R ⟨p.val,fun hp => p.property ((pair_removed D l _).mpr (Or.inl hp))⟩,
-    fun hp => p.property ((pair_removed D l _).mpr (Or.inr ((exterior_removed D _).mp hp)))⟩
-  invFun x := ⟨((plusExterior R).symm x.val).val,by
+def toRedExterior (l : ℤ) (p : Exterior (pair D l)) : Exterior (plusTube R) :=
+  ⟨p.val, by
+    intro hp
+    exact p.property ((pair_removed D l p.val).mpr (Or.inl hp))⟩
+
+def sourceExteriorMap (l : ℤ) (p : Exterior (pair D l)) : Cut (U D) :=
+  ⟨plusExterior R (toRedExterior D l p), by
+    intro hp
+    have h := (exterior_removed D (toRedExterior D l p)).mp hp
+    exact p.property ((pair_removed D l p.val).mpr (Or.inr h))⟩
+
+def sourceExteriorInv (l : ℤ) (x : Cut (U D)) : Exterior (pair D l) :=
+  ⟨((plusExterior R).symm x.val).val, by
     intro h
     rcases (pair_removed D l _).mp h with h|h
     · exact ((plusExterior R).symm x.val).property h
     · have he := (exterior_removed D ((plusExterior R).symm x.val)).mpr h
       rw [Homeomorph.apply_symm_apply] at he
       exact x.property he⟩
-  left_inv := by
-    intro p
+
+def sourceExterior (l : ℤ) : Exterior (pair D l) ≃ₜ Cut (U D) := by
+  refine { toFun := sourceExteriorMap D l
+           invFun := sourceExteriorInv D l
+           left_inv := ?_
+           right_inv := ?_
+           continuous_toFun := ?_
+           continuous_invFun := ?_ }
+  · intro p
     apply Subtype.ext
-    change ((plusExterior R).symm (plusExterior R ⟨p.val,_⟩)).val=p.val
+    change ((plusExterior R).symm (plusExterior R (toRedExterior D l p))).val=p.val
     rw [Homeomorph.symm_apply_apply]
-  right_inv := by
-    intro p
+    rfl
+  · intro x
     apply Subtype.ext
-    exact (plusExterior R).apply_symm_apply p.val
-  continuous_toFun := by
-    apply Continuous.subtype_mk
-    exact (plusExterior R).continuous.comp (continuous_subtype_val.subtype_mk _)
-  continuous_invFun := (continuous_subtype_val.comp
-    ((plusExterior R).symm.continuous.comp continuous_subtype_val)).subtype_mk _
+    change plusExterior R (toRedExterior D l (sourceExteriorInv D l x))=x.val
+    have h : toRedExterior D l (sourceExteriorInv D l x)=(plusExterior R).symm x.val :=
+      Subtype.ext rfl
+    rw [h,Homeomorph.apply_symm_apply]
+  · have hc : Continuous (toRedExterior D l) :=
+      continuous_subtype_val.subtype_mk _
+    exact ((plusExterior R).continuous.comp hc).subtype_mk _
+  · exact (continuous_subtype_val.comp
+      ((plusExterior R).symm.continuous.comp continuous_subtype_val)).subtype_mk _
 
 def swap (b : Boundary) : Boundary := (b.2,b.1)
 
@@ -230,8 +249,13 @@ def pairPieces : Piece Components ≃ₜ Torus ⊕ Torus where
     cases i
     · exact continuous_inl.comp fillingChange.continuous
     · exact continuous_inr
-  continuous_invFun := continuous_sum_dom.mpr
-    ⟨continuous_sigmaMk.comp fillingChange.symm.continuous,continuous_sigmaMk⟩
+  continuous_invFun := by
+    apply continuous_sum_dom.mpr
+    constructor
+    · change Continuous (fun x : Torus => (⟨Sum.inl (),fillingChange.symm x⟩ : Piece Components))
+      exact (show Continuous (fun x : Torus => (⟨Sum.inl (),x⟩ : Piece Components)) from continuous_sigmaMk).comp fillingChange.symm.continuous
+    · change Continuous (fun x : Torus => (⟨Sum.inr (),x⟩ : Piece Components))
+      exact continuous_sigmaMk
 
 theorem pair_piece_seam (b : Port Components) :
     pairPieces (pieceInclusion b)=bothInclusions fillingInclusion (pairPort b) := by

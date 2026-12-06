@@ -54,7 +54,7 @@ theorem restoreCut_seam (x : DoubleCut L U) (i : ι) (t : Torus)
     exact he
   calc
     _ = Quot.mk (Seam (original L U hu) pieceInclusion) (.inl (original L U hu (i,b))) :=
-      congrArg (fun y : DoubleCut L U => Quot.mk _ (.inl y)) hx
+      congrArg (fun y : DoubleCut L U => Quot.mk (Seam (original L U hu) pieceInclusion) (Sum.inl y)) hx
     _ = Quot.mk (Seam (original L U hu) pieceInclusion) (.inr (pieceInclusion (i,b))) :=
       Quot.sound (Seam.join (i,b))
     _ = _ := congrArg (fun y : Torus => Quot.mk (Seam (original L U hu) pieceInclusion) (.inr ⟨i,y⟩)) ht

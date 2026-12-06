@@ -109,9 +109,10 @@ def cutComp (x : Cut (U D)) : SComp :=
       rw [sourceTube_core,Homeomorph.symm_apply_apply,hp]
     have he : T D (zeroDisk,domainHomeo _ p)=x.val := by
       unfold T exteriorTube
-      apply (plusExterior R).injective
-      rw [Homeomorph.symm_apply_apply]
-      exact Subtype.ext h
+      calc
+        _ = plusExterior R ((plusExterior R).symm x.val) :=
+          congrArg (plusExterior R) (Subtype.ext h)
+        _ = _ := (plusExterior R).apply_symm_apply x.val
     exact x.property ⟨(zeroDisk,domainHomeo _ p),by
       change ‖(0:ℂ)‖<1
       norm_num,he⟩⟩
@@ -145,11 +146,10 @@ theorem red_first_ge (x : Torus) : R.r≤‖(tubeMap R x).val.1‖ := by
   have h := (tubeMap R x).property
   unfold sumSq at h
   rw [tube_second_norm] at h
-  have hx : ‖x.1.val‖≤1 := x.1.property
+  have hx : ‖x.1.val‖≤1 := diskNorm x.1
   have hs : R.s*‖x.1.val‖≤R.s := by
     simpa only [mul_one] using mul_le_mul_of_nonneg_left hx R.s_pos.le
-  by_contra hn
-  push_neg at hn
+  by_contra! hn
   have ha := mul_pos (sub_pos.mpr hn)
     (show 0<R.r+‖(tubeMap R x).val.1‖ by positivity)
   have hb := mul_nonneg (sub_nonneg.mpr hs)
@@ -179,7 +179,7 @@ theorem redComp_boundary (b : Boundary) :
     ⟨tubeMap R (fillingInclusion b),by
       apply (plus_exterior_criterion R _).mpr
       change ‖normalRadius R.s b.1.val • b.2.val‖≤R.r
-      rw [norm_smul,Real.norm_of_nonneg (normalRadius_pos R.s_pos R.s_lt (asDisk b.1)).le,
+      rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (show 0≤normalRadius R.s b.1.val from (normalRadius_pos R.s_pos R.s_lt (asDisk b.1)).le),
         circleNorm,mul_one,boundary_radius]⟩
   have hp : plusExterior R p=meridional b := by
     apply cap_boundary R _ b.1 b.2

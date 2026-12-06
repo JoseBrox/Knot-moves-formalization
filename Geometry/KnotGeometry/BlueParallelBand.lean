@@ -263,7 +263,7 @@ theorem band_zero (p : BlueSourceBand.BandParameter) :
   unfold band BlueSourceBand.band
   congr 1
   simp [flatBand,he,rad_eq 0 (by norm_num),mix,BlueSourceBand.flatBand]
-  <;> ring
+  <;> ring <;> tauto
 
 theorem flatBand_box (ρ : ℝ) (p : BlueSourceBand.BandParameter) :
     flatBand ρ p∈box gridA := by

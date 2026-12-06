@@ -49,7 +49,7 @@ theorem radial_smoothAt (z : ℂ) (hz : ‖z‖<2) : ContDiffAt ℝ ∞ radial z
   · subst z
     apply (contDiffAt_id : ContDiffAt ℝ ∞ (fun w : ℂ => w) 0).congr_of_eventuallyEq
     have hh : {w : ℂ | ‖w‖<1/2} ∈ 𝓝 (0:ℂ) :=
-      (isOpen_lt continuous_norm continuous_const).mem_nhds (by simp; norm_num)
+      (isOpen_lt continuous_norm continuous_const).mem_nhds (by simp)
     filter_upwards [hh] with w hw
     exact radial_core w hw.le
   · have hn := contDiffAt_norm ℝ h

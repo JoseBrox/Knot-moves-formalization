@@ -328,7 +328,7 @@ theorem endpoint_image_surjective (p : Space) (hp : p∈otherEdges) :
     · have hsa : |s|=1/(2*d) := by
         unfold s
         rw [hy0,abs_div,abs_of_pos hd]
-        norm_num <;> ring
+        norm_num <;> rw [abs_of_nonneg (by norm_num : (0:ℝ)≤1/2)] <;> ring
       have hh : 1/4≤|s| := by
         rw [hsa]
         apply (le_div_iff₀ (by positivity : 0<2*d)).mpr
@@ -338,7 +338,7 @@ theorem endpoint_image_surjective (p : Space) (hp : p∈otherEdges) :
     · have hsa : |s|=1/(2*d) := by
         unfold s
         rw [hy1,abs_div,abs_of_pos hd]
-        norm_num <;> ring
+        norm_num <;> rw [abs_of_nonneg (by norm_num : (0:ℝ)≤1/2)] <;> ring
       have hh : 1/4≤|s| := by
         rw [hsa]
         apply (le_div_iff₀ (by positivity : 0<2*d)).mpr

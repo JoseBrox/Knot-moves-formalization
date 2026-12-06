@@ -8,13 +8,15 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **15** | In progress |
-| Entire paper (cumulative, including Figure 2) | **15** | In progress; Figure 2 first |
+| First image — Figure 2 | **16** | In progress |
+| Entire paper (cumulative, including Figure 2) | **16** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 15):** 64 named declarations accepted, including actual source framing normalization, reciprocal perimeter-to-core comparison, global smooth integer filling rotations, staged gluing and cut meridional restoration. Five review modules remain awaiting observed audits. Figure 2 is not complete.
+**Latest checkpoint (prompt 16):** 19 additional audited declarations accepted, including actual red-cell circulation and intrinsic longitude uniqueness. Figure 2 is not complete.
+
+**Prompt 16 — recovered geometric audits.** `RedCellDegree` ([audit 47591877427](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47591877427)) proves the three actual cell circulations and outer circulation +2π on the actual red graph disk; `IntrinsicLongitude` ([audit 47591882618](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47591882618)) proves uniqueness of the normalized longitude using restoration and lifting on the sphere. All 19 named declarations passed, with only the permitted axioms. The exact audited modules are integrated; the reciprocal core assembly and actual red replacement still await their repaired audits. No completion gate has been relaxed.
 
 ## At a glance — what is formalized?
 

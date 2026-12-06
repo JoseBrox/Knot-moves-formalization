@@ -71,3 +71,4 @@ import KnotGeometry.ActualFillingRotation
 import KnotGeometry.SequentialGluing
 import KnotGeometry.ActualSourceFraming
 import KnotGeometry.RedPerimeterDegree
+import KnotGeometry.CutMeridionalFilling

@@ -1,5 +1,5 @@
 import KnotGeometry.SphericalRedTube
-import KnotGeometry.ActualRedBlowdown
+import KnotGeometry.IntrinsicFraming
 
 /-! Actual zero surgery on the spherical product tube. Both solid tori
 are independently defined and their full seam maps are matched. The
@@ -9,7 +9,7 @@ is a topological assertion and does not by itself cancel a source
 component or construct a smooth atlas. -/
 noncomputable section
 namespace KnotGeometry.BlueZeroFilling
-open Set FramedTubes FramingCoordinates SphericalRedTube IntrinsicFraming
+open Set FramedTubes FramingCoordinates SphericalRedTube IntrinsicFraming GlobalFraming
 
 abbrev ZeroDouble := Glued fillingInclusion fillingInclusion
 
@@ -19,8 +19,15 @@ def zeroPort : Port Unit ≃ Boundary where
   left_inv := by rintro ⟨⟨⟩,b⟩; rfl
   right_inv _ := rfl
 
-theorem zero_preferred (R : Radii) : HasCoefficient (productTube R) 0 :=
-  ActualRedBlowdown.red_preferred R
+theorem zero_preferred (R : Radii) : HasCoefficient (productTube R) 0 := by
+  let F : Exterior (productTube R) → Circle := fun p => (productExterior R p).2
+  refine ⟨F,continuous_snd.comp (productExterior R).continuous,?_⟩
+  refine ⟨⟨fun _ => 0,continuous_const,?_⟩⟩
+  rintro ⟨u,v⟩
+  change (productExterior R ((productTube R).originalAttach ((),(u,v)))).2 =
+    u^(1:ℤ)*v^(0:ℤ)*unitExp 0
+  rw [product_boundary_coordinates]
+  simp [unitExp]
 
 theorem zero_exterior_seam (R : Radii) (p : Port Unit) :
     productExterior R ((productTube R).surgeryAttach p)=fillingInclusion (zeroPort p) := by

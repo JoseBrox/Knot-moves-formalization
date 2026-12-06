@@ -31,7 +31,7 @@ jobs:
         run: |
           lake update
           set -euo pipefail
-          lake build KnotGeometry.ActualRedBlowdown
+          lake build KnotGeometry.SphericalRedTube KnotGeometry.IntrinsicFraming
           lake env lean KnotGeometry/BlueZeroFilling.lean 2>&1 | tee "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import sys, re

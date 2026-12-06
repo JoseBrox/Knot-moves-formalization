@@ -269,12 +269,12 @@ theorem stageMap_injective : Function.Injective (stageMap L M hd) := by
   | inl x =>
     cases y with
     | inl y =>
-      have hh : x.val=y.val := congrArg Subtype.val (outside_injective L he)
+      have hh : x.val=y.val := congrArg (fun p : Exterior L => p.val) (outside_injective L he)
       rw [show x=y from Subtype.ext hh]
     | inr y =>
       obtain ⟨p,hp,hp'⟩ := DetourDisk.cross_exact L.surgeryAttach pieceInclusion
         (DetourDisk.attach_injective L) DetourDisk.piece_injective he
-      have hx : leftAttach L M hd p=x := Subtype.ext (congrArg Subtype.val hp)
+      have hx : leftAttach L M hd p=x := Subtype.ext (congrArg (fun p : Exterior L => p.val) hp)
       rw [← hx,← hp']
       exact Quot.sound (Seam.join p)
   | inr x =>
@@ -282,7 +282,7 @@ theorem stageMap_injective : Function.Injective (stageMap L M hd) := by
     | inl y =>
       obtain ⟨p,hp,hp'⟩ := DetourDisk.cross_exact L.surgeryAttach pieceInclusion
         (DetourDisk.attach_injective L) DetourDisk.piece_injective he.symm
-      have hy : leftAttach L M hd p=y := Subtype.ext (congrArg Subtype.val hp)
+      have hy : leftAttach L M hd p=y := Subtype.ext (congrArg (fun p : Exterior L => p.val) hp)
       rw [← hy,← hp']
       exact (Quot.sound (Seam.join p)).symm
     | inr y =>

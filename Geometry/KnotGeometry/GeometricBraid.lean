@@ -36,6 +36,7 @@ theorem swap_injective (g : Generator) : Function.Injective (swapLane g) := by
 theorem lane_injective : Function.Injective lane := by
   intro i j h
   apply Fin.ext
+  change (i.val:ℝ)=(j.val:ℝ) at h
   exact_mod_cast h
 
 def depthSign : Generator → Lane → ℝ
@@ -92,7 +93,7 @@ theorem yAt_collision (g : Generator) (i j : Lane) (hne : i≠j)
     yAt g i u=yAt g j u ↔ u=1/2 ∧ swapLane g i=j := by
   cases g <;> fin_cases i <;> fin_cases j <;>
     norm_num [yAt,lane,swapLane] at hne ⊢ <;>
-    constructor <;> intro h <;> simp_all <;> linarith [hu.1,hu.2]
+    first | linarith [hu.1,hu.2] | (constructor <;> intro h <;> simp_all <;> linarith [hu.1,hu.2])
 
 theorem gen_collision (g : Generator) (i j : Lane) (hne : i≠j) (t : ℝ) :
     yGen g i t=yGen g j t ↔ t=1/2 ∧ swapLane g i=j := by
@@ -112,7 +113,7 @@ theorem crossing_over (g : Generator) (i j : Lane) (hne : i≠j)
   unfold zGen
   rw [(half_iff _).mpr rfl]
   cases g <;> fin_cases i <;> fin_cases j <;>
-    norm_num [zAt,depthSign,swapLane,Generator.index,Generator.overLeft] at hne h ⊢
+    norm_num [zAt,depthSign,swapLane,Generator.index,Generator.overLeft] at hne h ⊢ <;> omega
 
 theorem gen_separate (g : Generator) (t : ℝ) :
     Function.Injective (fun i => (yGen g i t,zGen g i t)) := by
@@ -193,6 +194,7 @@ theorem trace_separate (g : Braid) (t : ℝ) :
     exact lane_injective (congrArg Prod.fst h)
   | cons a g ih =>
     intro i j h
+    change trace (a::g) i t=trace (a::g) j t at h
     by_cases ht : t≤1
     · rw [trace_first a g i t ht,trace_first a g j t ht] at h
       exact gen_separate a t h
@@ -299,6 +301,7 @@ theorem trace_append_right (g h : Braid) (i : Lane) (t : ℝ)
   | nil => simp [finishLane]
   | cons a g ih =>
     simp only [List.length_cons,Nat.cast_add,Nat.cast_one] at ht
+    simp only [List.cons_append,finishLane,List.length_cons,Nat.cast_add,Nat.cast_one]
     change trace (a::(g++h)) i t=trace h (finishLane g (swapLane a i)) (t-((g.length:ℝ)+1))
     rw [trace_tail a _ i t (by linarith),ih _ _ (by linarith)]
     congr 1

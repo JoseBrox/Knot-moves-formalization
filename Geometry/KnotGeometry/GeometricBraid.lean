@@ -92,9 +92,19 @@ theorem yAt_collision (g : Generator) (i j : Lane) (hne : i≠j)
     (u : ℝ) (hu : 0≤u ∧ u≤1) :
     yAt g i u=yAt g j u ↔ u=1/2 ∧ swapLane g i=j := by
   obtain ⟨hl,hh⟩ := hu
-  cases g <;> fin_cases i <;> fin_cases j <;>
-    norm_num [yAt,lane,swapLane] at hne ⊢ <;>
-    first | linarith | (constructor <;> intro h <;> linarith)
+  by_cases hs : swapLane g i=j
+  · simp only [hs,and_true]
+    cases g <;> fin_cases i <;> fin_cases j <;>
+      first
+      | exact (hne rfl).elim
+      | (exfalso; revert hs; decide)
+      | (norm_num [yAt,lane,swapLane] <;> constructor <;> intro h <;> linarith)
+  · simp only [hs,and_false,iff_false]
+    cases g <;> fin_cases i <;> fin_cases j <;>
+      first
+      | exact (hne rfl).elim
+      | (exfalso; revert hs; decide)
+      | (intro h; norm_num [yAt,lane,swapLane] at h; linarith)
 
 theorem gen_collision (g : Generator) (i j : Lane) (hne : i≠j) (t : ℝ) :
     yGen g i t=yGen g j t ↔ t=1/2 ∧ swapLane g i=j := by

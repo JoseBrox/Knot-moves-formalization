@@ -166,8 +166,7 @@ theorem correction_continuous : Continuous (correction n l h) :=
 theorem combined_unit (w : Circle) :
     w^n*unitExp (correction n l h w)=(correctedUnit (localCorrection l h) w)^(-n) := by
   unfold correctedUnit correction
-  rw [mul_zpow,inv_zpow,← zpow_neg,neg_neg,← unitExp_zpow]
-  congr 1
+  rw [mul_zpow,inv_zpow,← zpow_neg,neg_neg,← unitExp_zpow,Int.cast_neg]
 
 /-- Localized integer adjustment of the original tube. -/
 def localizedTube (L : FramedTubes X Unit) : FramedTubes X Unit :=

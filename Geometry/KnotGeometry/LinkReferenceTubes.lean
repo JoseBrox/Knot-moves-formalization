@@ -50,6 +50,7 @@ theorem eval_core (i : I) (ρ : ℝ) (w : Circle) :
     eval idx hc i ρ (zeroDisk,w)=core idx i w :=
   tube_core _ _ _
 
+include good in
 theorem polygon_injective (i : I) :
     Function.Injective (polygonMap (L.get (idx i))) := by
   intro p q h
@@ -57,10 +58,12 @@ theorem polygon_injective (i : I) :
     (show linkMap L ⟨idx i,p⟩=linkMap L ⟨idx i,q⟩ from h)
   exact eq_of_heq (Sigma.mk.inj_iff.mp he).2
 
+include hi good in
 theorem core_distinct (i j : I) (w v : Circle)
     (h : core idx i w=core idx j v) : i=j :=
   hi (congrArg Sigma.fst (linkMap_injective L good h))
 
+include good in
 theorem component_bound (i : I) :
     ∃ ε : ℝ, 0<ε ∧ ∀ ρ : ℝ, 0<ρ → ρ≤ε →
       Function.Injective (eval idx hc i ρ) ∧ IsOpen (eval idx hc i ρ '' tubeInterior) := by
@@ -68,6 +71,7 @@ theorem component_bound (i : I) :
     (polygon_injective idx good i)
   exact ⟨e,he,h⟩
 
+include hi good in
 theorem pair_bound (i j : I) :
     ∃ ε : ℝ, 0<ε ∧ ∀ ρ : ℝ, 0<ρ → ρ≤ε → ∀ t u : Torus,
       eval idx hc i ρ t=eval idx hc j ρ u → i=j := by
@@ -90,6 +94,8 @@ theorem pair_bound (i j : I) :
   have hρ : |ρ|<e := by rw [abs_of_pos hp]; linarith
   exact (h ρ hρ (t,u) huv).elim
 
+include hi good in
+include hi good in
 theorem system_radius :
     ∃ ε : ℝ, 0<ε ∧ ∀ ρ : ℝ, 0<ρ → ρ≤ε →
       (∀ i, Function.Injective (eval idx hc i ρ) ∧
@@ -128,6 +134,7 @@ theorem open_bound (O : Set R3) (ho : IsOpen O)
 /-- All the selected reference tubes can simultaneously be fitted inside an
 open region containing their cores. In particular every other component
 of the link may be excluded by choosing the region appropriately. -/
+include hi good in
 theorem reference_system (O : Set R3) (ho : IsOpen O)
     (hcore : ∀ i w, core idx i w ∈ O) :
     ∃ (ρ : ℝ) (Q : FramedTubes R3 I), 0<ρ ∧

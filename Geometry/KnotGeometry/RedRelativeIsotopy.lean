@@ -71,7 +71,7 @@ theorem cover_surjective : Function.Surjective cover := by
   | inr x => exact ⟨.inr (t,x),Prod.ext rfl h⟩
 
 theorem cover_quotient : Topology.IsQuotientMap cover :=
-  Topology.IsQuotientMap.of_surjective_continuous cover_surjective cover_continuous
+  cover_continuous.isClosedMap.isQuotientMap cover_continuous cover_surjective
 
 theorem extend_joint : Continuous (fun p : Time × BidiskBoundary => extend H hb ha p.1 p.2) := by
   apply cover_quotient.continuous_iff.mpr
@@ -138,7 +138,7 @@ theorem plain_boundary (v w : Circle) :
       simp [← mul_assoc]
     rw [← he]
     change ‖(CheckerExteriorTwist.exterior N.M (plusOne b)).1.val‖=1
-    rw [exterior_seam]
+    rw [CheckerExteriorTwist.exterior_seam]
     exact circleNorm (seamChange N.M.correction b).2
   let c : Circle := circleOf (plain N (asDisk v,w)).1.val hb
   have he : (asDisk c,(plain N (asDisk v,w)).2)=plain N (asDisk v,w) :=
@@ -155,6 +155,7 @@ theorem replacement_inverse_boundary (v w : Circle) :
     rw [Equiv.apply_symm_apply]
     rfl
   rw [← he,Homeomorph.symm_apply_apply,GlobalFraming.plus_as_meridional]
+  change ‖((b.1*b.2 : Circle).val)‖=1
   exact circleNorm _
 
 def difference : Torus ≃ₜ Torus := RelativeDiskIsotopy.difference (replacement N) (plain N)
@@ -217,9 +218,14 @@ def physicalMotion (t : Time) : Sphere3 ≃ₜ Sphere3 :=
   (originalSphere N.R).symm.trans ((redMotion N t).trans (originalSphere N.R))
 
 theorem physicalMotion_joint :
-    Continuous (fun p : Time × Sphere3 => physicalMotion N p.1 p.2) :=
-  (originalSphere N.R).continuous.comp ((redMotion_joint N).comp
-    (continuous_fst.prodMk ((originalSphere N.R).symm.continuous.comp continuous_snd)))
+    Continuous (fun p : Time × Sphere3 => physicalMotion N p.1 p.2) := by
+  let G : Sphere3 ≃ₜ BidiskBoundary := (originalSphere N.R).symm
+  have hc : Continuous (fun p : Time × Sphere3 => (p.1,G p.2)) :=
+    continuous_fst.prodMk (G.continuous.comp continuous_snd)
+  have hd : Continuous (fun p : Time × Sphere3 => redMotion N p.1 (G p.2)) :=
+    (redMotion_joint N).comp hc
+  change Continuous (fun p : Time × Sphere3 => G.symm (redMotion N p.1 (G p.2)))
+  exact G.symm.continuous.comp hd
 
 theorem physicalMotion_start (x : Sphere3) : physicalMotion N zeroTime x=x := by
   change originalSphere N.R (redMotion N zeroTime ((originalSphere N.R).symm x))=x

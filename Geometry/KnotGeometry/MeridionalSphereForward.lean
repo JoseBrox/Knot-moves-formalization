@@ -44,7 +44,7 @@ theorem leftFormula_smooth : ContMDiff AmbientModel 𝓘(ℝ,ℂ × ℂ) ∞ lef
     rw [sumSq,circleNorm]
     positivity
   have hpair : ContMDiff AmbientModel 𝓘(ℝ,ℂ × ℂ) ∞ (fun x : Ambient => (x.1,x.2.val)) :=
-    by simpa only [modelWithCornersSelf_prod] using (contMDiff_fst.prodMk coe_second_smooth)
+    by simpa only [← modelWithCornersSelf_prod,chartedSpaceSelf_prod] using (contMDiff_fst.prodMk coe_second_smooth)
   exact (normalized_smoothAt _ hp).contMDiffAt.comp p hpair.contMDiffAt
 
 theorem rightFormula_smoothOn :
@@ -55,7 +55,7 @@ theorem rightFormula_smoothOn :
     (radial_smoothAt _ (by linarith)).contMDiffAt.comp p contMDiff_fst.contMDiffAt
   have hpair : ContMDiffAt AmbientModel 𝓘(ℝ,ℂ × ℂ) ∞
       (fun x : Ambient => (x.2.val,radial x.1)) p :=
-    by simpa only [modelWithCornersSelf_prod] using (coe_second_smooth.contMDiffAt.prodMk hh)
+    by simpa only [← modelWithCornersSelf_prod,chartedSpaceSelf_prod] using (coe_second_smooth.contMDiffAt.prodMk hh)
   have hpos : 0<sumSq (p.2.val,radial p.1) := by
     rw [sumSq,circleNorm]
     positivity
@@ -71,7 +71,7 @@ theorem seamFormula_smooth :
     contMDiff_const.sub contMDiff_snd
   have hpair : ContMDiff SeamModel 𝓘(ℝ,ℂ × ℂ) ∞
       (fun p : Boundary × ℝ => ((1-p.2) • p.1.2.val,p.1.1.val)) :=
-    by simpa only [modelWithCornersSelf_prod] using ((ht.smul hb).prodMk ha)
+    by simpa only [← modelWithCornersSelf_prod,chartedSpaceSelf_prod] using ((ht.smul hb).prodMk ha)
   intro p
   have hp : 0<sumSq ((1-p.2) • p.1.2.val,p.1.1.val) := by
     rw [seam_vector_sumSq]

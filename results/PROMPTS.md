@@ -20,6 +20,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 12 | Figure 2 | Finish preferred-framing normalization, relative blue cancellation, complete checker context and uniform smooth geometric realization. | 12 | 12 |
 | 13 | Figure 2 | Complete meridian normalization and reciprocal linking degree, actual relative surgery replacements, and global smooth compatibility uniformly in the parameter. | 13 | 13 |
 | 14 | Figure 2 | Finish reciprocal degree, relative replacements, and global smooth realization for all integers. | 14 | 14 |
+| 15 | Figure 2 | Assess missing reusable background and trusted libraries; continue remaining obligations and complete Figure 2 if possible. | 15 | 15 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

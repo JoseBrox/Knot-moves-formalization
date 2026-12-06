@@ -103,3 +103,4 @@ import KnotGeometry.EmbeddedMeridianCancellation
 import KnotGeometry.LinkReferenceTubes
 import KnotGeometry.BlueZeroFilling
 import KnotGeometry.PolygonSphereCharacter
+import KnotGeometry.PhysicalRedReplacement

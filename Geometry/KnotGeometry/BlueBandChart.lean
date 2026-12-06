@@ -59,10 +59,12 @@ theorem v_flat (ρ : ℝ) (q : R3) : vCoord (flat ρ q)=q.2.1 := by
 theorem inverse_flat (ρ : ℝ) (q : R3) : inverse ρ (flat ρ q)=q := by
   unfold inverse
   rw [u_flat,v_flat]
-  apply Prod.ext rfl
-  apply Prod.ext rfl
-  change mix (topX ρ q.2.1) 30 q.1+q.2.2-mix (topX ρ q.2.1) 30 q.1=q.2.2
-  ring
+  apply Prod.ext
+  · rfl
+  · apply Prod.ext
+    · rfl
+    · change mix (topX ρ q.2.1) 30 q.1+q.2.2-mix (topX ρ q.2.1) 30 q.1=q.2.2
+      ring
 
 theorem flat_inverse (ρ : ℝ) (p : R3) : flat ρ (inverse ρ p)=p := by
   apply Prod.ext
@@ -79,7 +81,7 @@ theorem flat_inverse (ρ : ℝ) (p : R3) : flat ρ (inverse ρ p)=p := by
 
 theorem flat_continuous (ρ : ℝ) : Continuous (flat ρ) := by
   unfold flat mix realHeight
-  have h := (topX_continuous ρ).comp continuous_snd.fst
+  have h : Continuous (fun q : R3 => topX ρ q.2.1) := (topX_continuous ρ).comp continuous_snd.fst
   exact (((continuous_const.sub continuous_fst).mul h).add
     (continuous_fst.mul continuous_const) |>.add continuous_snd.snd).prodMk
     ((((continuous_const.sub continuous_fst).mul continuous_const).add
@@ -177,7 +179,7 @@ theorem flat_marked_inner (ρ : ℝ) (p : Rect) (hp : 0<p.1.val) :
     mix_le (by linarith) (by norm_num) hu hu'
   exact ⟨hL,hR,by linarith,by linarith,hv,hv'⟩
 
-variable (D : Data)
+variable (D : BlueActualDetour.Data)
 
 def forbidden : Set Sphere3 := range ((upper D).tube ()) ∪
   (range ((actual D).tube (.inl ())) ∪ range ((actual D).tube (.inr 2)))
@@ -214,8 +216,8 @@ theorem marked_in_domain (p : Rect) (hp : 0<p.1.val) : markedPoint p∈domain D 
 link is exactly the lower vertical continuation, not just the two
 marked endpoints. -/
 theorem source_line (q : R3) (hq : q∈domain D) :
-    physical D.ρ q∈other panelA 2 ↔ q.1=1 ∧ q.2.2=0 := by
-  have he : physical D.ρ q∈other panelA 2 ↔ flat D.ρ q∈transportedA := by
+    physical D.ρ q∈other Figure2Realizations.panelA 2 ↔ q.1=1 ∧ q.2.2=0 := by
+  have he : physical D.ρ q∈other Figure2Realizations.panelA 2 ↔ flat D.ρ q∈transportedA := by
     constructor
     · intro h
       exact ⟨physical D.ρ q,h,physical_flat D.ρ q⟩

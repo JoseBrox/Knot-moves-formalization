@@ -99,7 +99,8 @@ theorem profile_derivative_pos (r : ℝ) (hr : r<2) : 0<deriv profile r := by
     convert (hasDerivAt_id r).add (hc.mul (hd.sub (hasDerivAt_id r))) using 1 <;>
       simp only [profile,id_eq] <;> ring
   rw [hf.deriv]
-  have hp : 0<1/(2-r)^2 := by positivity
+  have hp : 0<1/(2-r)^2 :=
+    div_pos zero_lt_one (pow_pos (sub_pos.mpr hr) 2)
   have hm : 0<(1-cutoff r)+cutoff r*(1/(2-r)^2) := by
     by_cases h : cutoff r=1
     · simpa [h] using hp

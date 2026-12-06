@@ -13,22 +13,20 @@ open Set TopologicalSpace FramingCoordinates
 open ActualFillingCollar ActualFillingInteriors SmoothFillingTransitions ActualSmoothPatches
 open TorusSeamAtlas (OneModel BoundaryModel SeamModel)
 open scoped Manifold ContDiff Topology
+set_option maxHeartbeats 1500000
 
 local instance : Fact (Module.finrank ℝ ℂ = 1+1) := finrank_real_complex_fact'
 
-abbrev AModel := ModelProd ℂ OneModel
-abbrev SModel := TorusSeamAtlas.Model
+abbrev AModel := ℂ × OneModel
+abbrev SModel := (OneModel × OneModel) × ℝ
+abbrev AH := ModelProd ℂ OneModel
+abbrev SH := TorusSeamAtlas.Model
 abbrev E := EuclideanSpace ℝ (Fin 3)
-
-theorem ambient_model_eq : AmbientModel=𝓘(ℝ,AModel) := by
-  rw [modelWithCornersSelf_prod]
-theorem seam_model_eq : SeamModel=𝓘(ℝ,SModel) := by
-  simp only [← modelWithCornersSelf_prod]
 
 def linearA : AModel ≃L[ℝ] E :=
   ContinuousLinearEquiv.ofFinrankEq (by
     change Module.finrank ℝ (ℂ × OneModel)=Module.finrank ℝ E
-    simp [Module.finrank_prod,finrank_real_complex,finrank_euclideanSpace_fin])
+    simp [Module.finrank_prod,Complex.finrank_real_complex,finrank_euclideanSpace_fin])
 
 def linearS : SModel ≃L[ℝ] E :=
   ContinuousLinearEquiv.ofFinrankEq (by
@@ -40,77 +38,80 @@ variable {X M N K : Type*} [TopologicalSpace X] [TopologicalSpace M] [Topologica
   [TopologicalSpace K]
 variable {A B C : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup B] [NormedSpace ℝ B] [NormedAddCommGroup C] [NormedSpace ℝ C]
-variable [ChartedSpace A M] [ChartedSpace B N] [ChartedSpace C K]
+variable {HA HB HC : Type*} [TopologicalSpace HA] [TopologicalSpace HB] [TopologicalSpace HC]
+variable [ChartedSpace HA M] [ChartedSpace HB N] [ChartedSpace HC K]
+variable {IA : ModelWithCorners ℝ A HA} {IB : ModelWithCorners ℝ B HB} {IC : ModelWithCorners ℝ C HC}
 
 theorem smooth_trans (p : PartialHomeomorph M N) (q : PartialHomeomorph N K)
-    (hp : ContMDiffOn 𝓘(ℝ,A) 𝓘(ℝ,B) ∞ p p.source)
-    (hq : ContMDiffOn 𝓘(ℝ,B) 𝓘(ℝ,C) ∞ q q.source) :
-    ContMDiffOn 𝓘(ℝ,A) 𝓘(ℝ,C) ∞ (p.trans q) (p.trans q).source := by
+    (hp : ContMDiffOn IA IB ∞ p p.source)
+    (hq : ContMDiffOn IB IC ∞ q q.source) :
+    ContMDiffOn IA IC ∞ (p.trans q) (p.trans q).source := by
   rw [PartialHomeomorph.trans_source]
   exact hq.comp (hp.mono inter_subset_left) inter_subset_right
 
 theorem self_transition_smooth (p : PartialHomeomorph X M) :
-    ContMDiffOn 𝓘(ℝ,A) 𝓘(ℝ,A) ∞ (p.symm.trans p) (p.symm.trans p).source := by
+    ContMDiffOn IA IA ∞ (p.symm.trans p) (p.symm.trans p).source := by
   apply contMDiffOn_id.congr
   intro y hy
   exact p.right_inv ((show y ∈ p.target ∩ p.symm ⁻¹' p.source from hy).1)
 
 theorem disjoint_transition_smooth (p : PartialHomeomorph X M) (q : PartialHomeomorph X N)
     (h : Disjoint p.source q.source) :
-    ContMDiffOn 𝓘(ℝ,A) 𝓘(ℝ,B) ∞ (p.symm.trans q) (p.symm.trans q).source := by
+    ContMDiffOn IA IB ∞ (p.symm.trans q) (p.symm.trans q).source := by
   intro y hy
   have hh : y∈p.target ∩ p.symm ⁻¹' q.source := hy
   exact False.elim (Set.disjoint_left.mp h (p.symm_mapsTo hh.1) hh.2)
 
-variable [IsManifold 𝓘(ℝ,A) ∞ M] [IsManifold 𝓘(ℝ,B) ∞ N]
+variable [IsManifold IA ∞ M] [IsManifold IB ∞ N]
+variable [IA.Boundaryless] [IB.Boundaryless]
 
-def linearChart (L : A ≃L[ℝ] E) (x : M) : PartialHomeomorph M E :=
-  (chartAt A x).trans L.toHomeomorph.toPartialHomeomorph
+def linearChart (I : ModelWithCorners ℝ A HA) [I.Boundaryless]
+    (L : A ≃L[ℝ] E) (x : M) : PartialHomeomorph M E :=
+  ((chartAt HA x).trans I.toHomeomorph.toPartialHomeomorph).trans L.toHomeomorph.toPartialHomeomorph
 
 theorem linearChart_source (L : A ≃L[ℝ] E) (x : M) :
-    (linearChart L x).source=(chartAt A x).source := by
-  rw [linearChart,PartialHomeomorph.trans_source,Homeomorph.toPartialHomeomorph_source]
-  simp
+    (linearChart IA L x).source=(chartAt HA x).source := by
+  simp [linearChart,PartialHomeomorph.trans_source]
 
 theorem linearChart_smooth (L : A ≃L[ℝ] E) (x : M) :
-    ContMDiffOn 𝓘(ℝ,A) 𝓘(ℝ,E) ∞ (linearChart L x) (linearChart L x).source :=
-  smooth_trans _ _ (contMDiffOn_chart (I := 𝓘(ℝ,A)) (n := ∞))
-    L.contDiff.contMDiff.contMDiffOn
+    ContMDiffOn IA 𝓘(ℝ,E) ∞ (linearChart IA L x) (linearChart IA L x).source := by
+  unfold linearChart
+  apply smooth_trans
+  · apply smooth_trans
+    · exact contMDiffOn_chart (I := IA) (n := ∞)
+    · exact contMDiff_model.contMDiffOn
+  · exact L.contDiff.contMDiff.contMDiffOn
 
 theorem linearChart_inverse_smooth (L : A ≃L[ℝ] E) (x : M) :
-    ContMDiffOn 𝓘(ℝ,E) 𝓘(ℝ,A) ∞ (linearChart L x).symm (linearChart L x).target := by
-  change ContMDiffOn 𝓘(ℝ,E) 𝓘(ℝ,A) ∞ (linearChart L x).symm (linearChart L x).symm.source
-  rw [linearChart,PartialHomeomorph.trans_symm_eq_symm_trans_symm]
-  exact smooth_trans _ _ L.symm.contDiff.contMDiff.contMDiffOn
-    (contMDiffOn_chart_symm (I := 𝓘(ℝ,A)) (n := ∞))
+    ContMDiffOn 𝓘(ℝ,E) IA ∞ (linearChart IA L x).symm (linearChart IA L x).target := by
+  change ContMDiffOn 𝓘(ℝ,E) IA ∞ (linearChart IA L x).symm (linearChart IA L x).symm.source
+  simp only [linearChart,PartialHomeomorph.trans_symm_eq_symm_trans_symm]
+  apply smooth_trans
+  · exact L.symm.contDiff.contMDiff.contMDiffOn
+  · apply smooth_trans
+    · exact contMDiff_model_symm.contMDiffOn
+    · exact contMDiffOn_chart_symm (I := IA) (n := ∞)
 
 /-- A pair of independently defined manifold-valued patches produces
 compatible vector-valued charts whenever its actual overlap is smooth. -/
 theorem chart_transition (p : PartialHomeomorph X M) (q : PartialHomeomorph X N)
     (L : A ≃L[ℝ] E) (L' : B ≃L[ℝ] E) (x : M) (y : N)
-    (h : ContMDiffOn 𝓘(ℝ,A) 𝓘(ℝ,B) ∞ (p.symm.trans q) (p.symm.trans q).source) :
-    ContDiffOn ℝ ∞ ((p.trans (linearChart L x)).symm.trans (q.trans (linearChart L' y)))
-      ((p.trans (linearChart L x)).symm.trans (q.trans (linearChart L' y))).source := by
+    (h : ContMDiffOn IA IB ∞ (p.symm.trans q) (p.symm.trans q).source) :
+    ContDiffOn ℝ ∞ ((p.trans (linearChart IA L x)).symm.trans (q.trans (linearChart IB L' y)))
+      ((p.trans (linearChart IA L x)).symm.trans (q.trans (linearChart IB L' y))).source := by
   apply contMDiffOn_iff_contDiffOn.mp
   simp only [PartialHomeomorph.trans_symm_eq_symm_trans_symm,PartialHomeomorph.trans_assoc]
   rw [← PartialHomeomorph.trans_assoc p.symm]
-  exact smooth_trans _ _ (linearChart_inverse_smooth L x)
-    (smooth_trans _ _ h (linearChart_smooth L' y))
+  exact smooth_trans _ _ (linearChart_inverse_smooth (IA := IA) L x)
+    (smooth_trans _ _ h (linearChart_smooth (IA := IB) L' y))
 end General
 
-local instance ambientManifold : IsManifold 𝓘(ℝ,AModel) ∞ Ambient := by
-  rw [← ambient_model_eq]
-  infer_instance
-local instance seamManifold : IsManifold 𝓘(ℝ,SModel) ∞ (Boundary × ℝ) := by
-  rw [← seam_model_eq]
-  infer_instance
-
 def chartL (h : Angular) (x : Ambient) : PartialHomeomorph (Q h) E :=
-  (leftPatch h).trans (linearChart linearA x)
+  (leftPatch h).trans (linearChart AmbientModel linearA x)
 def chartR (h : Angular) (x : Ambient) : PartialHomeomorph (Q h) E :=
-  (rightPatch h).trans (linearChart linearA x)
+  (rightPatch h).trans (linearChart AmbientModel linearA x)
 def chartS (h : Angular) (x : Boundary × ℝ) : PartialHomeomorph (Q h) E :=
-  (seamPatch h).trans (linearChart linearS x)
+  (seamPatch h).trans (linearChart SeamModel linearS x)
 
 def charts (h : Angular) : Set (PartialHomeomorph (Q h) E) :=
   range (chartL h) ∪ range (chartR h) ∪ range (chartS h)
@@ -125,18 +126,19 @@ theorem chartS_mem (h : Angular) (x : Boundary × ℝ) : chartS h x∈charts h :
 theorem chartL_cover (h : Angular) (q : Q h) (hq : q∈(leftPatch h).source) :
     q∈(chartL h (leftPatch h q)).source := by
   rw [chartL,PartialHomeomorph.trans_source,linearChart_source]
-  exact ⟨hq,mem_chart_source AModel _⟩
+  exact ⟨hq,mem_chart_source AH _⟩
 theorem chartR_cover (h : Angular) (q : Q h) (hq : q∈(rightPatch h).source) :
     q∈(chartR h (rightPatch h q)).source := by
   rw [chartR,PartialHomeomorph.trans_source,linearChart_source]
-  exact ⟨hq,mem_chart_source AModel _⟩
+  exact ⟨hq,mem_chart_source AH _⟩
 theorem chartS_cover (h : Angular) (q : Q h) (hq : q∈(seamPatch h).source) :
     q∈(chartS h (seamPatch h q)).source := by
   rw [chartS,PartialHomeomorph.trans_source,linearChart_source]
-  exact ⟨hq,mem_chart_source SModel _⟩
+  exact ⟨hq,mem_chart_source SH _⟩
 
-def chosenChart (h : Angular) (q : Q h) : PartialHomeomorph (Q h) E :=
-  if q∈(leftPatch h).source then chartL h (leftPatch h q)
+def chosenChart (h : Angular) (q : Q h) : PartialHomeomorph (Q h) E := by
+  classical
+  exact if q∈(leftPatch h).source then chartL h (leftPatch h q)
   else if q∈(rightPatch h).source then chartR h (rightPatch h q)
   else chartS h (seamPatch h q)
 
@@ -166,48 +168,25 @@ instance fillingCharted (h : Angular) : ChartedSpace E (Q h) where
   mem_chart_source := chosen_source h
   chart_mem_atlas := chosen_mem h
 
-theorem left_seam_smooth (h : Boundary ≃ₘ⟮BoundaryModel,BoundaryModel⟯ Boundary) :
-    ContMDiffOn 𝓘(ℝ,AModel) 𝓘(ℝ,SModel) ∞ (leftToSeam h.toHomeomorph)
-      (leftToSeam h.toHomeomorph).source := by
-  rw [← ambient_model_eq,← seam_model_eq]
-  exact leftToSeam_smooth h
-theorem seam_left_smooth (h : Boundary ≃ₘ⟮BoundaryModel,BoundaryModel⟯ Boundary) :
-    ContMDiffOn 𝓘(ℝ,SModel) 𝓘(ℝ,AModel) ∞
-      ((seamPatch h.toHomeomorph).symm.trans (leftPatch h.toHomeomorph))
-      ((seamPatch h.toHomeomorph).symm.trans (leftPatch h.toHomeomorph)).source := by
-  rw [← ambient_model_eq,← seam_model_eq]
-  exact leftToSeam_inverse_smooth h
-
-theorem right_seam_smooth (h : Angular) :
-    ContMDiffOn 𝓘(ℝ,AModel) 𝓘(ℝ,SModel) ∞ (rightToSeam h)
-      (rightToSeam h).source := by
-  rw [← ambient_model_eq,← seam_model_eq]
-  exact rightToSeam_smooth h
-theorem seam_right_smooth (h : Angular) :
-    ContMDiffOn 𝓘(ℝ,SModel) 𝓘(ℝ,AModel) ∞
-      ((seamPatch h).symm.trans (rightPatch h))
-      ((seamPatch h).symm.trans (rightPatch h)).source := by
-  rw [← ambient_model_eq,← seam_model_eq]
-  exact rightToSeam_inverse_smooth h
-
 /-- Pairwise compatibility of the actual atlas, with all nine types
 of overlaps accounted for. The two opposite interiors do not meet. -/
 theorem filling_compatible (h : Boundary ≃ₘ⟮BoundaryModel,BoundaryModel⟯ Boundary)
     (e f : PartialHomeomorph (Q h.toHomeomorph) E)
     (he : e∈charts h.toHomeomorph) (hf : f∈charts h.toHomeomorph) :
     ContDiffOn ℝ ∞ (e.symm.trans f) (e.symm.trans f).source := by
+  classical
   rcases he with (⟨x,rfl⟩|⟨x,rfl⟩)|⟨x,rfl⟩ <;>
     rcases hf with (⟨y,rfl⟩|⟨y,rfl⟩)|⟨y,rfl⟩
   · exact chart_transition _ _ linearA linearA x y (self_transition_smooth _)
   · exact chart_transition _ _ linearA linearA x y
       (disjoint_transition_smooth _ _ (interior_patches_disjoint h.toHomeomorph))
-  · exact chart_transition _ _ linearA linearS x y (left_seam_smooth h)
+  · exact chart_transition _ _ linearA linearS x y (leftToSeam_smooth h)
   · exact chart_transition _ _ linearA linearA x y
       (disjoint_transition_smooth _ _ (interior_patches_disjoint h.toHomeomorph).symm)
   · exact chart_transition _ _ linearA linearA x y (self_transition_smooth _)
-  · exact chart_transition _ _ linearA linearS x y (right_seam_smooth _)
-  · exact chart_transition _ _ linearS linearA x y (seam_left_smooth h)
-  · exact chart_transition _ _ linearS linearA x y (seam_right_smooth _)
+  · exact chart_transition _ _ linearA linearS x y (rightToSeam_smooth _)
+  · exact chart_transition _ _ linearS linearA x y (leftToSeam_inverse_smooth h)
+  · exact chart_transition _ _ linearS linearA x y (rightToSeam_inverse_smooth _)
   · exact chart_transition _ _ linearS linearS x y (self_transition_smooth _)
 
 /-- The actual quotient with its original topology is a smooth

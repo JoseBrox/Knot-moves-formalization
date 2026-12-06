@@ -32,11 +32,10 @@ def arg (p : Parameter) : Torus :=
    p.2.2)
 
 theorem arg_continuousAt (p : Parameter) (h : scale p≠0) : ContinuousAt arg p := by
-  apply ContinuousAt.prodMk
-  · apply ContinuousAt.subtype_mk
-    exact (scale_continuous.continuousAt.inv₀ h).smul
+  have hz : ContinuousAt (fun q : Parameter => (scale q)⁻¹ • q.2.1.val) p :=
+    (scale_continuous.continuousAt.inv₀ h).smul
       (continuous_subtype_val.comp continuous_snd.fst).continuousAt
-  · exact continuous_snd.snd.continuousAt
+  exact (hz.subtype_mk _).prodMk continuous_snd.snd.continuousAt
 
 variable (H : Torus ≃ₜ Torus)
 

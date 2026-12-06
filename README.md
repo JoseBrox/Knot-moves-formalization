@@ -8,13 +8,15 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **23** | In progress |
-| Entire paper (cumulative, including Figure 2) | **23** | In progress; Figure 2 first |
+| First image — Figure 2 | **24** | In progress |
+| Entire paper (cumulative, including Figure 2) | **24** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 23):** 65 audited declarations on affine seam, compactly supported detour, protected rays, general two-stage framed tube transport and the actual radial collar and embedded band. Source-specific two-stage transport, the red checker open chart and compactly supported smooth local R1/R2/R3 models have candidate implementations under review. Actual cancellation identification with B, red comparison with D and uniform marked-move/global smooth soundness remain open. See [active handoff](docs/HANDOFF.md).
+**Latest checkpoint (prompt 24, initial recovery):** Local pinned Lean/Mathlib is operational. The previous aggregate geometry run compiled all modules but failed an ambiguous short-name axiom audit; the exact name is now checked. Source-specific slide and cancellation, red output comparison and uniform smooth soundness remain under development. See [active handoff](docs/HANDOFF.md).
+
+**Previous checkpoint (prompt 23):** 65 audited declarations on affine seam, compactly supported detour, protected rays, general two-stage framed tube transport and the actual radial collar and embedded band. Source-specific two-stage transport, the red checker open chart and compactly supported smooth local R1/R2/R3 models have candidate implementations under review. Actual cancellation identification with B, red comparison with D and uniform marked-move/global smooth soundness remain open. See [active handoff](docs/HANDOFF.md).
 
 **Previous checkpoint (prompt 22):** 44 named declarations integrated, proving actual filled-collar coordinates, staged framed tube transport and the actual exterior band neighborhood. Seven exact review candidates develop the two-stage detour through overlapping actual neighborhoods. Their audits are not yet accepted. Actual framed slide and A/B cancellation, red output comparison and uniform smooth soundness remain open. See [active handoff](docs/HANDOFF.md).
 

@@ -1,8 +1,8 @@
-# Active handoff — Figure 2, prompt 23
+# Active handoff — Figure 2, prompt 24
 
 Read this alongside [WORKFLOW.md](../WORKFLOW.md), the first 45 lines of [PLAN.md](PLAN.md) and the scorecard in [README.md](../README.md). Historical detail: [STATUS.md](../results/STATUS.md), [PROMPTS.md](../results/PROMPTS.md), [Geometry README](../Geometry/README.md). Do not load those large append-only documents wholesale into a model context. Verify current main and review head SHAs before use.
 
-**Status:** Figure 2 not complete. Human task prompts: 23 (whole-paper cumulative 23). Technical interruption resumptions are not counted. No source transcription changed. Acceptance: every integer m, faithful independently reviewed source diagrams, actual geometric move soundness, framing transport, independently defined compatible smooth surgery manifolds, audited final theorem; no placeholders, extra axioms, native decision procedures or assumptions equivalent to the target.
+**Status:** Figure 2 not complete. Human task prompts: 24 (whole-paper cumulative 24). Technical interruption resumptions are not counted. No source transcription changed. Acceptance: every integer m, faithful independently reviewed source diagrams, actual geometric move soundness, framing transport, independently defined compatible smooth surgery manifolds, audited final theorem; no placeholders, extra axioms, native decision procedures or assumptions equivalent to the target.
 
 ## Accepted since prompt 20
 
@@ -35,7 +35,7 @@ Prompt 22 accepted total: 44 named declarations.
 - BlueRadialCollarChart: 15 declarations, exact `f748e98b0c244b78ec0bc4bfece37897c95a5fd2`, [47710055432](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47710055432).
 - BlueRadialBand: 12 declarations, exact `f498e260be2d10c30f250fae27e865deb3437ade`, [47710059516](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47710059516).
 
-Prompt 23 accepted total: **65 named declarations**. Exact module audits passed with permitted axioms; source blobs and shared dependencies were matched to main. Aggregate geometry audit [47711660139](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47711660139) for `ef835c46c39e9588618ac00a9496ce4de455fe1e` remained pending; the certificate, relative-isotopy and uniform closed-family audits passed.
+Prompt 23 accepted total: **65 named declarations**. Exact module audits passed with permitted axioms; source blobs and shared dependencies were matched to main. Aggregate geometry audit [47711660139](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47711660139) for `ef835c46c39e9588618ac00a9496ce4de455fe1e` compiled all modules but failed the final audit-script assertion `('affineChart', 2)` because the older short name also matched the new `BlueSeamAffine.affineChart`. The old name is now qualified as `RedRoundCoordinates.affineChart`; no axiom policy changed. The certificate, relative-isotopy and uniform closed-family audits passed.
 
 ## Outstanding review branches
 

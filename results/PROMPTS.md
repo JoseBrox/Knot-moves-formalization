@@ -29,6 +29,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 21 | Figure 2 | Construct the actual three-dimensional detour neighborhood and transport framed tubes to B; identify red output with D; establish uniform smooth marked-move soundness. | 21 | 21 |
 | 22 | Figure 2 | Complete seam-compatible neighborhood, actual framed slide and cancellation to B; identify red replacement with D; establish uniform smooth marked-move soundness. | 22 | 22 |
 | 23 | Figure 2 | Complete two-stage ambient motion, framed tube transport and cancellation to B; identify red replacement with D; establish uniform smooth marked-move soundness. | 23 | 23 |
+| 24 | Figure 2 | Verify source-specific two-stage motion, transported framing and cancellation to B; identify red output with D; establish uniform smooth marked-move soundness using local Lean. | 24 | 24 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

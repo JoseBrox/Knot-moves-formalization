@@ -44,7 +44,10 @@ def chart : Space ≃ₜ Space where
     simp only [h]
     apply Prod.ext
     · apply Prod.ext
-      · field_simp [(denom_pos (1/2+(5/2)*d)).ne'] <;> ring
+      · have hd : denom (1/2+(5/2)*d)≠0 := (denom_pos _).ne'
+        change (1/2+s*denom (1/2+(5/2)*d)-1/2)/denom (1/2+(5/2)*d)=s
+        rw [show (1/2+s*denom (1/2+(5/2)*d)-1/2)=s*denom (1/2+(5/2)*d) by ring]
+        exact mul_div_cancel_right₀ _ hd
       · rfl
     · ring
   continuous_toFun := by
@@ -250,10 +253,14 @@ theorem endpoint_fixed (t : Time) :
     motion t (rightEdge zeroTime)=rightEdge zeroTime ∧
     motion t (rightEdge oneTime)=rightEdge oneTime := by
   constructor <;> rw [right_value]
-  · have hf : far (zeroTime.val-1/2)=1 := far_outer _ (by norm_num [zeroTime])
-    simp [wanted,hf,rightEdge,zeroTime]
-  · have hf : far (oneTime.val-1/2)=1 := far_outer _ (by norm_num [oneTime])
-    simp [wanted,hf,rightEdge,oneTime]
+  · have hf : far (zeroTime.val-1/2)=1 := far_outer _ (by change 1/2≤|(0:ℝ)-1/2|; norm_num [abs_of_nonpos])
+    unfold wanted
+    rw [hf]
+    norm_num [rightEdge,zeroTime]
+  · have hf : far (oneTime.val-1/2)=1 := far_outer _ (by change 1/2≤|(1:ℝ)-1/2|; norm_num [abs_of_nonneg])
+    unfold wanted
+    rw [hf]
+    norm_num [rightEdge,oneTime]
 
 def otherEdges : Set Space :=
   {p | 0≤p.1.1 ∧ p.1.1≤1 ∧ 0≤p.1.2 ∧ p.1.2≤1 ∧ p.2=0 ∧
@@ -263,13 +270,15 @@ theorem far_endpoint (s : ℝ) (hs : |s|≤1/2) :
     ((2-far s,1/2+s*far s),0)∈otherEdges := by
   obtain ⟨h0,h1⟩ := far_bounds s
   have hb : |s*far s|≤1/2 := by
-    rw [abs_mul,abs_of_nonneg (by linarith)]
+    rw [abs_mul,abs_of_nonneg (show 0≤far s by linarith)]
     by_cases h : |s|≤1/4
     · rw [far_middle _ h]; linarith
     · have h' : 1/4≤|s| := le_of_lt (lt_of_not_ge h)
       have hd : 2*|s|≠0 := by linarith
       rw [far_side _ h' hs]
-      have he : |s|*(1/(2*|s|))=1/2 := by field_simp [hd,show |s|≠0 by linarith]
+      have he : |s| * (1/(2*|s|))=1/2 := by
+        have hn : |s| ≠ 0 := by linarith
+        field_simp [hn] <;> ring
       rw [he]
   have hb' := abs_le.mp hb
   refine ⟨by linarith,by linarith,by linarith [hb'.1],by linarith [hb'.2],rfl,?_⟩
@@ -287,12 +296,14 @@ theorem far_endpoint (s : ℝ) (hs : |s|≤1/2) :
 
 theorem endpoint_image_subset : range (fun v : Time => motion oneTime (rightEdge v))⊆otherEdges := by
   rintro _ ⟨v,rfl⟩
+  change motion oneTime (rightEdge v)∈otherEdges
   rw [right_end]
   exact far_endpoint _ (abs_le.mpr ⟨by linarith [v.property.1],by linarith [v.property.2]⟩)
 
 theorem endpoint_image_surjective (p : Space) (hp : p∈otherEdges) :
     ∃ v : Time,motion oneTime (rightEdge v)=p := by
   rcases p with ⟨⟨x,y⟩,z⟩
+  change 0≤x ∧ x≤1 ∧ 0≤y ∧ y≤1 ∧ z=0 ∧ (x=0 ∨ y=0 ∨ y=1) at hp
   obtain ⟨hx,hx',hy,hy',rfl,hside⟩ := hp
   let d : ℝ := 2-x
   have hd : 0<d := by dsimp [d]; linarith

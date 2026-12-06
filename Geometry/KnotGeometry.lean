@@ -97,3 +97,4 @@ import KnotGeometry.CoreMeridianCancellation
 import KnotGeometry.RelativeMeridianCancellation
 import KnotGeometry.NestedGluing
 import KnotGeometry.BlueRoundCoordinates
+import KnotGeometry.LocalTubeCancellation

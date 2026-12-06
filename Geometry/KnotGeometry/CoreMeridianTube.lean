@@ -8,7 +8,7 @@ a meridian circle, with its normal tube carried by the exchange.
 The simultaneous filling comparison is a separate module. -/
 noncomputable section
 namespace KnotGeometry.CoreMeridianTube
-open Set FramedTubes CoreTubeFilling
+open Set FramedTubes CoreTubeFilling FramingCoordinates
 
 variable (r : ℝ) (hr : 0<r) (hr' : r<1)
 

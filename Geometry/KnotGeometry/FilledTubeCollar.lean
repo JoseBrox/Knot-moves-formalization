@@ -129,7 +129,7 @@ theorem right_interior_open : IsOpen (right Q '' tubeInterior) := by
     ((continuous_subtype_val.comp (continuous_fst : Continuous (Prod.fst : Torus → Disk))).norm)
     (continuous_const : Continuous (fun _ : Torus => (1:ℝ)))
   exact (Topology.IsOpenEmbedding.inr :
-    Topology.IsOpenEmbedding (Sum.inr : Outer Q (∅ : Set X) → Outer Q (∅ : Set X) ⊕ Torus)).isOpenMap _ ho
+    Topology.IsOpenEmbedding (Sum.inr : Torus → Outer Q (∅ : Set X) ⊕ Torus)).isOpenMap _ ho
 
 /-- Actual enlarged new tube in the independently defined ordinary
 surgery quotient of the inner source tube. -/

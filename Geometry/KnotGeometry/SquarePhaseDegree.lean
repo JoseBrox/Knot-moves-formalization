@@ -96,9 +96,10 @@ theorem correction_invariant (F G : Perimeter → Circle)
           ((hG.comp hp).mul (unitExp_continuous.comp (ha.comp hp))) :=
         phaseChange_congr _ _ (fun t => he (p t))
       _ = _ := by
-        rw [phaseChange_mul]
-        have h := phaseChange_exp (fun t => a (p t)) (ha.comp hp)
-        rw [h]
+        rw [phaseChange_mul (fun t => G (p t)) (fun t => unitExp (a (p t)))
+          (hG.comp hp) (unitExp_continuous.comp (ha.comp hp))]
+        rw [phaseChange_exp (fun t => a (p t)) (ha.comp hp)]
+        rfl
   change phaseChange (F ∘ bottom) _+phaseChange (F ∘ right) _-
     phaseChange (F ∘ top) _-phaseChange (F ∘ left) _ =
     phaseChange (G ∘ bottom) _+phaseChange (G ∘ right) _-
@@ -118,6 +119,7 @@ theorem changeAngle_pow (F : Perimeter → Circle) (hF : Continuous F) (k : ℤ)
   have ht := phaseChange_zpow (fun t => F (top t)) (hF.comp top_continuous) k
   have hl := phaseChange_zpow (fun t => F (left t)) (hF.comp left_continuous) k
   rw [hb,hr,ht,hl]
+  simp only [Function.comp_def]
   ring
 
 theorem changeAngle_const_mul (F : Perimeter → Circle) (hF : Continuous F) (w : Circle) :
@@ -129,7 +131,7 @@ theorem changeAngle_const_mul (F : Perimeter → Circle) (hF : Continuous F) (w 
 def xy (p : XY) : ℂ := ⟨p.1,p.2⟩
 theorem xy_continuous : Continuous xy := by
   convert (Complex.continuous_ofReal.comp continuous_fst).add
-    ((Complex.continuous_ofReal.comp continuous_snd).mul continuous_const) using 1
+    ((Complex.continuous_ofReal.comp continuous_snd).mul (continuous_const : Continuous (fun _ : XY => Complex.I))) using 1
   funext p
   apply Complex.ext <;> simp [xy,Complex.mul_re,Complex.mul_im]
 

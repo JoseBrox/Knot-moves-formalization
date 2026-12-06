@@ -274,7 +274,8 @@ theorem localTube_continuous (ρ : ℝ) (hρ : 0<ρ) (i : Fin 3) :
     apply Continuous.subtype_mk
     change Continuous (fun p : Local ρ i => (⟨(normal i p.val).2.1/ρ,(normal i p.val).2.2/ρ⟩:ℂ))
     convert (Complex.continuous_ofReal.comp (hn.snd.fst.div_const ρ)).add
-      ((Complex.continuous_ofReal.comp (hn.snd.snd.div_const ρ)).mul continuous_const) using 1
+      ((Complex.continuous_ofReal.comp (hn.snd.snd.div_const ρ)).mul
+         (continuous_const : Continuous (fun _ : Local ρ i => Complex.I))) using 1
     funext p
     apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im]
   have hs : Continuous (fun t : Time => sample (edge i) t) :=

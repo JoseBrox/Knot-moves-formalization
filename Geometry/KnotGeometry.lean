@@ -121,3 +121,4 @@ import KnotGeometry.DetourRectangle
 import KnotGeometry.RedRelativeIsotopy
 import KnotGeometry.ClosedSeam
 import KnotGeometry.RelativeChartMotion
+import KnotGeometry.ArcStretch

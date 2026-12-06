@@ -69,3 +69,4 @@ import KnotGeometry.RedLocalNormal
 import KnotGeometry.RelativeFramingTransport
 import KnotGeometry.ActualFillingRotation
 import KnotGeometry.SequentialGluing
+import KnotGeometry.ActualSourceFraming

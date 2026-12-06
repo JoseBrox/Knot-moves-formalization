@@ -151,9 +151,9 @@ theorem red_first_ge (x : Torus) : R.r≤‖(tubeMap R x).val.1‖ := by
     simpa only [mul_one] using mul_le_mul_of_nonneg_left hx R.s_pos.le
   by_contra! hn
   have ha := mul_pos (sub_pos.mpr hn)
-    (add_pos_of_pos_of_nonneg R.r_pos (norm_nonneg _))
+    (add_pos_of_pos_of_nonneg R.r_pos (norm_nonneg (tubeMap R x).val.1))
   have hb := mul_nonneg (sub_nonneg.mpr hs)
-    (add_nonneg R.s_pos.le (mul_nonneg R.s_pos.le (norm_nonneg _)))
+    (add_nonneg R.s_pos.le (mul_nonneg R.s_pos.le (norm_nonneg x.1.val)))
   nlinarith [R.sum_sq]
 
 def redComp (x : Torus) : SComp :=

@@ -1,5 +1,6 @@
 import KnotGeometry.SlabMoves
 import KnotGeometry.GeometricBraid
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! A supported smooth ambient cancellation of a circular two-strand
 Reidemeister-II model. The two opposite exchanges are realized by
@@ -58,8 +59,11 @@ theorem rotate_add (c t u : ℝ) (p : Plane) :
   let a := Real.pi*t*cutoff c p
   let b := Real.pi*u*cutoff c p
   have he : Real.pi*(t+u)*cutoff c p=a+b := by dsimp [a,b]; ring
-  unfold rotate
-  rw [cutoff_rotate,he]
+  change (c+Real.cos (Real.pi*t*cutoff c (rotate c u p))*((rotate c u p).1-c)-
+    Real.sin (Real.pi*t*cutoff c (rotate c u p))*(rotate c u p).2,
+    Real.sin (Real.pi*t*cutoff c (rotate c u p))*((rotate c u p).1-c)+
+    Real.cos (Real.pi*t*cutoff c (rotate c u p))*(rotate c u p).2)=rotate c (t+u) p
+  rw [cutoff_rotate]
   change
     (c+Real.cos a*(c+Real.cos b*(p.1-c)-Real.sin b*p.2-c)-
       Real.sin a*(Real.sin b*(p.1-c)+Real.cos b*p.2),
@@ -87,8 +91,12 @@ theorem rotate_smooth (c : ℝ) :
   have hx : ContDiff ℝ ∞ (fun p : ℝ × Plane => p.2.1-c) :=
     contDiff_snd.fst.sub contDiff_const
   have hy : ContDiff ℝ ∞ (fun p : ℝ × Plane => p.2.2) := contDiff_snd.snd
-  exact ((contDiff_const.add (h.cos.mul hx)).sub (h.sin.mul hy)).prodMk
-    ((h.sin.mul hx).add (h.cos.mul hy))
+  have hc : ContDiff ℝ ∞ (fun p : ℝ × Plane => Real.cos (Real.pi*p.1*cutoff c p.2)) :=
+    Real.contDiff_cos.comp h
+  have hs : ContDiff ℝ ∞ (fun p : ℝ × Plane => Real.sin (Real.pi*p.1*cutoff c p.2)) :=
+    Real.contDiff_sin.comp h
+  exact ((contDiff_const.add (hc.mul hx)).sub (hs.mul hy)).prodMk
+    ((hs.mul hx).add (hc.mul hy))
 
 def planar (c : ℝ) : PlanarMotion where
   forward := fun p => rotate c p.1 p.2
@@ -100,7 +108,10 @@ def planar (c : ℝ) : PlanarMotion where
     intro t p
     rw [rotate_add,add_neg_cancel,rotate_zero]
   smooth_forward := rotate_smooth c
-  smooth_backward := (rotate_smooth c).comp (contDiff_fst.neg.prodMk contDiff_snd)
+  smooth_backward := by
+    have hc : ContDiff ℝ ∞ (fun p : ℝ × Plane => (-p.1,p.2)) :=
+      contDiff_fst.neg.prodMk contDiff_snd
+    exact (rotate_smooth c).comp hc
   start := rotate_zero c
 
 /-- The signed angular excursion of the two opposite crossings. -/
@@ -124,7 +135,7 @@ theorem excursion_right (x : ℝ) (hx : 2≤x) : excursion x=0 := by
 theorem excursion_first (x : ℝ) (hx : x≤1) :
     excursion x=Real.smoothTransition x := by
   unfold excursion
-  rw [Real.smoothTransition.zero_of_nonpos (by linarith),sub_zero]
+  rw [Real.smoothTransition.zero_of_nonpos (show x-1≤0 by linarith),sub_zero]
 
 theorem excursion_second (x : ℝ) (hx : 1≤x) :
     excursion x=1-Real.smoothTransition (x-1) := by

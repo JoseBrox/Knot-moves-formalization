@@ -21,9 +21,12 @@ Last completed aggregate main geometric run: [47691861031](https://github.com/Jo
 - BlueStagedTransport: 11 declarations, exact `401f956d2fb4edf77d9e959ed966f9bd9f130722`, [audit 47693661044](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47693661044).
 - BlueFilledCollar: 19 declarations, exact `174d71d6d1748c1eb5223f9da12efdc4e3a6e956`, [audit 47694257418](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694257418).
 
+- BlueBandChart: 14 declarations, exact `426b27a2fa4cd699b6e9cc3fde11de8ed9295b86`, [audit 47695202024](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47695202024).
+
+Prompt 22 accepted total: 44 named declarations.
+
 ## Outstanding review branches
 
-- `review/p21-blue-band-chart` at `426b27a2fa4cd699b6e9cc3fde11de8ed9295b86`: actual three-dimensional exterior band chart (positive band parameter), exact lower source line and open embedding in upper filling. Initial run [47692558326](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47692558326) failed on product extensionality, continuous-map types and ambiguous source namespace; second audit failed at two subtype projections, corrected candidate; prior audit [47693718315](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47693718315).
 
 - `review/p21-blue-seam-affine` at `af45d8ace5e5350f159ad34a2b104faa6ad10c3b`: explicit globally invertible affine cross-section interpolation, exact physical upper normal-sector and lower attaching coordinates. [47694436222](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694436222), pending. The new radialized band must be proved admissible; see the latest status entry and exact symbolic check.
 

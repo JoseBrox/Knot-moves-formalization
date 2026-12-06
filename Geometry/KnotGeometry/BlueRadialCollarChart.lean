@@ -52,17 +52,17 @@ theorem direction_shrink (s : ℝ) (hs : 0<s) (hs' : s≤1) (p : Rect) :
     exact mul_ne_zero hs.ne' h
   apply Subtype.ext
   rw [direction_value _ hh,direction_value _ h,xy_shrink,r_shrink]
-  apply Prod.ext <;> dsimp only <;> field_simp [hs.ne',h]
+  apply Prod.ext <;> dsimp only <;> field_simp [hs.ne',h] <;> ring
 
 theorem disk_shrink (B : Perimeter ≃ₜ Circle) (s : ℝ) (hs : 0<s) (hs' : s≤1) (p : Rect) :
     (diskChart B (shrink s hs.le hs' p)).val=s • (diskChart B p).val := by
   change diskVal B (shrink s hs.le hs' p)=s • diskVal B p
   unfold diskVal
-  rw [r_shrink,direction_shrink,mul_smul]
+  rw [r_shrink,direction_shrink s hs hs' p,mul_smul]
 
 theorem right_radial (B : Perimeter ≃ₜ Circle) (s : ℝ) (hs : 0<s) (hs' : s≤1) (v : Time) :
     (diskChart B (shrink s hs.le hs' (oneTime,v))).val=s • (B (right v)).val := by
-  rw [disk_shrink,chart_right]
+  rw [disk_shrink B s hs hs' (oneTime,v),chart_right]
   rfl
 
 #print axioms xy_shrink
@@ -275,7 +275,6 @@ theorem from_to (ρ : ℝ) (p : Model) : fromTarget ρ (toTarget ρ p)=p := by
   rw [Homeomorph.symm_apply_apply,CircleNormalChart.slope_angle]
   change ((back (coord p.val.1.1),back (coord p.val.1.2)),p.val.2)=p.val
   rw [back_coord,back_coord]
-  exact Prod.ext (Prod.ext rfl rfl) rfl
 
 theorem rect_from (ρ : ℝ) (t : Target) :
     toRect (fromTarget ρ t)=(BlueMeridianChart.chart ρ).symm t.val.1 := by
@@ -316,12 +315,14 @@ def embed (p : Model) : Filled (upper A.D) :=
   (actualCollar A).tube () (coordinates A.D.ρ p).val
 
 theorem embed_openEmbedding : Topology.IsOpenEmbedding (embed A) := by
-  letI : T2Space (Filled (upper A.D)) := by
-    letI : CompactSpace Sphere3 := by
-      have hc := isCompact_range meridionalSphere.continuous
-      rw [meridionalSphere.surjective.range_eq] at hc
-      exact ⟨hc⟩
-    exact ClosedSeam.filling_hausdorff (upper A.D)
+  letI : CompactSpace Sphere3 := by
+    have hc := isCompact_range meridionalSphere.continuous
+    rw [meridionalSphere.surjective.range_eq] at hc
+    exact ⟨hc⟩
+  letI : CompactSpace (Exterior (upper A.D)) :=
+    isCompact_iff_compactSpace.mp ((upper A.D).removed_open.isClosed_compl.isCompact)
+  letI : CompactSpace (Filled (upper A.D)) := inferInstance
+  letI : T2Space (Filled (upper A.D)) := ClosedSeam.filling_hausdorff (upper A.D)
   apply Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap
   · exact ((actualCollar A).continuous_tube ()).comp
       (continuous_subtype_val.comp (coordinates A.D.ρ).continuous)
@@ -364,7 +365,7 @@ theorem right_value (v : Time) :
     rw [right_rect]
     change (RadialDiskChart.diskChart (BlueMeridianChart.perimeter A.D.ρ)
       (shrink scale scale_pos.le scale_lt.le (oneTime,v))).val=_
-    rw [right_radial,BlueMeridianChart.perimeter_right]
+    rw [right_radial _ scale scale_pos scale_lt.le v,BlueMeridianChart.perimeter_right]
     rfl
   · exact CircleNormalChart.angle_zero
 

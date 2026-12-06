@@ -12,11 +12,11 @@ open CompactDetourMotion
 open scoped Topology
 set_option maxHeartbeats 6000000
 
-def protected (p : Space) : Prop :=
+def onProtectedRays (p : Space) : Prop :=
   (p.1.1=1 ∧ (p.1.2≤0 ∨ 1≤p.1.2)) ∨
     (1≤p.1.1 ∧ (p.1.2=1-p.1.1 ∨ p.1.2=p.1.1))
 
-theorem original_fixed (t : Time) (p : Space) (hp : protected p) :
+theorem original_fixed (t : Time) (p : Space) (hp : onProtectedRays p) :
     AmbientDetour.motion t p=p := by
   rcases p with ⟨⟨x,y⟩,z⟩
   change (x=1 ∧ (y≤0 ∨ 1≤y)) ∨ (1≤x ∧ (y=1-x ∨ y=x)) at hp
@@ -49,7 +49,7 @@ theorem original_fixed (t : Time) (p : Space) (hp : protected p) :
   rw [he,Homeomorph.symm_apply_apply]
 
 theorem compress_protected (e : ℝ) (he : 0<e) (p : Space)
-    (hp : protected p) : protected (compress e p) := by
+    (hp : onProtectedRays p) : onProtectedRays (compress e p) := by
   rcases p with ⟨⟨x,y⟩,z⟩
   change (x=1 ∧ (y≤0 ∨ 1≤y)) ∨ (1≤x ∧ (y=1-x ∨ y=x)) at hp
   change (compressReal e x=1 ∧ (compressReal e y≤0 ∨ 1≤compressReal e y)) ∨
@@ -70,7 +70,7 @@ theorem compress_protected (e : ℝ) (he : 0<e) (p : Space)
     exact ⟨by nlinarith [mul_nonneg he.le (sub_nonneg.mpr hx)],Or.inr rfl⟩
 
 theorem protected_preimage (e : ℝ) (he : 0<e) (p : Space)
-    (hp : protected (compress e p)) : protected p := by
+    (hp : onProtectedRays (compress e p)) : onProtectedRays p := by
   have hh := compress_protected e⁻¹ (inv_pos.mpr he) _ hp
   rwa [compress_inverse e he p] at hh
 
@@ -80,16 +80,16 @@ variable {U : Set Space}
 variable (F : ↥U → X) (hF : Topology.IsOpenEmbedding F)
 variable (e : ℝ) (he : 0<e) (hfit : ∀ p : K,compress e p.val∈U)
 
-theorem actual_protected (t : Time) (p : ↥U) (hp : protected p.val) :
+theorem actual_protected (t : Time) (p : ↥U) (hp : onProtectedRays p.val) :
     actualMotion F hF e he hfit t (F p)=F p := by
   by_cases h : F p∈F '' (liftBox e hfit '' inside)
   · obtain ⟨q,⟨k,hk,hq⟩,heq⟩ := h
     have hh : liftBox e hfit k=p := hF.injective ((congrArg F hq).trans heq)
-    have hpp : protected (compress e k.val) := by
-      change protected (liftBox e hfit k).val
+    have hpp : onProtectedRays (compress e k.val) := by
+      change onProtectedRays (liftBox e hfit k).val
       rw [hh]
       exact hp
-    have hk' : protected k.val := protected_preimage e he _ hpp
+    have hk' : onProtectedRays k.val := protected_preimage e he _ hpp
     have hfix : boxMotion t k=k := Subtype.ext (original_fixed t k.val hk')
     rw [← hh,actualMotion_on F hF e he hfit,hfix]
   · exact actualMotion_fixed F hF e he hfit t (F p) h

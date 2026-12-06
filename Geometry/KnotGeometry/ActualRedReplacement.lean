@@ -149,6 +149,7 @@ theorem source_core_range :
     refine ⟨domainHomeo _ p,?_⟩
     apply congrArg (plusExterior N.R)
     apply Subtype.ext
+    change sourceTube D.ρ (zeroDisk,domainHomeo _ p)=blackSphere p
     rw [sourceTube_core,Homeomorph.symm_apply_apply]
 
 /-- The actual target tube core is precisely the relative checker

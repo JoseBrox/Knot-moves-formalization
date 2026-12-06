@@ -14,7 +14,7 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 20, technical resumption):** 206 further audited declarations: the actual common-radius intrinsic A system and band–meridian detour surface, exact closed-tube avoidance, rectangle arc motion and Hausdorff/relative chart infrastructure, actual red relative isotopy to the plain checker twist, and fixed-collar smooth integer braids. The framed ambient slide, final D comparison and global smooth marked-move soundness remain open.
+**Latest checkpoint (prompt 20, technical resumption):** 230 further audited declarations: actual intrinsic A system and exact embedded detour rectangle, closed-tube avoidance, actual red relative isotopy with exact checker fibres, and fixed-collar smooth integer braids. The ambient framed slide, final D comparison and global smooth marked-move soundness remain open.
 
 **Previous checkpoint (prompt 19):** 40 further audited declarations: supported integer framing correction, actual simultaneous A source tubes, and a general intrinsic meridian test for flat horizontal reference sections. Figure 2 is not complete.
 
@@ -671,3 +671,14 @@ The following exact review revisions passed their restricted-axiom audits and ar
 | [DetourArc](https://github.com/JoseBrox/Knot-moves-formalization/blob/40c51d8bb232cd0fd22978aa82ba0613a3ae0209/Geometry/KnotGeometry/DetourArc.lean) | 12 | [47660180417](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47660180417) | 146115698576 |
 
 `BlueActualDetour.data_exists` now proves existence at a common small radius of the actual A system with intrinsic coefficients blue 0, upper 0, lower 0, red +1, the exact upper attaching normal longitude, all required closed-tube avoidance, and the band–attached-meridian surface in the ordinary upper surgery quotient. The surface map is continuous and injective; the verified ClosedSeam theorem applies to give a closed embedding. Its intersection with the entire lower core is exactly the marked attaching interval, and it misses the entire retained blue and red tubes. `DetourArc` proves a jointly continuous, injective-at-each-time motion of the attaching edge of an ordinary rectangle to its complementary three sides, with the two endpoints fixed and no meeting of the original edge by the moving interior at positive time. The actual affine longitude chart and assembly with that rectangle motion are under review. The relative **arc** isotopy is not yet a framed ambient handle slide; construction of a source-specific tame ambient neighbourhood, framing transport, cancellation and full B identification remain. No additional human prompt.
+
+### Prompt 20 (technical resumption) — actual meridian rectangle and checker chart (verified)
+
+The preceding aggregate main audit [47660730680](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47660730680) passed. The two exact successful candidates below add 24 named declarations with only the allowed axioms; accepted prompt-20 total: 230.
+
+| Module | Declarations | Audit | Job |
+| --- | ---: | --- | --- |
+| [BlueMeridianChart](https://github.com/JoseBrox/Knot-moves-formalization/blob/9e13eb70eb198f4f23e14e8a8468bb8ab673d744/Geometry/KnotGeometry/BlueMeridianChart.lean) | 9 | [47661106009](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47661106009) | 146118616204 |
+| [RedCheckerChartIsotopy](https://github.com/JoseBrox/Knot-moves-formalization/blob/dee8f1023ab7a7bb9c1c85e26f8776a2987dec09/Geometry/KnotGeometry/RedCheckerChartIsotopy.lean) | 15 | [47659862667](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47659862667) | 146114683127 |
+
+`BlueMeridianChart` matches the entire actual preferred upper attaching longitude to the right side of the meridian disk chart, giving the band–disk quotient an unconditional rectangle parametrization at the actual radius. `RedCheckerChartIsotopy` supplies an ambient isotopy of the restored sphere whose output has the exact central checker fibres and a separately tracked complementary link, with the larger angular complement and restored filling torus fixed. Neither comparison to independently transcribed B or D nor the ambient framed blue slide has been proved. The actual detour arc assembly needs the exact corrected meridian-chart dependency; the smooth pair-cancellation candidate has unresolved elaboration/kernel errors. No extra human prompt.

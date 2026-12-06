@@ -56,14 +56,20 @@ theorem bandMap_injective : Function.Injective bandMap := by
   intro p q h
   have hx := congrArg (fun z : Rectangle => z.1.val) h
   change (1+p.1.val)/2=(1+q.1.val)/2 at hx
-  exact Prod.ext (Subtype.ext (by linarith)) (congrArg (fun x : Rectangle => x.2) h)
+  have hy : p.2=q.2 := by
+    have hh := congrArg (fun x : Rectangle => x.2) h
+    exact hh
+  exact Prod.ext (Subtype.ext (by linarith)) hy
 
 theorem diskMap_injective : Function.Injective (diskMap C) := by
   intro p q h
   have hx := congrArg (fun z : Rectangle => z.1.val) h
   change (C.symm p).1.val/2=(C.symm q).1.val/2 at hx
+  have hy : (C.symm p).2=(C.symm q).2 := by
+    have hh := congrArg (fun x : Rectangle => x.2) h
+    exact hh
   apply C.symm.injective
-  exact Prod.ext (Subtype.ext (by linarith)) (congrArg (fun x : Rectangle => x.2) h)
+  exact Prod.ext (Subtype.ext (by linarith)) hy
 
 include hC in
 theorem cross_seam (p : Rectangle) (z : Disk)
@@ -79,7 +85,9 @@ theorem cross_seam (p : Rectangle) (z : Disk)
     apply Subtype.ext
     change (C.symm z).1.val=1
     linarith [p.1.property.1,(C.symm z).1.property.2]
-  have hy : p.2=(C.symm z).2 := congrArg (fun x : Rectangle => x.2) h
+  have hy : p.2=(C.symm z).2 := by
+    have hh := congrArg (fun x : Rectangle => x.2) h
+    exact hh
   refine ⟨Prod.ext hp rfl,?_⟩
   apply C.symm.injective
   rw [← hC p.2,C.symm_apply_apply]

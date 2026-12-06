@@ -124,24 +124,24 @@ def stretchHomeo : AddCircle (4:ℝ) ≃ₜ AddCircle (1:ℝ) := by
   exact (Equiv.ofBijective (stretch b) ⟨stretch_injective b hb hb',stretch_surjective b hb hb'⟩).toHomeomorphOfContinuousClosed
     (stretch_continuous b) (stretch_continuous b).isClosedMap
 
-def turnShift (a : ℝ) : Circle ≃ₜ Circle where
-  toFun w := (_root_.Circle.exp (2*Real.pi*a) : KnotGeometry.Circle)*w
-  invFun w := ((_root_.Circle.exp (2*Real.pi*a) : KnotGeometry.Circle))⁻¹*w
+def turnShift (a : ℝ) : _root_.Circle ≃ₜ _root_.Circle where
+  toFun w := (_root_.Circle.exp (2*Real.pi*a) : _root_.Circle)*w
+  invFun w := ((_root_.Circle.exp (2*Real.pi*a) : _root_.Circle))⁻¹*w
   left_inv := by intro w; simp [← mul_assoc]
   right_inv := by intro w; simp [← mul_assoc]
   continuous_toFun := continuous_const.mul continuous_id
   continuous_invFun := continuous_const.mul continuous_id
 
-def chart (a : ℝ) : SquarePhaseDegree.Perimeter ≃ₜ Circle :=
+def chart (a : ℝ) : SquarePhaseDegree.Perimeter ≃ₜ _root_.Circle :=
   timeHomeo.trans ((stretchHomeo b hb hb').trans
     ((AddCircle.homeomorphCircle (by norm_num : (1:ℝ)≠0)).trans (turnShift a)))
 
 theorem chart_right (a : ℝ) (v : Time) :
-    chart b hb hb' a (SquarePhaseDegree.right v)=(_root_.Circle.exp (2*Real.pi*(a+b*v.val)) : KnotGeometry.Circle) := by
+    chart b hb hb' a (SquarePhaseDegree.right v)=(_root_.Circle.exp (2*Real.pi*(a+b*v.val)) : _root_.Circle) := by
   change turnShift a (AddCircle.homeomorphCircle (by norm_num : (1:ℝ)≠0)
     (stretchHomeo b hb hb' (timeHomeo (SquarePhaseDegree.right v))))=_
   rw [right_time]
-  change (_root_.Circle.exp (2*Real.pi*a) : KnotGeometry.Circle)*AddCircle.homeomorphCircle (by norm_num : (1:ℝ)≠0)
+  change (_root_.Circle.exp (2*Real.pi*a) : _root_.Circle)*AddCircle.homeomorphCircle (by norm_num : (1:ℝ)≠0)
     (stretch b (v.val:AddCircle (4:ℝ)))=_
   rw [stretch_value b v.val ⟨v.property.1,by linarith [v.property.2]⟩,
     warp_left b _ v.property.2,AddCircle.homeomorphCircle_apply,AddCircle.toCircle_apply_mk,

@@ -31,6 +31,7 @@ theorem relativeFilling_exterior (x : Cut U) :
     relativeFilling T a ha ht U hu (Quot.mk _ (.inl x)) =
       Quot.mk _ (.inl (cutHomeo T U x)) := rfl
 
+include ha in
 theorem relative_transport (F : Cut U → Circle) (hF : Continuous F)
     (K : Boundary → Cut U) (f k : ℤ)
     (red : BoundaryCharacter (F ∘ oldRedCut U hu) 0 k)

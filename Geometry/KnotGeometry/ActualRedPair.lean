@@ -253,9 +253,9 @@ def pairPieces : Piece Components ≃ₜ Torus ⊕ Torus where
     apply continuous_sum_dom.mpr
     constructor
     · change Continuous (fun x : Torus => (⟨Sum.inl (),fillingChange.symm x⟩ : Piece Components))
-      exact (show Continuous (fun x : Torus => (⟨Sum.inl (),x⟩ : Piece Components)) from continuous_sigmaMk).comp fillingChange.symm.continuous
+      exact (show Continuous (fun x : Torus => (⟨Sum.inl (),x⟩ : Piece Components)) from continuous_sigmaMk (σ := fun _ : Components => Torus) (i := Sum.inl ())).comp fillingChange.symm.continuous
     · change Continuous (fun x : Torus => (⟨Sum.inr (),x⟩ : Piece Components))
-      exact continuous_sigmaMk
+      exact continuous_sigmaMk (σ := fun _ : Components => Torus) (i := Sum.inr ())
 
 theorem pair_piece_seam (b : Port Components) :
     pairPieces (pieceInclusion b)=bothInclusions fillingInclusion (pairPort b) := by

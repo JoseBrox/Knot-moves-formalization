@@ -14,7 +14,7 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 20, technical resumption):** 181 further audited declarations: intrinsic A framing, actual preferred-parallel band with exact avoidance, Hausdorff surgery and embedded detour infrastructure including arbitrary prescribed meridian arc charts, relative chart extension, actual red relative isotopy to the plain checker twist, and fixed-collar smooth integer braids. The actual framed slide, final D comparison and global smooth marked-move soundness remain open.
+**Latest checkpoint (prompt 20, technical resumption):** 206 further audited declarations: the actual common-radius intrinsic A system and band–meridian detour surface, exact closed-tube avoidance, rectangle arc motion and Hausdorff/relative chart infrastructure, actual red relative isotopy to the plain checker twist, and fixed-collar smooth integer braids. The framed ambient slide, final D comparison and global smooth marked-move soundness remain open.
 
 **Previous checkpoint (prompt 19):** 40 further audited declarations: supported integer framing correction, actual simultaneous A source tubes, and a general intrinsic meridian test for flat horizontal reference sections. Figure 2 is not complete.
 
@@ -660,3 +660,14 @@ The following exact review revisions passed their restricted-axiom audits and ar
 ### Prompt 20 (technical resumption) — prescribed meridian arc stretch (verified)
 
 [ArcStretch](https://github.com/JoseBrox/Knot-moves-formalization/blob/2e99f50b5526d4efb638c5f38d7abc32d893a988/Geometry/KnotGeometry/ArcStretch.lean) passed [audit 47658858660](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47658858660), job 146111514787, with 8 named declarations using only the allowed axioms. The cyclic perimeter chart is now stretched so that its complete right side follows any prescribed proper positive affine angular arc, and the complementary three sides traverse the remaining circle. This combines with the audited radial disk chart and detour rectangle homeomorphism. The actual upper longitude computation is the separate BlueMeridianChart review. No additional human prompt. Accepted prompt-20 total: 181.
+
+### Prompt 20 (technical resumption) — actual preferred A detour surface and rectangle arc motion (verified)
+
+The following exact review revisions passed their restricted-axiom audits and are integrated. All 25 named declarations have the permitted axiom set, bringing the accepted prompt-20 total to 206.
+
+| Module | Declarations | Audit | Job |
+| --- | ---: | ---: | --- |
+| [BlueActualDetour](https://github.com/JoseBrox/Knot-moves-formalization/blob/863a00820034d03cdc4ab102d050403185068ff4/Geometry/KnotGeometry/BlueActualDetour.lean) | 13 | [47659406013](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47659406013) | 146113238266 |
+| [DetourArc](https://github.com/JoseBrox/Knot-moves-formalization/blob/40c51d8bb232cd0fd22978aa82ba0613a3ae0209/Geometry/KnotGeometry/DetourArc.lean) | 12 | [47660180417](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47660180417) | 146115698576 |
+
+`BlueActualDetour.data_exists` now proves existence at a common small radius of the actual A system with intrinsic coefficients blue 0, upper 0, lower 0, red +1, the exact upper attaching normal longitude, all required closed-tube avoidance, and the band–attached-meridian surface in the ordinary upper surgery quotient. The surface map is continuous and injective; the verified ClosedSeam theorem applies to give a closed embedding. Its intersection with the entire lower core is exactly the marked attaching interval, and it misses the entire retained blue and red tubes. `DetourArc` proves a jointly continuous, injective-at-each-time motion of the attaching edge of an ordinary rectangle to its complementary three sides, with the two endpoints fixed and no meeting of the original edge by the moving interior at positive time. The actual affine longitude chart and assembly with that rectangle motion are under review. The relative **arc** isotopy is not yet a framed ambient handle slide; construction of a source-specific tame ambient neighbourhood, framing transport, cancellation and full B identification remain. No additional human prompt.

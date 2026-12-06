@@ -126,3 +126,4 @@ import KnotGeometry.BlueActualDetour
 import KnotGeometry.DetourArc
 import KnotGeometry.BlueMeridianChart
 import KnotGeometry.RedCheckerChartIsotopy
+import KnotGeometry.SmoothPairCancellation

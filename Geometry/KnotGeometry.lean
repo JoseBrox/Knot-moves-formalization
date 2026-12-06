@@ -67,3 +67,4 @@ import KnotGeometry.ActualFillingAtlas
 import KnotGeometry.SquarePhaseDegree
 import KnotGeometry.RedLocalNormal
 import KnotGeometry.RelativeFramingTransport
+import KnotGeometry.ActualFillingRotation

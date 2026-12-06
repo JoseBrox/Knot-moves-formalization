@@ -656,3 +656,9 @@ Two corrected review modules are now promoted with their exact audited blobs and
 - `AmbientDetour.lean`: explicit supported continuous ambient homeomorphism family in the rectangular 3D model, with the right-edge arc mapped to the other three edges at the endpoint and the remote boundary fixed. All 11 declarations passed the allowed-axiom audit ([run 47692608214](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47692608214)).
 
 Together with the 31 recovered declarations, prompt 21 has integrated 53 named audited declarations so far. Neither result identifies the actual three-dimensional chart at the upper attaching seam, or proves the framed cancellation to B. The actual source-band chart, enlarged upper source, and specialized filled-collar coordinates remain under review; the C-to-D identification and uniform smooth marked-move soundness remain open.
+
+### Prompt 21 — actual doubled upper source tube verified
+
+`BlueEnlargedUpper.lean` is promoted from exact commit `a208d0d2dbf5c69a402989be4c3d271cd3fc49de`: all eight named declarations passed [run 47691907979](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47691907979), job 146216090965. The actual preferred A system can be chosen at half a common radius with a compatible disjoint doubled upper tube; its scaled nested core equals the actual preferred upper tube as a parametrized tube. This brings prompt 21's integrated count to **61 named audited declarations**. It is not yet a chart for the complete band–meridian disk.
+
+For efficient continuations see the compact [handoff](https://github.com/JoseBrox/Knot-moves-formalization/blob/main/docs/HANDOFF.md); the detailed ledgers remain append-only. The README and plan acceptance gates are unchanged.

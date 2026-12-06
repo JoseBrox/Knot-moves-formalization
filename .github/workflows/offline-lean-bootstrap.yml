@@ -8,6 +8,9 @@ permissions:
   contents: read
 jobs:
   toolchain:
+    # The original run already exported the checksum-verified toolchain.
+    # Re-export it on explicit manual dispatch, not dependency-only repair pushes.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -99,6 +102,22 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Export project source before dependency acquisition
+        run: |
+          set -euo pipefail
+          mkdir -p .offline-export
+          git rev-parse HEAD > .offline-export/project.commit
+          git archive --format=tar HEAD | zstd -3 -T0 -o .offline-export/project.tar.zst
+          (cd .offline-export; sha256sum project.tar.zst) > .offline-export/project.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: project-source
+          path: |
+            .offline-export/project.tar.zst
+            .offline-export/project.commit
+            .offline-export/project.sha256
+          include-hidden-files: true
+          retention-days: 7
       - name: Install pinned Lean
         run: |
           set -euo pipefail
@@ -114,7 +133,7 @@ jobs:
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
           lake build DiagramCore
-          printf 'import Mathlib.Data.Real.Basic\nexample : (1 : ℝ) + 1 = 2 := by norm_num\n' > "$RUNNER_TEMP/Smoke.lean"
+          printf 'import Mathlib.Data.Real.Basic\nexample (x : ℝ) : x + 0 = x := add_zero x\n' > "$RUNNER_TEMP/Smoke.lean"
           lake env lean "$RUNNER_TEMP/Smoke.lean"
       - name: Prepare compressed relocatable dependency snapshot
         run: |

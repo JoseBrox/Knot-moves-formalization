@@ -70,3 +70,4 @@ import KnotGeometry.RelativeFramingTransport
 import KnotGeometry.ActualFillingRotation
 import KnotGeometry.SequentialGluing
 import KnotGeometry.ActualSourceFraming
+import KnotGeometry.RedPerimeterDegree

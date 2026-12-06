@@ -85,3 +85,4 @@ import KnotGeometry.StandardSphereCoordinates
 import KnotGeometry.CorrectedMeridionalSphere
 import KnotGeometry.ActualRedReplacement
 import KnotGeometry.ActualRedBlowdown
+import KnotGeometry.MeridionalInverseCoordinates

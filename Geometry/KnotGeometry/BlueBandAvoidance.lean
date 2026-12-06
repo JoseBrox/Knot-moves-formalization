@@ -304,14 +304,18 @@ theorem zero_band_avoids_blue (p : Rect) : (blueSphere (band 0 p)).val.2≠0 := 
   rw [hh,band_zero] at hq
   exact BlueSourceBand.band_avoids_blue 0 (by norm_num) p hq
 
+set_option maxHeartbeats 12000000 in
 theorem cap_with_band :
     ∃ R : Radii,
       (∀ i w,‖(blueSphere (LinkReferenceTubes.core BlueReferenceSystem.idx i w)).val.1‖<R.r) ∧
       (∀ p : Rect,‖(blueSphere (band 0 p)).val.1‖<R.r) := by
   let K := blueRetained ∪ range (fun p : Rect => blueSphere (band 0 p))
+  have hb₀ : Continuous (fun p : Rect => ((0:ℝ),p)) :=
+    continuous_const.prodMk continuous_id
+  have hb₁ : Continuous (fun p : Rect => band 0 p) :=
+    BlueParallelBand.band_continuous_joint.comp hb₀
   have hb : Continuous (fun p : Rect => blueSphere (band 0 p)) :=
-    blueSphere_continuous.comp (BlueParallelBand.band_continuous_joint.comp
-      (continuous_const.prodMk continuous_id))
+    blueSphere_continuous.comp hb₁
   have hk : IsCompact K := blue_retained_compact.union (isCompact_range hb)
   have hn : ∀ p ∈ K,p.val.2≠0 := by
     intro p hp

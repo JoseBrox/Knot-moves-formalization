@@ -129,11 +129,17 @@ theorem cap_choice :
   let K := blueRetained ∪
     (range (fun p : Rect => blueSphere (BlueParallelBand.band 0 p)) ∪
      range (fun p : Rect => blueSphere (band 0 p)))
+  have hb₁ : Continuous (fun p : Rect => BlueParallelBand.band 0 p) := by
+    have h : (fun p : Rect => BlueParallelBand.band 0 p) = BlueSourceBand.band 0 :=
+      funext BlueParallelBand.band_zero
+    rw [h]
+    exact BlueSourceBand.band_continuous 0
+  have hb₂ : Continuous (fun p : Rect => band 0 p) :=
+    BlueActualDetour.slice_continuous _ band_joint (0:ℝ)
   have hOld : Continuous (fun p : Rect => blueSphere (BlueParallelBand.band 0 p)) :=
-    blueSphere_continuous.comp (BlueParallelBand.band_continuous_joint.comp
-      (continuous_const.prodMk continuous_id))
+    blueSphere_continuous.comp hb₁
   have hNew : Continuous (fun p : Rect => blueSphere (band 0 p)) :=
-    blueSphere_continuous.comp (band_joint.comp (continuous_const.prodMk continuous_id))
+    blueSphere_continuous.comp hb₂
   have hk : IsCompact K := blue_retained_compact.union
     ((isCompact_range hOld).union (isCompact_range hNew))
   have hn : ∀ p ∈ K,p.val.2≠0 := by
@@ -255,9 +261,9 @@ theorem admissible_exists : Nonempty Admissible := by
   rw [hA]
   exact hbnd A.D.ρ A.D.positive hbA p
 
-variable (E : Admissible)
+abbrev Admissible.D (E : Admissible) := E.A.D
 
-abbrev D := E.A.D
+variable (E : Admissible)
 
 def physicalBand (p : Rect) : Sphere3 := blueSphere (band E.D.ρ p)
 
@@ -271,11 +277,14 @@ theorem upper_edge (r : ℝ) (hr : 0<r) (hr' : r≤1)
     (p : Rect) (z : Disk) (t : Time)
     (h : band E.D.ρ p=spatial (frames 0) r z (sample BlueParallelBand.edge t)) :
     qAt E.D.ρ p.1≤r := by
+  change band E.D.ρ p=spatial BlueParallelBand.frames r z (sample BlueParallelBand.edge t) at h
   rw [BlueParallelBand.section_coords] at h
   have hz : -1≤z.val.re := (abs_le.mp ((Complex.abs_re_le_norm z.val).trans (diskNorm z))).1
   have hY : 200-r≤200+r*z.val.re := by
     nlinarith [mul_nonneg hr.le (show 0≤z.val.re+1 by linarith)]
   have he := congrArg (fun x : R3 => (chartA x).2.1) h
+  change (chartA (band E.D.ρ p)).2.1=
+    (chartA (20+20*t.val,200+r*z.val.re,-1+2*t.val+r*z.val.im)).2.1 at he
   rw [flat_value,flat_y,BlueParallelBand.chart_y _ (by dsimp only; linarith)] at he
   linarith
 
@@ -329,7 +338,7 @@ theorem big_intersection (p : Rect) (t : Torus)
     by_contra hn
     exact E.avoidBig j hn p t'.1 u hh
   subst j
-  exact upper_edge E _ (by positivity) (by linarith [E.small]) p t'.1 u hh
+  exact upper_edge E _ (by linarith [E.D.positive]) (by linarith [E.small]) p t'.1 u hh
 
 theorem band_avoids_blue (p : Rect) (t : Torus) :
     physicalBand E p≠(actual E.D).tube (.inl ()) t := by

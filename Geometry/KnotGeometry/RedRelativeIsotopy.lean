@@ -217,15 +217,16 @@ the restored filling torus stay fixed. -/
 def physicalMotion (t : Time) : Sphere3 ≃ₜ Sphere3 :=
   (originalSphere N.R).symm.trans ((redMotion N t).trans (originalSphere N.R))
 
+theorem conjugated_joint {X Y T : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace T] (G : X ≃ₜ Y) (F : T × Y → Y) (hF : Continuous F) :
+    Continuous (fun p : T × X => G.symm (F (p.1,G p.2))) :=
+  G.symm.continuous.comp (hF.comp
+    (continuous_fst.prodMk (G.continuous.comp continuous_snd)))
+
 theorem physicalMotion_joint :
-    Continuous (fun p : Time × Sphere3 => physicalMotion N p.1 p.2) := by
-  let G : Sphere3 ≃ₜ BidiskBoundary := (originalSphere N.R).symm
-  have hc : Continuous (fun p : Time × Sphere3 => (p.1,G p.2)) :=
-    continuous_fst.prodMk (G.continuous.comp continuous_snd)
-  have hd : Continuous (fun p : Time × Sphere3 => redMotion N p.1 (G p.2)) :=
-    (redMotion_joint N).comp hc
-  change Continuous (fun p : Time × Sphere3 => G.symm (redMotion N p.1 (G p.2)))
-  exact G.symm.continuous.comp hd
+    Continuous (fun p : Time × Sphere3 => physicalMotion N p.1 p.2) :=
+  conjugated_joint (originalSphere N.R).symm
+    (fun p : Time × BidiskBoundary => redMotion N p.1 p.2) (redMotion_joint N)
 
 theorem physicalMotion_start (x : Sphere3) : physicalMotion N zeroTime x=x := by
   change originalSphere N.R (redMotion N zeroTime ((originalSphere N.R).symm x))=x

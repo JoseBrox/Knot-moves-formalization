@@ -59,15 +59,15 @@ def direction (p : Rect) : Perimeter :=
           intro he
           exact h ((max_eq_right h₀).trans he)
         rw [div_self h₁,max_eq_right]
-        exact (div_le_one (show 0<|(xy p).2| from
-          lt_of_le_of_ne (abs_nonneg _) h₁.symm)).mpr h₀
+        exact (div_le_one (show 0 < |(xy p).2| from
+          lt_of_le_of_ne (abs_nonneg _) (Ne.symm h₁))).mpr h₀
       · rw [show r p=|(xy p).1| from max_eq_left h₀]
         have h₁ : |(xy p).1|≠0 := by
           intro he
           exact h ((max_eq_left h₀).trans he)
         rw [div_self h₁,max_eq_left]
-        exact (div_le_one (show 0<|(xy p).1| from
-          lt_of_le_of_ne (abs_nonneg _) h₁.symm)).mpr h₀)⟩
+        exact (div_le_one (show 0 < |(xy p).1| from
+          lt_of_le_of_ne (abs_nonneg _) (Ne.symm h₁))).mpr h₀)⟩
 
 theorem direction_value (p : Rect) (h : r p≠0) :
     (direction p).val=((xy p).1/r p,(xy p).2/r p) := by
@@ -185,7 +185,7 @@ theorem toDisk_surjective : Function.Surjective (toDisk B) := by
   · refine ⟨center,Subtype.ext ?_⟩
     change r center • (B (direction center)).val=z.val
     rw [r_center,zero_smul,norm_eq_zero.mp hz]
-  · have hr : 0<‖z.val‖ := lt_of_le_of_ne (norm_nonneg _) hz.symm
+  · have hr : 0<‖z.val‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hz)
     let w : Circle := circleOf (‖z.val‖⁻¹ • z.val) (by
       rw [norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr hr.le),inv_mul_cancel₀ hz])
     let q := B.symm w
@@ -199,12 +199,12 @@ theorem toDisk_surjective : Function.Surjective (toDisk B) := by
     rw [smul_smul,mul_inv_cancel₀ hz,one_smul]
 
 def diskChart : Rect ≃ₜ Disk :=
-  (Equiv.ofBijective (toDisk B) ⟨toDisk_injective B,toDisk_surjective B⟩).
-    toHomeomorphOfContinuousClosed (toDisk_continuous B) (toDisk_continuous B).isClosedMap
+  (Equiv.ofBijective (toDisk B) ⟨toDisk_injective B,toDisk_surjective B⟩).toHomeomorphOfContinuousClosed
+    (toDisk_continuous B) (toDisk_continuous B).isClosedMap
 
 theorem chart_right (v : Time) :
     diskChart B (oneTime,v)=asDisk (B (right v)) := by
-  have hxy : xy (oneTime,v)=(1,2*v.val-1) := by simp [xy,oneTime]
+  have hxy : xy (oneTime,v)=(1,2*v.val-1) := by norm_num [xy,oneTime]
   have hr : r (oneTime,v)=1 := by
     unfold r
     rw [hxy]

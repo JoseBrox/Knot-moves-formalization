@@ -121,6 +121,7 @@ theorem core_disjoint_meridian (x y : Torus) :
   rw [he] at h
   exact (not_le_of_gt (meridian_outside r hr hr' P hP y)) h
 
+include hP in
 theorem core_disjoint_parallel (x y : Torus) :
     (coreTube r hr hr').tube () x≠P.tube () y := by
   intro he

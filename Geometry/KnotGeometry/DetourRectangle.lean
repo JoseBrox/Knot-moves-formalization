@@ -63,7 +63,7 @@ theorem diskMap_injective : Function.Injective (diskMap C) := by
   have hx := congrArg (fun z : Rectangle => z.1.val) h
   change (C.symm p).1.val/2=(C.symm q).1.val/2 at hx
   apply C.symm.injective
-  exact Prod.ext (Subtype.ext (by linarith)) (congrArg Prod.snd h)
+  exact Prod.ext (Subtype.ext (by linarith)) (congrArg (fun x : Rectangle => x.2) h)
 
 include hC in
 theorem cross_seam (p : Rectangle) (z : Disk)
@@ -79,7 +79,7 @@ theorem cross_seam (p : Rectangle) (z : Disk)
     apply Subtype.ext
     change (C.symm z).1.val=1
     linarith [p.1.property.1,(C.symm z).1.property.2]
-  have hy : p.2=(C.symm z).2 := congrArg Prod.snd h
+  have hy : p.2=(C.symm z).2 := congrArg (fun x : Rectangle => x.2) h
   refine ⟨Prod.ext hp rfl,?_⟩
   apply C.symm.injective
   rw [← hC p.2,C.symm_apply_apply]
@@ -99,13 +99,13 @@ theorem flatten_injective : Function.Injective (flatten w C hC) := by
     | inr z =>
       obtain ⟨hp,hz⟩ := cross_seam w C hC p z h
       rw [hp,hz]
-      exact Quot.sound (Seam.join p.2)
+      exact Quot.sound (KnotGeometry.Seam.join p.2)
   | inr z =>
     cases q with
     | inl p =>
       obtain ⟨hp,hz⟩ := cross_seam w C hC p z h.symm
       rw [hp,hz]
-      exact (Quot.sound (Seam.join p.2)).symm
+      exact (Quot.sound (KnotGeometry.Seam.join p.2)).symm
     | inr z' =>
       have he := diskMap_injective C (show diskMap C z=diskMap C z' from h)
       rw [he]

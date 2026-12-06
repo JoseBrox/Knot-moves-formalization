@@ -76,20 +76,22 @@ theorem linearChart_source (L : A ≃L[ℝ] E) (x : M) :
 theorem linearChart_smooth (L : A ≃L[ℝ] E) (x : M) :
     ContMDiffOn IA 𝓘(ℝ,E) ∞ (linearChart IA L x) (linearChart IA L x).source := by
   unfold linearChart
-  apply smooth_trans
-  · apply smooth_trans
+  apply smooth_trans (IB := 𝓘(ℝ,A))
+  · apply smooth_trans (IB := IA)
     · exact contMDiffOn_chart (I := IA) (n := ∞)
-    · exact contMDiff_model.contMDiffOn
+    · exact (contMDiff_model IA).contMDiffOn
   · exact L.contDiff.contMDiff.contMDiffOn
 
 theorem linearChart_inverse_smooth (L : A ≃L[ℝ] E) (x : M) :
     ContMDiffOn 𝓘(ℝ,E) IA ∞ (linearChart IA L x).symm (linearChart IA L x).target := by
   change ContMDiffOn 𝓘(ℝ,E) IA ∞ (linearChart IA L x).symm (linearChart IA L x).symm.source
   simp only [linearChart,PartialHomeomorph.trans_symm_eq_symm_trans_symm]
-  apply smooth_trans
+  apply smooth_trans (IB := 𝓘(ℝ,A))
   · exact L.symm.contDiff.contMDiff.contMDiffOn
-  · apply smooth_trans
-    · exact contMDiff_model_symm.contMDiffOn
+  · apply smooth_trans (IB := IA)
+    · apply (contMDiffOn_model_symm (I := IA) (n := ∞)).mono
+      rw [IA.range_eq_univ]
+      exact subset_univ _
     · exact contMDiffOn_chart_symm (I := IA) (n := ∞)
 
 /-- A pair of independently defined manifold-valued patches produces
@@ -126,7 +128,7 @@ theorem chartS_mem (h : Angular) (x : Boundary × ℝ) : chartS h x∈charts h :
 theorem chartL_cover (h : Angular) (q : Q h) (hq : q∈(leftPatch h).source) :
     q∈(chartL h (leftPatch h q)).source := by
   rw [chartL,PartialHomeomorph.trans_source,linearChart_source]
-  exact ⟨hq,mem_chart_source AH _⟩
+  exact ⟨hq,mem_chart_source AH (leftPatch h q)⟩
 theorem chartR_cover (h : Angular) (q : Q h) (hq : q∈(rightPatch h).source) :
     q∈(chartR h (rightPatch h q)).source := by
   rw [chartR,PartialHomeomorph.trans_source,linearChart_source]
@@ -134,7 +136,7 @@ theorem chartR_cover (h : Angular) (q : Q h) (hq : q∈(rightPatch h).source) :
 theorem chartS_cover (h : Angular) (q : Q h) (hq : q∈(seamPatch h).source) :
     q∈(chartS h (seamPatch h q)).source := by
   rw [chartS,PartialHomeomorph.trans_source,linearChart_source]
-  exact ⟨hq,mem_chart_source SH _⟩
+  exact ⟨hq,mem_chart_source SH (seamPatch h q)⟩
 
 def chosenChart (h : Angular) (q : Q h) : PartialHomeomorph (Q h) E := by
   classical

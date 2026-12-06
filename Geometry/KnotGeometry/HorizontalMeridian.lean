@@ -12,24 +12,25 @@ open BoundaryDegree FramingWinding GlobalFraming FramingCoordinates
 open MiterTube PolygonMeridian
 open BlackMeridianBoundary (radialDisk radialDisk_hi radialDisk_ne asDisk_ne_zero meridian_degree_at)
 open scoped Quaternion
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 10000
 
 variable {P : Polygon} (D : Frames P) (i : Edge P.n)
-local notation "E" => D.edge i
 
 /-- Only the local midpoint cross-section is constrained. -/
 structure Flat : Prop where
-  dy_zero : E.dy=0
-  z_flat : E.z1=E.z0
-  symmetric : E.a+E.b=0
+  dy_zero : (D.edge i).dy=0
+  z_flat : (D.edge i).z1=(D.edge i).z0
+  symmetric : (D.edge i).a+(D.edge i).b=0
 
 variable (F : Flat D i)
 
-def e : Q := ⟨0,E.dx,0,0⟩
-def f : Q := ⟨0,0,E.dx,0⟩
+def e : Q := ⟨0,(D.edge i).dx,0,0⟩
+def f : Q := ⟨0,0,(D.edge i).dx,0⟩
 
 include F in
-theorem dx_sq : E.dx^2=1 := by
-  have h := E.unit
+theorem dx_sq : (D.edge i).dx^2=1 := by
+  have h := (D.edge i).unit
   rw [F.dy_zero] at h
   nlinarith
 
@@ -47,15 +48,15 @@ theorem anti : f D i*e D i= -(e D i*f D i) := by
   apply Quaternion.ext <;>
     simp [e,f,Quaternion.mul_re,Quaternion.mul_imI,Quaternion.mul_imJ,Quaternion.mul_imK] <;> ring
 
-def center : R3 := (E.x+E.dx*(E.L/2),E.y,E.z0)
+def center : R3 := ((D.edge i).x+(D.edge i).dx*((D.edge i).L/2),(D.edge i).y,(D.edge i).z0)
 
-theorem vertex_start : point (P.at i)=(E.x,E.y,E.z0) := by
+theorem vertex_start : point (P.at i)=((D.edge i).x,(D.edge i).y,(D.edge i).z0) := by
   have h := D.core_eq i zeroTime
   rw [segment_zero] at h
   simpa [MiterEdge.Data.forward,MiterEdge.Data.xi,zeroTime] using h.symm
 
 include F in
-theorem vertex_finish : point (P.at (next i))=(E.x+E.dx*E.L,E.y,E.z0) := by
+theorem vertex_finish : point (P.at (next i))=((D.edge i).x+(D.edge i).dx*(D.edge i).L,(D.edge i).y,(D.edge i).z0) := by
   have h := D.core_eq i oneTime
   rw [segment_one] at h
   simpa [MiterEdge.Data.forward,MiterEdge.Data.xi,oneTime,F.dy_zero,F.z_flat] using h.symm
@@ -69,7 +70,7 @@ theorem midpoint_eq : midpoint P i=center D i := by
 
 include F in
 theorem endpoint_start :
-    delta (P.at i) (midpoint P i)=(-(E.L/2)) • e D i := by
+    delta (P.at i) (midpoint P i)=(-((D.edge i).L/2)) • e D i := by
   rw [midpoint_eq D i F]
   have h := vertex_start D i
   change QuaternionCharacter.pure ((point (P.at i)).1-(center D i).1,
@@ -81,7 +82,7 @@ theorem endpoint_start :
 
 include F in
 theorem endpoint_finish :
-    delta (P.at (next i)) (midpoint P i)=(E.L/2) • e D i := by
+    delta (P.at (next i)) (midpoint P i)=((D.edge i).L/2) • e D i := by
   rw [midpoint_eq D i F]
   have h := vertex_finish D i F
   change QuaternionCharacter.pure ((point (P.at (next i))).1-(center D i).1,
@@ -94,9 +95,9 @@ theorem endpoint_finish :
 include F in
 theorem transverse_coordinates (w : Circle) :
     (transverse (e D i) (f D i) w).imI=0 ∧
-    (transverse (e D i) (f D i) w).imJ=E.dx*w.val.re ∧
+    (transverse (e D i) (f D i) w).imJ=(D.edge i).dx*w.val.re ∧
     (transverse (e D i) (f D i) w).imK=w.val.im := by
-  have hd : E.dx*E.dx=1 := by rw [← pow_two]; exact dx_sq D i F
+  have hd : (D.edge i).dx*(D.edge i).dx=1 := by rw [← pow_two]; exact dx_sq D i F
   constructor
   · simp [transverse,e,f,Quaternion.mul_imI,Quaternion.smul_imI,smul_eq_mul]
   constructor
@@ -106,7 +107,7 @@ theorem transverse_coordinates (w : Circle) :
 include F in
 theorem point_coordinates (r : ℝ) (w : Circle) :
     meridianPoint (midpoint P i) (e D i) (f D i) r w=
-      ((center D i).1,E.y+E.dx*r*w.val.re,E.z0+r*w.val.im) := by
+      ((center D i).1,(D.edge i).y+(D.edge i).dx*r*w.val.re,(D.edge i).z0+r*w.val.im) := by
   obtain ⟨hI,hJ,hK⟩ := transverse_coordinates D i F w
   rw [midpoint_eq D i F]
   unfold meridianPoint
@@ -119,9 +120,9 @@ theorem point_coordinates (r : ℝ) (w : Circle) :
 include F in
 theorem midpoint_tube (ρ : ℝ) (z : Disk) :
     spatial D ρ z (sample i midpointTime)=
-      ((center D i).1,E.y+E.dx*ρ*z.val.re,E.z0+ρ*z.val.im) := by
+      ((center D i).1,(D.edge i).y+(D.edge i).dx*ρ*z.val.re,(D.edge i).z0+ρ*z.val.im) := by
   rw [spatial_sample]
-  have hb : E.b= -E.a := by linarith [F.symmetric]
+  have hb : (D.edge i).b= -(D.edge i).a := by linarith [F.symmetric]
   unfold MiterEdge.Data.forward MiterEdge.Data.xi samplePoint
   apply Prod.ext
   · simp [midpointTime,center,F.dy_zero,hb] <;> ring
@@ -138,10 +139,10 @@ theorem tube_meridian (ρ : ℝ) (t : Interval) (w : Circle) :
   apply Prod.ext
   · rfl
   · apply Prod.ext
-    · change E.y+E.dx*ρ*(t.val • w.val).re=E.y+E.dx*(ρ*t.val)*w.val.re
+    · change (D.edge i).y+(D.edge i).dx*ρ*(t.val • w.val).re=(D.edge i).y+(D.edge i).dx*(ρ*t.val)*w.val.re
       rw [Complex.smul_re,smul_eq_mul]
       ring
-    · change E.z0+ρ*(t.val • w.val).im=E.z0+ρ*t.val*w.val.im
+    · change (D.edge i).z0+ρ*(t.val • w.val).im=(D.edge i).z0+ρ*t.val*w.val.im
       rw [Complex.smul_im,smul_eq_mul]
       ring
 
@@ -160,8 +161,8 @@ def meridianData (ρ : ℝ) (hρ : 0<ρ)
   e_unit := e_unit D i F
   f_unit := f_unit D i F
   anti := anti D i
-  L := E.L/2
-  L_pos := by linarith [E.long]
+  L := (D.edge i).L/2
+  L_pos := by linarith [(D.edge i).long]
   start := endpoint_start D i F
   finish := endpoint_finish D i F
   ρ := ρ

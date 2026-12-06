@@ -1,12 +1,12 @@
-# Active handoff — Figure 2, prompt 22
+# Active handoff — Figure 2, prompt 23
 
 Read this alongside [WORKFLOW.md](../WORKFLOW.md), the first 45 lines of [PLAN.md](PLAN.md) and the scorecard in [README.md](../README.md). Historical detail: [STATUS.md](../results/STATUS.md), [PROMPTS.md](../results/PROMPTS.md), [Geometry README](../Geometry/README.md). Do not load those large append-only documents wholesale into a model context. Verify current main and review head SHAs before use.
 
-**Status:** Figure 2 not complete. Human task prompts: 22 (whole-paper cumulative 22). Technical interruption resumptions are not counted. No source transcription changed. Acceptance: every integer m, faithful independently reviewed source diagrams, actual geometric move soundness, framing transport, independently defined compatible smooth surgery manifolds, audited final theorem; no placeholders, extra axioms, native decision procedures or assumptions equivalent to the target.
+**Status:** Figure 2 not complete. Human task prompts: 23 (whole-paper cumulative 23). Technical interruption resumptions are not counted. No source transcription changed. Acceptance: every integer m, faithful independently reviewed source diagrams, actual geometric move soundness, framing transport, independently defined compatible smooth surgery manifolds, audited final theorem; no placeholders, extra axioms, native decision procedures or assumptions equivalent to the target.
 
 ## Accepted since prompt 20
 
-Last completed aggregate main geometric run recovered: [47694040726](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694040726) (success, later prompt-21 integration). Prompt 21 integrated 61 named declarations with exact review evidence, permitted axioms only. Prompt-22 aggregate runs: [47695433457](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47695433457) and [47697171344](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47697171344); verify their completion separately.
+Last completed aggregate main geometric run recovered: [47694040726](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694040726) (success, later prompt-21 integration). Prompt 21 integrated 61 named declarations with exact review evidence, permitted axioms only. Prompt-22 aggregate runs: [47695433457](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47695433457) and [47697171344](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47697171344); both passed.
 
 | Module | Named | Exact verified revision | Audit |
 |---|---:|---|---|
@@ -25,14 +25,19 @@ Last completed aggregate main geometric run recovered: [47694040726](https://git
 
 Prompt 22 accepted total: 44 named declarations.
 
+## Prompt 23 recovered audits
+
+- BlueSeamAffine: 12 declarations, exact `43c78891ef9fba7c55c8cbd530adcf84409d217f`, [47697016475](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47697016475).
+- CompactDetourMotion: 11 declarations, exact `73662c029ece996a2b866a0bbcf919b9c9ccbae9`, [47697627160](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47697627160).
+
+Prompt 23 accepted total: 23 named declarations.
+
 ## Outstanding review branches
 
 | Module | Review branch | Exact revision | Audit (checkpoint observation) | Scope |
 |---|---|---|---|---|
-| BlueSeamAffine | `review/p21-blue-seam-affine` | `43c78891ef9fba7c55c8cbd530adcf84409d217f` | [47697016475](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47697016475) (in_progress) | 12 named; corrected denominator and fully typed lower-coordinate equality |
 | BlueRadialBand | `review/p22-blue-radial-band` | `558d075188d29ce07a665de0e39317299b2b2c67` | [47697210550](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47697210550) (in_progress) | 12 named; radialized actual band, endpoints, height and footprint, zero-radius intersections |
 | BlueRadialAdmissible | `review/p22-blue-radial-admissible` | `4e6982c1bb1c37056b3f2a950d84eb814ebcc2e4` | [47696702897](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47696702897) (completed/failure) | 13 named; common-radius and actual upper/doubled-upper avoidance; older dependency snapshot, refresh from passing radial-band revision |
-| CompactDetourMotion | `review/p22-compact-detour-motion` | `73662c029ece996a2b866a0bbcf919b9c9ccbae9` | [47697627160](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47697627160) (in_progress) | 11 named; arbitrary-neighborhood compact support, endpoint; corrected last endpoint beta-reduction from run 47696763395 |
 | DetourProtectedRays | `review/p22-detour-protected-rays` | `af4430941f420d536e3612eeb87e486e9178add4` | [47697640689](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47697640689) (in_progress) | 4 named; pointwise fixed lower continuation and outward corner rays, corrected compact-motion dependency |
 | BlueRadialCollarChart | `review/p22-radial-collar-chart` | `62d54da4c6b7ab17b0cab39d60ec50b01c0e35fc` | [47696964571](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47696964571) (in_progress) | 15 named; scaled disk chart and transverse semicircle; actual open collar embedding |
 | BlueRadialExteriorChart | `review/p22-radial-exterior-chart` | `027c0efacf47ab301a3f3076f20f02de674a60eb` | [47697393847](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47697393847) (in_progress) | 8 named; actual exterior chart and annular overlap; includes corrected seam/radial-band snapshots |

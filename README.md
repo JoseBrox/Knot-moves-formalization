@@ -14,7 +14,7 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 20):** 27 further audited declarations: intrinsic polygon framing and smooth geometric integer braids. The actual framed slide and complete panel comparisons remain open.
+**Latest checkpoint (prompt 20):** 39 further audited declarations: intrinsic polygon framing, smooth geometric integer braids, and an actual band/meridian-disk detour surface in the upper surgery quotient under exact band attachment hypotheses. The actual framed slide and complete panel comparisons remain open.
 
 **Previous checkpoint (prompt 19):** 40 further audited declarations: supported integer framing correction, actual simultaneous A source tubes, and a general intrinsic meridian test for flat horizontal reference sections. Figure 2 is not complete.
 
@@ -576,3 +576,7 @@ Recovered the two successful outstanding reviews and integrated their exact blob
 | [GeometricBraid](https://github.com/JoseBrox/Knot-moves-formalization/blob/a3592fa635a3cc5c36b33a453be64f89caf2851f/Geometry/KnotGeometry/GeometricBraid.lean) | 19 | [47639666163](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47639666163) | 146050918667 |
 
 `PolygonPreferredFraming` establishes a whole-sphere intrinsic preferred or prescribed coefficient for actual polygonal tubes admitting the certified meridian test. `GeometricBraid` constructs globally smooth, mutually disjoint strands for arbitrary integer powers of the pure full-twist words with matching endpoints, exact projected crossing times and over/under order. It does not yet identify the printed boxes or provide ambient soundness of the moves. The dependent A assembly and the actual parallel band are still under review; the latter's preceding audit exposed several elaboration and rational-algebra proof errors. Both human prompt counters advance to 20. Figure 2 and the paper remain incomplete.
+
+### Prompt 20 — actual detour surface quotient (verified)
+
+[DetourDisk](https://github.com/JoseBrox/Knot-moves-formalization/blob/c27e4b1e25219fc32bdd7f70ca213c344c67c5e8/Geometry/KnotGeometry/DetourDisk.lean) passed [audit 47650722323](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47650722323), job 146085896014, with 12 named declarations using only the allowed axioms. It proves exact equality of representatives of a gluing with two injective seam maps, then constructs a continuous injective map of the band–meridian-disk gluing into the actual upper-component surgery quotient. The two sides agree on the exact filling seam, and any exterior point off the whole closed upper tube is on the surface precisely when it is on the physical band. The theorem is conditional on the specified physical band meeting the upper tube exactly along its attaching side. A seam-adapted parameterization by a disk, the ambient neighborhood needed to push across that disk, and the actual A specialization remain separate; this is not yet a handle-slide soundness theorem. No new prompt. Accepted prompt-20 total: 39.

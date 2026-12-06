@@ -109,3 +109,4 @@ import KnotGeometry.BlueReferenceSystem
 import KnotGeometry.HorizontalMeridian
 import KnotGeometry.PolygonPreferredFraming
 import KnotGeometry.GeometricBraid
+import KnotGeometry.DetourDisk

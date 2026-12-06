@@ -17,6 +17,7 @@ variable (f : X → Y) (hf : Topology.IsQuotientMap f)
 
 def kernel : Set (X × X) := {p | f p.1=f p.2}
 
+include hf in
 theorem closed_projection (h : IsClosed (kernel f)) : IsClosedMap f := by
   intro s hs
   have he : f ⁻¹' (f '' s) =
@@ -31,6 +32,7 @@ theorem closed_projection (h : IsClosed (kernel f)) : IsClosedMap f := by
   rw [he]
   exact isClosedMap_fst_of_compactSpace _ (h.inter (hs.preimage continuous_snd))
 
+include hf in
 theorem fibre_closed (h : IsClosed (kernel f)) (y : Y) : IsClosed (f ⁻¹' {y}) := by
   obtain ⟨x,hx⟩ := hf.surjective y
   have he : f ⁻¹' {y}=(fun z : X => (z,x)) ⁻¹' kernel f := by
@@ -40,6 +42,7 @@ theorem fibre_closed (h : IsClosed (kernel f)) (y : Y) : IsClosed (f ⁻¹' {y})
   rw [he]
   exact h.preimage (continuous_id.prodMk continuous_const)
 
+include hf in
 theorem hausdorff (h : IsClosed (kernel f)) : T2Space Y := by
   constructor
   intro y z hyz
@@ -117,6 +120,7 @@ theorem kernel_formula :
   · rintro ((h|⟨b,h⟩)|⟨b,h⟩)
     · change x=y at h
       rw [h]
+      rfl
     · have h₀ := congrArg Prod.fst h
       have h₁ := congrArg Prod.snd h
       change Sum.inl (e b)=x at h₀
@@ -162,7 +166,7 @@ theorem piece_continuous : Continuous (pieceInclusion : Port Unit → Piece Unit
 theorem filling_hausdorff : T2Space (Filled L) := by
   letI : CompactSpace (Exterior L) :=
     isCompact_iff_compactSpace.mp L.removed_open.isClosed_compl.isCompact
-  letI : T2Space (Piece Unit) := FramedUnknot.pieceHomeo.isEmbedding.t2Space
+  letI : T2Space (Piece Unit) := inferInstance
   exact glued_hausdorff L.surgeryAttach pieceInclusion
     (DetourDisk.attach_injective L) DetourDisk.piece_injective
     (attach_continuous L) piece_continuous

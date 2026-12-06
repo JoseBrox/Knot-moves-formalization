@@ -117,3 +117,4 @@ import KnotGeometry.GeometricBraidBox
 import KnotGeometry.SquareBoundaryChart
 import KnotGeometry.RadialDiskChart
 import KnotGeometry.BlueBandAvoidance
+import KnotGeometry.DetourRectangle

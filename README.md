@@ -14,7 +14,7 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 20, technical resumption):** 126 further audited declarations: intrinsic A framing, actual upper preferred-parallel band with exact closed-tube avoidance, detour quotient and meridian charts, relative disk isotopy, and all-integer smooth braid insertion. The actual framed slide and complete panel comparisons remain open.
+**Latest checkpoint (prompt 20, technical resumption):** 135 further audited declarations: intrinsic A framing, actual upper preferred-parallel band with exact closed-tube avoidance, rectangle parametrization of the detour quotient under the meridian-chart condition, relative disk isotopy, and all-integer smooth braid insertion. The actual framed slide and complete panel comparisons remain open.
 
 **Previous checkpoint (prompt 19):** 40 further audited declarations: supported integer framing correction, actual simultaneous A source tubes, and a general intrinsic meridian test for flat horizontal reference sections. Figure 2 is not complete.
 
@@ -637,3 +637,7 @@ The cyclic square perimeter chart and its radial disk extension are verified, pr
 ### Prompt 20 (technical resumption) — actual closed-tube avoidance (verified)
 
 [BlueBandAvoidance](https://github.com/JoseBrox/Knot-moves-formalization/blob/ebe830a4ce129f2f100b087ad9c170daa5ad9c32/Geometry/KnotGeometry/BlueBandAvoidance.lean) passed [audit 47657647308](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47657647308), job 146107665492, with 14 named declarations using only the allowed axioms. The exact audited module gives a common small-radius bound excluding all nonattaching upper and lower edges and the full red tube, and identifies the precise intersection with the entire closed upper tube. The physical band can be accommodated with the retained link in the exterior cap of the closed blue tube. The lower core meets the band precisely along its intended attaching interval; the entire lower tube is not claimed disjoint. The common-radius intrinsic assembly and closed embedded detour are still separate review obligations. No additional human prompt. Accepted prompt-20 total: 126.
+
+### Prompt 20 (technical resumption) — detour rectangle homeomorphism (verified)
+
+[DetourRectangle](https://github.com/JoseBrox/Knot-moves-formalization/blob/722adebc33bb03a93bdb00ac2a262d9ffe1a81ea/Geometry/KnotGeometry/DetourRectangle.lean) passed [audit 47658864385](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47658864385), job 146111533059, with 9 named declarations using only the allowed axioms. The band and attached meridian disk quotient is now proved homeomorphic to an ordinary rectangle, given a disk chart taking its right edge to the prescribed attaching arc. The lower attaching side becomes exactly the right side of the combined rectangle. The chart for the actual A longitude and the ambient closed-embedding theorem are under audit. No additional human prompt. Accepted prompt-20 total: 135.

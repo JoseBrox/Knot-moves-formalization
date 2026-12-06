@@ -28,7 +28,12 @@ theorem beta_pos (ρ : ℝ) : 0<beta ρ := by
 theorem time_marked (ρ : ℝ) (v : Time) : time ρ v.val=timeValue ρ v := by
   unfold time middle beta timeValue BlueSourceBand.height
   have hn : 4-rad ρ/120≠0 := by linarith [(rad_bounds ρ).2]
-  field_simp [hn] <;> ring
+  have he (d a x : ℝ) (hd : d≠0) :
+      a/d+(1/(10*d))*(x-1/2)=((x-1/2)/10+a)/d := by
+    field_simp [hd] <;> ring
+  rw [he _ _ _ hn]
+  congr 1
+  ring
 
 def weight (q : ℝ) : ℝ := max 0 (min 1 (2-q))
 def radius (ρ q : ℝ) : ℝ := max (ρ/2) q
@@ -225,7 +230,7 @@ theorem physical_lower (ρ : ℝ) (hρ : 0<ρ) (v : Time) :
     chartA.symm (BlueSourceBand.flatBand 0 (oneTime,v))
   rw [forward_lower _ _ _ _ (by norm_num)]
   apply congrArg chartA.symm
-  have hf : (30-0,200-(200-2200/23),(v.val-1/2)/10)=
+  have hf : ((30:ℝ)-0,200-(200-2200/23),(v.val-1/2)/10)=
     (30,2200/23,BlueSourceBand.height v) := by
     norm_num [BlueSourceBand.height]
   rw [hf]

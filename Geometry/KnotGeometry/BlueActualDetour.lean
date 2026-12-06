@@ -11,6 +11,7 @@ namespace KnotGeometry.BlueActualDetour
 open Set PolygonCycle PolygonRealization FramedTubes FramingCoordinates
 open IntrinsicFraming BlueReferenceSystem BluePreferredSystem
 open BlueRoundCoordinates SphericalRedTube Figure2Realizations
+open MiterTube (tube)
 open scoped Topology
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 20000

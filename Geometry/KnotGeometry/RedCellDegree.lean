@@ -311,30 +311,55 @@ theorem target2 (p : Perimeter) : target 2 p=quarter⁻¹*SquarePhaseDegree.phas
 
 theorem target_continuous (i : Fin 3) : Continuous (target i) := by
   fin_cases i
-  · rw [show target 0=(fun p => quarter^2*(SquarePhaseDegree.phase p)⁻¹) from funext target0]
+  · change Continuous (target 0)
+    rw [show target 0=(fun p : Perimeter => quarter^2*(SquarePhaseDegree.phase p)⁻¹) from funext target0]
     exact continuous_const.mul phase_continuous.inv
-  · rw [show target 1=(fun p => quarter*SquarePhaseDegree.phase p) from funext target1]
+  · change Continuous (target 1)
+    rw [show target 1=(fun p : Perimeter => quarter*SquarePhaseDegree.phase p) from funext target1]
     exact continuous_const.mul phase_continuous
-  · rw [show target 2=(fun p => quarter⁻¹*SquarePhaseDegree.phase p) from funext target2]
+  · change Continuous (target 2)
+    rw [show target 2=(fun p : Perimeter => quarter⁻¹*SquarePhaseDegree.phase p) from funext target2]
     exact continuous_const.mul phase_continuous
+
+theorem changeAngle_congr (F G : Perimeter → Circle) (hf : Continuous F)
+    (hg : Continuous G) (h : F=G) : changeAngle F hf=changeAngle G hg := by
+  subst G
+  rfl
 
 theorem target_degree (i : Fin 3) :
     changeAngle (target i) (target_continuous i)=
       (if i=0 then (-1:ℝ) else 1)*(2*Real.pi) := by
   fin_cases i
-  · have he : target 0=(fun p : Perimeter => quarter^2*(SquarePhaseDegree.phase p)⁻¹) := funext target0
-    have hh := changeAngle_pow SquarePhaseDegree.phase phase_continuous (-1)
-    have h := changeAngle_const_mul (fun p : Perimeter => (SquarePhaseDegree.phase p)⁻¹)
-      phase_continuous.inv (quarter^2)
-    rw [he,h]
-    simpa [square_degree] using hh
-  · have he : target 1=(fun p : Perimeter => quarter*SquarePhaseDegree.phase p) := funext target1
-    rw [he,changeAngle_const_mul _ phase_continuous,square_degree]
-    norm_num
-  · have he : target 2=(fun p : Perimeter => quarter⁻¹*SquarePhaseDegree.phase p) := funext target2
-    rw [he,changeAngle_const_mul _ phase_continuous,square_degree]
-    have hn : (2 : Fin 3) ≠ 0 := by decide
-    simp only [if_neg hn,one_mul]
+  · change changeAngle (target (0:Fin 3)) (target_continuous 0)=
+      (if (0:Fin 3)=0 then (-1:ℝ) else 1)*(2*Real.pi)
+    calc
+      _ = changeAngle (fun p : Perimeter => quarter^2*(SquarePhaseDegree.phase p)⁻¹)
+        (continuous_const.mul phase_continuous.inv) :=
+        changeAngle_congr _ _ _ _ (funext target0)
+      _ = changeAngle (fun p : Perimeter => (SquarePhaseDegree.phase p)⁻¹)
+        phase_continuous.inv := changeAngle_const_mul _ _ _
+      _ = _ := by
+        have hh := changeAngle_pow SquarePhaseDegree.phase phase_continuous (-1)
+        rw [square_degree] at hh
+        simpa only [zpow_neg_one,Int.cast_neg,Int.cast_one,if_pos rfl] using hh
+  · change changeAngle (target (1:Fin 3)) (target_continuous 1)=
+      (if (1:Fin 3)=0 then (-1:ℝ) else 1)*(2*Real.pi)
+    have hn : (1:Fin 3)≠0 := by decide
+    calc
+      _ = changeAngle (fun p : Perimeter => quarter*SquarePhaseDegree.phase p)
+        (continuous_const.mul phase_continuous) :=
+        changeAngle_congr _ _ _ _ (funext target1)
+      _ = changeAngle SquarePhaseDegree.phase phase_continuous := changeAngle_const_mul _ _ _
+      _ = _ := by rw [square_degree,if_neg hn,one_mul]
+  · change changeAngle (target (2:Fin 3)) (target_continuous 2)=
+      (if (2:Fin 3)=0 then (-1:ℝ) else 1)*(2*Real.pi)
+    have hn : (2:Fin 3)≠0 := by decide
+    calc
+      _ = changeAngle (fun p : Perimeter => quarter⁻¹*SquarePhaseDegree.phase p)
+        (continuous_const.mul phase_continuous) :=
+        changeAngle_congr _ _ _ _ (funext target2)
+      _ = changeAngle SquarePhaseDegree.phase phase_continuous := changeAngle_const_mul _ _ _
+      _ = _ := by rw [square_degree,if_neg hn,one_mul]
 
 theorem factors_not_opposite (z w : ℂ) (hz : z≠0) (hw : w≠0)
     (h : 0<z.re*w.re ∨ 0<z.im*w.im) :

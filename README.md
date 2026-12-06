@@ -8,13 +8,15 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **20** | In progress |
-| Entire paper (cumulative, including Figure 2) | **20** | In progress; Figure 2 first |
+| First image — Figure 2 | **21** | In progress |
+| Entire paper (cumulative, including Figure 2) | **21** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 20, technical resumption):** 247 further audited declarations: actual intrinsic A system and exact detour rectangle, closed-tube avoidance, actual red relative isotopy with exact checker fibres, fixed-collar smooth integer braids and supported smooth R2 model. Five ambient-slide/actual-collar review candidates remain unaccepted. The ambient framed slide, final D comparison and global smooth marked-move soundness remain open. See the [status ledger](results/STATUS.md#prompt-20-technical-resumption--checkpoint-actual-ambient-detour-dependencies).
+**Latest checkpoint (prompt 21):** 31 recovered audited declarations integrated: actual detour-arc motion and actual sequential filling with retained tubes. Three neighborhood-model candidates require correction; the ambient framed slide, final D comparison and global smooth marked-move soundness remain open. See the [status ledger](results/STATUS.md#prompt-21--recovered-exact-detour-arc-and-staged-filling-audits).
+
+**Previous checkpoint (prompt 20, technical resumption):** 247 further audited declarations: actual intrinsic A system and exact detour rectangle, closed-tube avoidance, actual red relative isotopy with exact checker fibres, fixed-collar smooth integer braids and supported smooth R2 model. Five ambient-slide/actual-collar review candidates remain unaccepted. The ambient framed slide, final D comparison and global smooth marked-move soundness remain open. See the [status ledger](results/STATUS.md#prompt-20-technical-resumption--checkpoint-actual-ambient-detour-dependencies).
 
 **Previous checkpoint (prompt 19):** 40 further audited declarations: supported integer framing correction, actual simultaneous A source tubes, and a general intrinsic meridian test for flat horizontal reference sections. Figure 2 is not complete.
 

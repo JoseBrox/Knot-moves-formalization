@@ -515,3 +515,19 @@ The preceding aggregate main audit [47660730680](https://github.com/JoseBrox/Kno
 3. For uniform smooth soundness, the all-integer fixed-collar braid embedding and the explicit supported R2 model are now verified. Match the circular R2 model to the marked strand realization, construct actual source charts for R1/R2/R3 and rerouting, glue the fixed box into each marked panel, and transport preferred framings. Construct independent compatible global smooth surgery atlases and verify the assembled maps and inverses are smooth. Then perform P9 and only after its successful audit declare Figure 2 complete.
 
 Figure 2 remains incomplete; the paper phase has not begun. Human prompt counts remain 20. Local Lean is unavailable; GitHub Actions provides kernel evidence. No source transcription or completion gate has been changed. Review failures are retained in the branch histories.
+
+
+### Prompt 21 — recovered exact detour-arc and staged-filling audits
+
+The preceding aggregate main audit [47665892041](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47665892041) passed. Two exact review blobs from prompt 20 are now accepted and integrated (31 named declarations, all with only the allowed axioms):
+
+| Module | Declarations | Audit | Job |
+| --- | ---: | --- | --- |
+| [BlueDetourArc](https://github.com/JoseBrox/Knot-moves-formalization/blob/0b06bbd81ae580936d1b2e18a891b2e4453c3612/Geometry/KnotGeometry/BlueDetourArc.lean) | 15 | [47666387391](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47666387391) | 146135209516 |
+| [StagedTubeSystem](https://github.com/JoseBrox/Knot-moves-formalization/blob/6077f820caf1608e4781cd8afebd1473d9a37718/Geometry/KnotGeometry/StagedTubeSystem.lean) | 16 | [47666392037](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47666392037) | 146135225068 |
+
+The former is a closed embedded actual detour rectangle and a relative attaching-arc motion avoiding the retained blue and red tubes, not an ambient framed slide. The latter is a general staged surgery theorem: the remaining parametrized tubes are actual embeddings with open interiors in the first filling and the sequential quotient is homeomorphic to the simultaneous filling with an exact exterior formula. All previously accepted source blobs agree with the corresponding reviewed dependencies.
+
+The three other review runs failed: AmbientDetour (47666413722: malformed local proof of endpoint surjectivity), FilledTubeCollar (47666769220: wrong sum injection domain), BlueEnlargedUpper (47666567459: missing local CompactSpace instance). Their candidate statements are not counted as verified. Local shell has git but no Lean/elan/lake and cannot resolve github.com; source processing and bounded log inspection use the connector backend, and CI provides kernel evidence. The growing append-only ledgers and CI logs must be filtered before sending to the conversation; this is a likely context-pressure contributor, not a diagnosis of the earlier communication failures.
+
+Next: correct the three exact review modules; construct a genuine 3D band/filler chart, including both attaching ends and separation from the complementary lower core; use its ambient motion to push the staged tubes, then identify the cancellation output with B. The actual red checker-to-independent-D identification, marked moves and uniform smooth surgery compatibility remain open. No completion gate has changed. Counts: 21 human prompts for each target, Figure 2 incomplete.

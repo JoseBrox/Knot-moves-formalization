@@ -14,7 +14,7 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 19):** 27 further audited declarations: supported integer framing correction and actual simultaneous A source tubes, with the entire closed blue tube avoided. Figure 2 is not complete.
+**Latest checkpoint (prompt 19):** 40 further audited declarations: supported integer framing correction, actual simultaneous A source tubes, and a general intrinsic meridian test for flat horizontal reference sections. Figure 2 is not complete.
 
 **Previous checkpoint (prompt 18):** 88 additional audited declarations: actual source band and embedded meridian cancellation, simultaneous reference tubes for all six realized links, actual zero surgery to the product sphere, compactified characters for arbitrary polygons, and the full physical representative of the red replacement with its exterior fixed. Preferred-framed band slide, comparison to the independently realized B/D panels and uniform smooth soundness remain open. Figure 2 is not complete.
 
@@ -559,3 +559,7 @@ Recovered the two successful outstanding prompt-18 audits and integrated their e
 | [BlueReferenceSystem](https://github.com/JoseBrox/Knot-moves-formalization/blob/7d24cbc1626bf1d2277fbcc6429257119bf69752/Geometry/KnotGeometry/BlueReferenceSystem.lean) | 12 | [47613015791](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47613015791) | 145966735679 |
 
 `RelativePreferredFraming` proves that an integer framing adjustment can be supported away from a specified longitude arc; it proves coefficient transport, unchanged core and deleted region, and actual filling equivalence under the compensating zero-degree rephasing. `BlueReferenceSystem` proves that all three retained actual A reference tubes (both black and red) are simultaneously disjoint from the entire closed blue product tube, and provides exact meridian test edges. The general horizontal meridian and geometric braid reviews had residual Lean proof errors; corrected revisions are being audited. The dependent intrinsic A framing assembly awaits those exact successful dependencies. The slide itself and both full panel comparisons remain open. Both human prompt counters advance to 19.
+
+### Prompt 19 — generic intrinsic meridian exponent (verified)
+
+[HorizontalMeridian](https://github.com/JoseBrox/Knot-moves-formalization/blob/42e1f90d0fe63212854398256ab045e8aa330586/Geometry/KnotGeometry/HorizontalMeridian.lean) passed [audit 47638905690](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47638905690), job 146048492493, with 13 named declarations using only the allowed axioms. The quaternion meridional exponent is now proved for every rectilinear miter tube with the certified flat horizontal midpoint section, using the actual tube's meridian disk and polygon character rather than an assumed preferred longitude. This supplies the remaining meridian-test input to the whole-sphere intrinsic framing construction. Source-specific slide and panel comparisons remain open. No new prompt.

@@ -106,3 +106,4 @@ import KnotGeometry.PolygonSphereCharacter
 import KnotGeometry.PhysicalRedReplacement
 import KnotGeometry.RelativePreferredFraming
 import KnotGeometry.BlueReferenceSystem
+import KnotGeometry.HorizontalMeridian

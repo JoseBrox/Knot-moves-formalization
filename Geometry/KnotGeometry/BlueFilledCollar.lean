@@ -252,10 +252,11 @@ theorem physical_radial (a : ℝ) (ha : 1/2≤a) (ha' : a≤1) (v : Time) :
   have h : (radialDisk a (by linarith) ha').val = a • (-1 : ℂ) := rfl
   rw [h]
   congr 1
-  apply Prod.ext rfl
   apply Prod.ext
-  · simp [Complex.smul_re] <;> ring
-  · simp [Complex.smul_im,BlueParallelBand.topTime] <;> ring
+  · rfl
+  · apply Prod.ext
+    · simp [Complex.smul_re] <;> ring
+    · simp [Complex.smul_im,BlueParallelBand.topTime] <;> ring
 
 #print axioms source_eq
 #print axioms actualCollar

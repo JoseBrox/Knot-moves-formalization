@@ -196,7 +196,9 @@ def boundaryPort : Boundary ≃ Port Unit where
   right_inv := by rintro ⟨⟨⟩,b⟩; rfl
 
 def outerRestore : Glued (outerAttach Q U hU) fillingInclusion ≃ₜ Cut U :=
-  (changeGluingBoth _ _ _ _ (Homeomorph.refl _) FramedUnknot.pieceHomeo.symm
+  (changeGluingBoth (outerAttach Q U hU) fillingInclusion
+    (CutRestore.original Q U (fun _ => hU)) pieceInclusion
+    (Homeomorph.refl (Outer Q U)) FramedUnknot.pieceHomeo.symm
     boundaryPort (fun _ => rfl) (fun _ => rfl)).trans
     (CutRestore.restoreCut Q U (fun _ => hU) hopen)
 
@@ -207,8 +209,9 @@ variable (hH : ∀ b,H (innerBoundary L hin b)=fillingInclusion b)
 relative to the full complementary cut space. -/
 def cancelLocal : SourceFilling Q L hin U hU ≃ₜ Cut U :=
   (splitLocal Q L hin U hU hopen).trans
-    ((changeGluingBoth _ _ _ _ (Homeomorph.refl _) H (Equiv.refl Boundary)
-      (fun _ => rfl) hH).trans (outerRestore Q U hU hopen))
+    ((changeGluingBoth (outerAttach Q U hU) (innerBoundary L hin)
+      (outerAttach Q U hU) fillingInclusion (Homeomorph.refl (Outer Q U))
+      H (Equiv.refl Boundary) (fun _ => rfl) hH).trans (outerRestore Q U hU hopen))
 
 theorem cancelLocal_outer (x : Outer Q U) :
     cancelLocal Q L hin U hU hopen H hH
@@ -219,12 +222,12 @@ theorem cancelLocal_outer (x : Outer Q U) :
     apply (exteriorJoin Q L hin U hU hopen).injective
     rw [Homeomorph.apply_symm_apply,exteriorJoin_outer]
   change outerRestore Q U hU hopen
-    ((changeGluingBoth _ _ _ _ (Homeomorph.refl _) H (Equiv.refl Boundary)
-      (fun _ => rfl) hH)
+    ((changeGluingBoth (outerAttach Q U hU) (innerBoundary L hin)
+      (outerAttach Q U hU) fillingInclusion (Homeomorph.refl (Outer Q U))
+      H (Equiv.refl Boundary) (fun _ => rfl) hH)
       (NestedGluing.assoc (outerAttach Q U hU) (innerAttach L hin) L.surgeryAttach pieceInclusion
         (Quot.mk _ (.inl ((exteriorJoin Q L hin U hU hopen).symm (outerMap Q L hin U x))))))=_
-  rw [he]
-  rfl
+  rw [he] <;> rfl
 
 section Others
 variable {B V : Type*} [TopologicalSpace V] (e : B → Outer Q U) (j : B → V)

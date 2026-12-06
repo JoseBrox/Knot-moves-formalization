@@ -79,7 +79,7 @@ theorem linearChart_smooth (L : A ≃L[ℝ] E) (x : M) :
   apply smooth_trans (IB := 𝓘(ℝ,A))
   · apply smooth_trans (IB := IA)
     · exact contMDiffOn_chart (I := IA) (n := ∞)
-    · exact (contMDiff_model IA).contMDiffOn
+    · exact (contMDiff_model (I := IA) (n := ∞)).contMDiffOn
   · exact L.contDiff.contMDiff.contMDiffOn
 
 theorem linearChart_inverse_smooth (L : A ≃L[ℝ] E) (x : M) :
@@ -132,7 +132,7 @@ theorem chartL_cover (h : Angular) (q : Q h) (hq : q∈(leftPatch h).source) :
 theorem chartR_cover (h : Angular) (q : Q h) (hq : q∈(rightPatch h).source) :
     q∈(chartR h (rightPatch h q)).source := by
   rw [chartR,PartialHomeomorph.trans_source,linearChart_source]
-  exact ⟨hq,mem_chart_source AH _⟩
+  exact ⟨hq,mem_chart_source AH (rightPatch h q)⟩
 theorem chartS_cover (h : Angular) (q : Q h) (hq : q∈(seamPatch h).source) :
     q∈(chartS h (seamPatch h q)).source := by
   rw [chartS,PartialHomeomorph.trans_source,linearChart_source]

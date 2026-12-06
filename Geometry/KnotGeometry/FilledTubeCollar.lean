@@ -66,7 +66,10 @@ theorem outer_seam (b : Boundary) :
 
 def model : First Q r hr hr' ≃ₜ Model Q :=
   (separate Q r hr hr').trans
-    (changeGluingBoth _ _ _ _ (Homeomorph.refl _) (coreFilled r hr hr')
+    (changeGluingBoth (outerAttach Q (∅ : Set X) (fun _ => by simp))
+      (innerBoundary (coreTube r hr hr') (inside r hr hr'))
+      (outerAttach Q (∅ : Set X) (fun _ => by simp)) swappedAttach
+      (Homeomorph.refl (Outer Q (∅ : Set X))) (coreFilled r hr hr')
       (Equiv.refl Boundary) (fun _ => rfl) (outer_seam r hr hr'))
 
 def left (x : Outer Q (∅ : Set X)) : Model Q := Quot.mk _ (.inl x)
@@ -122,8 +125,11 @@ theorem right_interior_open : IsOpen (right Q '' tubeInterior) := by
     Topology.IsQuotientMap (Quot.mk (Seam (outerAttach Q (∅ : Set X) (fun _ => by simp))
       swappedAttach))).isOpen_preimage.mp
   rw [right_interior_preimage]
+  have ho : IsOpen tubeInterior := isOpen_lt
+    ((continuous_subtype_val.comp (continuous_fst : Continuous (Prod.fst : Torus → Disk))).norm)
+    (continuous_const : Continuous (fun _ : Torus => (1:ℝ)))
   exact (Topology.IsOpenEmbedding.inr :
-    Topology.IsOpenEmbedding (Sum.inr : Outer Q (∅ : Set X) → Outer Q (∅ : Set X) ⊕ Torus)).isOpenMap _ (isOpen_lt ((continuous_subtype_val.comp continuous_fst).norm) continuous_const)
+    Topology.IsOpenEmbedding (Sum.inr : Outer Q (∅ : Set X) → Outer Q (∅ : Set X) ⊕ Torus)).isOpenMap _ ho
 
 /-- Actual enlarged new tube in the independently defined ordinary
 surgery quotient of the inner source tube. -/
@@ -173,7 +179,10 @@ theorem model_exterior (x : Exterior Q) :
       (fun _ => by simp) isOpen_empty).injective
     rw [Homeomorph.apply_symm_apply,exteriorJoin_outer]
     exact he
-  change (changeGluingBoth _ _ _ _ (Homeomorph.refl _) (coreFilled r hr hr')
+  change (changeGluingBoth (outerAttach Q (∅ : Set X) (fun _ => by simp))
+    (innerBoundary (coreTube r hr hr') (inside r hr hr'))
+    (outerAttach Q (∅ : Set X) (fun _ => by simp)) swappedAttach
+    (Homeomorph.refl (Outer Q (∅ : Set X))) (coreFilled r hr hr')
     (Equiv.refl Boundary) (fun _ => rfl) (outer_seam r hr hr'))
       (NestedGluing.assoc (outerAttach Q (∅ : Set X) (fun _ => by simp))
         (innerAttach (coreTube r hr hr') (inside r hr hr'))

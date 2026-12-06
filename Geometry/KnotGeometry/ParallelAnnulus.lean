@@ -11,7 +11,7 @@ noncomputable section
 namespace KnotGeometry.ParallelAnnulus
 open Set Metric Filter
 open scoped Topology
-open CoreTubeFilling DiskPointTransport
+open CoreTubeFilling DiskPointTransport FramingCoordinates
 
 theorem parallel_core (s : ℝ) (hs : 0<s) (hs' : s<1)
     (H : Disk ≃ₜ Disk) (w : Circle) :
@@ -49,11 +49,11 @@ theorem annulus_exists (r : ℝ) (hr : 0<r) (hr' : r<1) :
   have hs' : s<1 := (min_le_right _ _).trans_lt (by norm_num)
   have hse : s<e := (min_le_left _ _).trans_lt (by linarith)
   let H := restrictDisk F hF
-  refine ⟨s,hs,hs',H,restrictDisk_boundary F hF,?_,?_⟩
   have hP (x : Torus) : (scaledDisk s hs hs' x.1).val∈U := by
     apply heU
     rw [Metric.mem_ball,dist_zero_right,scaledDisk_norm]
     exact (mul_le_of_le_one_right hs.le (diskNorm x.1)).trans_lt hse
+  refine ⟨s,hs,hs',H,restrictDisk_boundary F hF,?_,?_⟩
   · intro x
     change r<‖F.symm (scaledDisk s hs hs' x.1).val‖
     exact (hP x).1

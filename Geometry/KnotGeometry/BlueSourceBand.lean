@@ -62,8 +62,8 @@ theorem flatBand_box (d : ℝ) (hd : 0≤d ∧ d≤1) (p : BandParameter) :
   have hi := flatBand_inner d hd p
   have h := height_bounds p.2
   refine ⟨⟨hi.1.le,hi.2.1.le,hi.2.2.1.le,hi.2.2.2.le⟩,?_⟩
-  change -(1/10:ℝ)≤height p.2 ∧ height p.2≤1/10
-  exact ⟨h.1.le,h.2.le⟩
+  have hh : -(1/10:ℝ)≤height p.2 ∧ height p.2≤1/10 := ⟨h.1.le,h.2.le⟩
+  simpa [flatBand,width] using hh
 
 theorem flatBand_marked (d : ℝ) (p : BandParameter) :
     flatBand d p∈markedA ↔ p.1.val=1 ∨ (p.1.val=0 ∧ d=0) := by
@@ -138,7 +138,7 @@ theorem band_upper (v : Time) :
   change flatBand 0 (zeroTime,v)=straightA (flatten gridA
     (atR (start panelA edgeA0) (finish panelA edgeA0) (paramA0 (height v))))
   have h := height_bounds v
-  rw [flatA0 _ h.1.le h.2.le,A0_straight _ h.1.le h.2.le]
+  rw [A0_straight _ h.1.le h.2.le]
   simp [flatBand,zeroTime]
 
 /-- Identify the lower side with the actual oriented edge of component 1. -/
@@ -150,7 +150,7 @@ theorem band_lower (d : ℝ) (v : Time) :
   change flatBand d (oneTime,v)=straightA (flatten gridA
     (atR (start panelA edgeA1) (finish panelA edgeA1) (paramA1 (height v))))
   have h := height_bounds v
-  rw [flatA1 _ h.1.le h.2.le,A1_straight _ h.1.le h.2.le]
+  rw [A1_straight _ h.1.le h.2.le]
   simp [flatBand,oneTime] <;> ring
 
 /-- The two attaching edges are traversed in opposite directions in the

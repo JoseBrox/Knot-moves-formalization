@@ -35,7 +35,9 @@ theorem arg_continuousAt (p : Parameter) (h : scale p≠0) : ContinuousAt arg p 
   have hz : ContinuousAt (fun q : Parameter => (scale q)⁻¹ • q.2.1.val) p :=
     (scale_continuous.continuousAt.inv₀ h).smul
       (continuous_subtype_val.comp continuous_snd.fst).continuousAt
-  exact (hz.subtype_mk _).prodMk continuous_snd.snd.continuousAt
+  have hd : ContinuousAt (fun q : Parameter => (arg q).1) p :=
+    Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hz
+  exact hd.prodMk continuous_snd.snd.continuousAt
 
 variable (H : Torus ≃ₜ Torus)
 

@@ -545,3 +545,14 @@ The 92 named declarations listed above have passed their individual restricted-a
 4. Use the verified common-collar smooth braid boxes to realize the marked chart insertions for all integers, establish the exact signed move soundness and independently compatible global smooth surgery charts.
 
 Figure 2 remains incomplete. The new intrinsic A coefficient theorem is for the realized zero-parameter source, and the smooth braid box is a local all-integer result, not global smooth soundness. Neither the actual slide to B nor the complete C-to-D identification has been asserted on main.
+
+### Prompt 20 (technical resumption) — square and radial meridian charts (verified)
+
+The preceding full main audit [47654324806](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47654324806) passed. Two outstanding review modules passed their exact-revision restricted-axiom audits and are integrated, adding 20 named declarations to the previous 92.
+
+| Module | Declarations | Audit | Job |
+| --- | ---: | ---: | --- |
+| [SquareBoundaryChart](https://github.com/JoseBrox/Knot-moves-formalization/blob/577b0abd355a3007eb27d67df42c809250aef15c/Geometry/KnotGeometry/SquareBoundaryChart.lean) | 10 | [47653491035](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47653491035) | 146094552077 |
+| [RadialDiskChart](https://github.com/JoseBrox/Knot-moves-formalization/blob/311d56cfa627517367fcf72ab65507d3c3777025/Geometry/KnotGeometry/RadialDiskChart.lean) | 10 | [47654198694](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47654198694) | 146096769959 |
+
+The cyclic square perimeter chart and its radial disk extension are verified, preserving an arbitrary specified boundary chart on the right edge. These are geometric parametrizations; the actual preferred longitude must still be matched to the right edge and the resulting detour surface given a relative ambient neighborhood. The avoidance, arc-stretch and red relative comparison audits exposed residual proof/elaboration errors. Technical resumption does not increment the prompt count. Accepted prompt-20 total: 112.

@@ -114,3 +114,5 @@ import KnotGeometry.BluePreferredSystem
 import KnotGeometry.BlueParallelBand
 import KnotGeometry.RelativeDiskIsotopy
 import KnotGeometry.GeometricBraidBox
+import KnotGeometry.SquareBoundaryChart
+import KnotGeometry.RadialDiskChart

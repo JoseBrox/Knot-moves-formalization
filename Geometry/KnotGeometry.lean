@@ -110,3 +110,4 @@ import KnotGeometry.HorizontalMeridian
 import KnotGeometry.PolygonPreferredFraming
 import KnotGeometry.GeometricBraid
 import KnotGeometry.DetourDisk
+import KnotGeometry.BluePreferredSystem

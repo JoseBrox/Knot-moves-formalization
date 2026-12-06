@@ -94,6 +94,7 @@ theorem compress_rect (e : ℝ) (p : Space) (hp : p∈rect) : compress e p=p := 
   obtain ⟨hx,hx',hy,hy',hz⟩ := hp
   unfold compress
   rw [mid _ _ ⟨hx,hx'⟩,mid _ _ ⟨hy,hy'⟩,hz,mul_zero]
+  exact Prod.ext (Prod.ext rfl rfl) hz.symm
 
 theorem compress_zero (p : Space) : compress 0 p∈rect := by
   obtain ⟨hx,hx'⟩ := clamp_bounds p.1.1
@@ -177,12 +178,14 @@ theorem small_box {U : Set Space} (hU : IsOpen U) (hR : rect⊆U) :
     compress_joint.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
   have hB : IsClosed B := hU.isClosed_compl.preimage hc
   obtain ⟨d,hd,h⟩ := MiterTube.small_parameter B hB
-    (fun p => hR (compress_zero p.val))
+    (fun p hn => hn (hR (compress_zero p.val)))
   refine ⟨d/2,by positivity,?_⟩
   intro p
-  apply h (d/2) _ p
-  rw [abs_of_pos (by positivity : 0<d/2)]
-  linarith
+  have hh : |d/2|<d := by
+    rw [abs_of_pos (by positivity : 0<d/2)]
+    linarith
+  by_contra hn
+  exact h (d/2) hh p hn
 
 section Actual
 variable {X : Type*} [TopologicalSpace X] [T2Space X]
@@ -192,8 +195,10 @@ variable (e : ℝ) (he : 0<e) (hfit : ∀ p : K,compress e p.val∈U)
 
 def liftBox (p : K) : ↥U := ⟨compress e p.val,hfit p⟩
 
+include he in
 theorem liftBox_continuous : Continuous (liftBox e hfit) :=
   ((compression e he).continuous.comp continuous_subtype_val).subtype_mk _
+include he in
 theorem liftBox_injective : Function.Injective (liftBox e hfit) := by
   intro p q hp
   exact Subtype.ext ((compression e he).injective (congrArg (fun x : ↥U => x.val) hp))
@@ -273,6 +278,8 @@ theorem actual_endpoint :
     have h₁ : AmbientDetour.motion oneTime p.val∈AmbientDetour.otherEdges :=
       AmbientDetour.endpoint_image_subset ⟨v,rfl⟩
     refine ⟨⟨AmbientDetour.motion oneTime p.val,h₁⟩,?_⟩
+    change F (rectLift e hfit ⟨AmbientDetour.motion oneTime p.val,other_rect _ h₁⟩)=
+      actualMotion F hF e he hfit oneTime (F (rectLift e hfit p))
     rw [← h₀,actualMotion_on]
     apply congrArg F
     apply Subtype.ext
@@ -287,6 +294,8 @@ theorem actual_endpoint :
     have h₀ : liftBox e hfit k=rectLift e hfit (rightPoint v) :=
       Subtype.ext (compress_rect e _ (rightPoint v).property)
     refine ⟨v,?_⟩
+    change actualMotion F hF e he hfit oneTime (F (rectLift e hfit (rightPoint v)))=
+      F (rectLift e hfit ⟨p.val,other_rect _ p.property⟩)
     rw [← h₀,actualMotion_on]
     apply congrArg F
     apply Subtype.ext

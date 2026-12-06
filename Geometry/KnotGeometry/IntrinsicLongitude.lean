@@ -56,8 +56,12 @@ theorem equal_exp_difference (a b : Boundary → ℝ) (ha : Continuous a)
   intro x
   have he := integer_constant_boundary f hf hn x
   change (a x-b x)/(2*Real.pi)=(a (1,1)-b (1,1))/(2*Real.pi) at he
-  field_simp [Real.pi_ne_zero] at he
-  linarith
+  have hd := congrArg (fun t : ℝ => t*(2*Real.pi)) he
+  change ((a x-b x)/(2*Real.pi))*(2*Real.pi)=
+    ((a (1,1)-b (1,1))/(2*Real.pi))*(2*Real.pi) at hd
+  rw [div_mul_cancel₀ _ (by positivity : 2*Real.pi≠0),
+    div_mul_cancel₀ _ (by positivity : 2*Real.pi≠0)] at hd
+  exact hd
 
 def leftClass (x : Torus) : Filling meridional := Quot.mk _ (.inl x)
 def rightClass (x : Torus) : Filling meridional := Quot.mk _ (.inr x)
@@ -118,7 +122,9 @@ theorem meridional_lift (F : Filling meridional → Circle) (hF : Continuous F) 
     Quot.lift (Sum.elim a (fun x => b x+e)) (by
       intro x y h
       cases h with
-      | join x => exact sub_eq_iff_eq_add.mp (hdiff x))
+      | join x =>
+        change a (meridional x)=b (fillingInclusion x)+e
+        linarith [hdiff x])
   have hLift : Continuous lift :=
     continuous_quot_lift _ (continuous_sum_dom.mpr ⟨ha,hb.add continuous_const⟩)
   refine ⟨lift,hLift,?_⟩

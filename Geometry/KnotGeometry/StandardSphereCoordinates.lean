@@ -32,7 +32,7 @@ def coordLinear : (ℂ × ℂ) ≃ₗ[ℝ] (Fin 4 → ℝ) where
     fin_cases i <;> simp
 
 def coord : (ℂ × ℂ) ≃L[ℝ] E4 :=
-  coordLinear.toContinuousLinearEquiv.trans (PiLp.continuousLinearEquiv (𝕜 := ℝ) (p := 2)).symm
+  coordLinear.toContinuousLinearEquiv.trans (PiLp.continuousLinearEquiv (𝕜 := ℝ) (p := 2) (fun _ : Fin 4 => ℝ)).symm
 
 theorem coord_sq (p : ℂ × ℂ) : ‖coord p‖^2=sumSq p := by
   rw [PiLp.norm_sq_eq_of_L2]
@@ -71,7 +71,7 @@ theorem standard_val_smooth :
 section CodRestrict
 variable {A H X : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [TopologicalSpace H] [TopologicalSpace X] [ChartedSpace H X]
-  {I : ModelWithCorners ℝ A H}
+  {I : ModelWithCorners ℝ A H} [IsManifold I ∞ X]
 
 theorem smooth_codRestrict_standard (f : X → Sphere3)
     (hf : ContMDiff I 𝓘(ℝ,ℂ × ℂ) ∞ (fun x => (f x).val)) :

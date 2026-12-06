@@ -6,7 +6,7 @@ Read this alongside [WORKFLOW.md](../WORKFLOW.md), the first 45 lines of [PLAN.m
 
 ## Accepted since prompt 20
 
-Last completed prior aggregate main geometric run: [47665892041](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47665892041). Prompt 21 integrated 61 named declarations with exact review evidence, permitted axioms only. Aggregate checks of the new main are separate; [47694040726](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694040726) was in progress at checkpoint.
+Last completed aggregate main geometric run: [47691861031](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47691861031) (success, first prompt-21 integration). Prompt 21 integrated 61 named declarations with exact review evidence, permitted axioms only. Aggregate checks of the new main are separate; [47694040726](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694040726) was in progress at checkpoint.
 
 | Module | Named | Exact verified revision | Audit |
 |---|---:|---|---|

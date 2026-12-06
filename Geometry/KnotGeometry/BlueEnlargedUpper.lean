@@ -18,6 +18,11 @@ open scoped Topology
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 20000
 
+local instance : CompactSpace Sphere3 := by
+  have hc := isCompact_range meridionalSphere.continuous
+  rw [meridionalSphere.surjective.range_eq] at hc
+  exact ⟨hc⟩
+
 structure Enlarged where
   D : Data
   big : FramedTubes R3 (Fin 3)

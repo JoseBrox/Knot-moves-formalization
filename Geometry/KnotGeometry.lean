@@ -89,3 +89,4 @@ import KnotGeometry.MeridionalInverseCoordinates
 import KnotGeometry.MeridionalSphereForward
 import KnotGeometry.CutRestore
 import KnotGeometry.DisjointPairFilling
+import KnotGeometry.MeridionalSphereInverse

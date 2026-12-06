@@ -91,9 +91,10 @@ crossings. The inactive third lane never meets the moving pair. -/
 theorem yAt_collision (g : Generator) (i j : Lane) (hne : i≠j)
     (u : ℝ) (hu : 0≤u ∧ u≤1) :
     yAt g i u=yAt g j u ↔ u=1/2 ∧ swapLane g i=j := by
+  obtain ⟨hl,hh⟩ := hu
   cases g <;> fin_cases i <;> fin_cases j <;>
     norm_num [yAt,lane,swapLane] at hne ⊢ <;>
-    first | linarith [hu.1,hu.2] | (constructor <;> intro h <;> simp_all <;> linarith [hu.1,hu.2])
+    first | linarith | (constructor <;> intro h <;> linarith)
 
 theorem gen_collision (g : Generator) (i j : Lane) (hne : i≠j) (t : ℝ) :
     yGen g i t=yGen g j t ↔ t=1/2 ∧ swapLane g i=j := by
@@ -113,7 +114,7 @@ theorem crossing_over (g : Generator) (i j : Lane) (hne : i≠j)
   unfold zGen
   rw [(half_iff _).mpr rfl]
   cases g <;> fin_cases i <;> fin_cases j <;>
-    norm_num [zAt,depthSign,swapLane,Generator.index,Generator.overLeft] at hne h ⊢ <;> omega
+    norm_num [zAt,depthSign,swapLane,Generator.index,Generator.overLeft] at hne h ⊢ <;> contradiction
 
 theorem gen_separate (g : Generator) (t : ℝ) :
     Function.Injective (fun i => (yGen g i t,zGen g i t)) := by

@@ -44,6 +44,7 @@ theorem target_coefficient_unique (l f : ℤ)
   exact coefficient_unique (targetTube N D l)
     ((restoredHomeo (targetTube N D l)).trans radialHomeo) f (-1) hf h
 
+set_option maxHeartbeats 2000000 in
 structure Blowdown (N : Match) where
   D : Data N.R
   l : ℤ

@@ -137,3 +137,5 @@ import KnotGeometry.BlueFilledCollar
 import KnotGeometry.BlueBandChart
 import KnotGeometry.BlueSeamAffine
 import KnotGeometry.CompactDetourMotion
+import KnotGeometry.DetourProtectedRays
+import KnotGeometry.TwoStageDetour

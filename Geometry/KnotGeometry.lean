@@ -107,3 +107,5 @@ import KnotGeometry.PhysicalRedReplacement
 import KnotGeometry.RelativePreferredFraming
 import KnotGeometry.BlueReferenceSystem
 import KnotGeometry.HorizontalMeridian
+import KnotGeometry.PolygonPreferredFraming
+import KnotGeometry.GeometricBraid

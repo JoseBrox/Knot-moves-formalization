@@ -488,3 +488,14 @@ Recovered the two successful outstanding prompt-18 audits and integrated their e
 ### Prompt 19 — generic intrinsic meridian exponent (verified)
 
 [HorizontalMeridian](https://github.com/JoseBrox/Knot-moves-formalization/blob/42e1f90d0fe63212854398256ab045e8aa330586/Geometry/KnotGeometry/HorizontalMeridian.lean) passed [audit 47638905690](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47638905690), job 146048492493, with 13 named declarations using only the allowed axioms. The quaternion meridional exponent is now proved for every rectilinear miter tube with the certified flat horizontal midpoint section, using the actual tube's meridian disk and polygon character rather than an assumed preferred longitude. This supplies the remaining meridian-test input to the whole-sphere intrinsic framing construction. Source-specific slide and panel comparisons remain open. No new prompt.
+
+### Prompt 20 — intrinsic polygon framing and smooth integer braid (verified)
+
+Recovered the two successful outstanding reviews and integrated their exact blobs, 27 named declarations with only the permitted axioms. The preceding full main audit [47639996562](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47639996562) passed.
+
+| Module | Declarations | Audit | Job |
+| --- | ---: | ---: | --- |
+| [PolygonPreferredFraming](https://github.com/JoseBrox/Knot-moves-formalization/blob/47ee34b7e35a0663635d45411dd2ef33cfa72556/Geometry/KnotGeometry/PolygonPreferredFraming.lean) | 8 | [47640005252](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47640005252) | 146051986103 |
+| [GeometricBraid](https://github.com/JoseBrox/Knot-moves-formalization/blob/a3592fa635a3cc5c36b33a453be64f89caf2851f/Geometry/KnotGeometry/GeometricBraid.lean) | 19 | [47639666163](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47639666163) | 146050918667 |
+
+`PolygonPreferredFraming` establishes a whole-sphere intrinsic preferred or prescribed coefficient for actual polygonal tubes admitting the certified meridian test. `GeometricBraid` constructs globally smooth, mutually disjoint strands for arbitrary integer powers of the pure full-twist words with matching endpoints, exact projected crossing times and over/under order. It does not yet identify the printed boxes or provide ambient soundness of the moves. The dependent A assembly and the actual parallel band are still under review; the latter's preceding audit exposed several elaboration and rational-algebra proof errors. Both human prompt counters advance to 20. Figure 2 and the paper remain incomplete.

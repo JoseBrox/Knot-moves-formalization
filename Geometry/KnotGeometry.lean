@@ -111,3 +111,5 @@ import KnotGeometry.PolygonPreferredFraming
 import KnotGeometry.GeometricBraid
 import KnotGeometry.DetourDisk
 import KnotGeometry.BluePreferredSystem
+import KnotGeometry.BlueParallelBand
+import KnotGeometry.RelativeDiskIsotopy

@@ -14,7 +14,7 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 20):** 49 further audited declarations: actual intrinsic A framing coefficients (0,0,0,+1), smooth integer braids, and an actual band/meridian-disk detour surface in the upper surgery quotient under exact band attachment hypotheses. The actual framed slide and complete panel comparisons remain open.
+**Latest checkpoint (prompt 20):** 80 further audited declarations: intrinsic A framing, actual upper preferred-parallel band, exact detour surface quotient, relative disk isotopy, and smooth geometric integer braids. The actual slide/cancellation, full D comparison and global smooth marked-move soundness remain open.
 
 **Previous checkpoint (prompt 19):** 40 further audited declarations: supported integer framing correction, actual simultaneous A source tubes, and a general intrinsic meridian test for flat horizontal reference sections. Figure 2 is not complete.
 
@@ -584,3 +584,14 @@ Recovered the two successful outstanding reviews and integrated their exact blob
 ### Prompt 20 — intrinsic A framing assembly (verified)
 
 [BluePreferredSystem](https://github.com/JoseBrox/Knot-moves-formalization/blob/5d0a6eb38338d366204a7d49ca5a78ac0e4f9423/Geometry/KnotGeometry/BluePreferredSystem.lean) passed [audit 47650256600](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47650256600), job 146084425104, with 10 named declarations using only the allowed axioms. The exact audited module constructs the complete realized A tube system with intrinsic coefficients blue 0, upper 0, lower 0, red +1. It preserves all closed tube ranges and their core maps and proves that the upper marked longitude fibres survive the supported normalization unchanged. This closes intrinsic numerical framing assembly for the realized zero-parameter A source. To use the physical band and detour surface, one must choose the reference radius sufficiently small in the same normalization proof, match the shifted upper longitude, and establish the actual relative slide and cancellation output. No slide or all-integer geometric assertion is inferred. No additional human prompt. Accepted prompt-20 total: 49.
+
+### Prompt 20 — actual upper parallel and relative disk isotopy (verified)
+
+The following exact review revisions passed their restricted-axiom audits and are integrated. All 31 named declarations have the permitted axiom set, bringing the accepted prompt-20 total to 80.
+
+| Module | Declarations | Audit | Job |
+| --- | ---: | ---: | ---: |
+| [BlueParallelBand](https://github.com/JoseBrox/Knot-moves-formalization/blob/5c628ba1482cd9311d228f0d2d8e0756c152f0cf/Geometry/KnotGeometry/BlueParallelBand.lean) | 14 | [47651239470](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47651239470) | 146087543661 |
+| [RelativeDiskIsotopy](https://github.com/JoseBrox/Knot-moves-formalization/blob/05b498ac2ac01b2e74aaffc74a23058d143ac374/Geometry/KnotGeometry/RelativeDiskIsotopy.lean) | 17 | [47651791118](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47651791118) | 146089281178 |
+
+`BlueParallelBand` constructs the physical band with its upper side on the actual negative-real normal longitude of the upper polygonal reference tube, and identifies it with the unchanged fibres under supported preferred normalization. Its lower side is the original marked lower-core arc; the band is continuous jointly in radius and parameter, injective, and has exactly that retained-core intersection for positive small radius. Full closed upper/red/blue tube avoidance and the common-radius actual detour assembly are under separate audit. The lower tube intentionally meets the attaching region. `RelativeDiskIsotopy` proves a jointly continuous, invertible fibrewise Alexander motion fixing the entire boundary and the prescribed angular complement; it compares two torus twists with the same boundary map under the stated hypotheses. Extending this to the actual red output in the restored sphere is under review. It does not yet identify D. The smooth braid geometry is not yet a proof of marked-move soundness. No additional human prompt.

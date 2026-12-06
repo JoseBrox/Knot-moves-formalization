@@ -8,13 +8,15 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **17** | In progress |
-| Entire paper (cumulative, including Figure 2) | **17** | In progress; Figure 2 first |
+| First image — Figure 2 | **18** | In progress |
+| Entire paper (cumulative, including Figure 2) | **18** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 17):** 92 additional audited declarations accepted on main, including actual blue disk/product-tube geometry disjoint from all three retained components, exact nested gluing, relative embedded-tube cancellation, and standard smooth ±1 fillings. Four source-band/reference-tube/zero-filling candidates remain under audit. The actual framed slide, complete red output comparison and uniform geometric soundness are not closed. Figure 2 is not complete. See the [status ledger](results/STATUS.md#prompt-17--checkpoint-and-precise-resumption-order).
+**Latest checkpoint (prompt 18):** 22 additional audited declarations: actual source band with exact intersections and opposite orientations, and cancellation of an actual embedded core/meridian pair. The preferred-framed slide and full panel comparisons remain open. Figure 2 is not complete.
+
+**Previous checkpoint (prompt 17):** 92 additional audited declarations accepted on main, including actual blue disk/product-tube geometry disjoint from all three retained components, exact nested gluing, relative embedded-tube cancellation, and standard smooth ±1 fillings. Four source-band/reference-tube/zero-filling candidates remain under audit. The actual framed slide, complete red output comparison and uniform geometric soundness are not closed. Figure 2 is not complete. See the [status ledger](results/STATUS.md#prompt-17--checkpoint-and-precise-resumption-order).
 
 **Previous checkpoint (prompt 16):** 180 additional audited declarations accepted, including the actual intrinsic red blow-down for the realized m=0 panel-C source, a genuine smooth standard sphere endpoint for every integral meridional rotation, and general disjoint-tube restoration and staged surgery. Figure 2 is not complete.
 
@@ -524,3 +526,7 @@ The next dependency is to construct the actual source band slide in A relative t
 4. For P8, construct actual all-integer geometric families with fixed box collars and transport intrinsic framings, then independently construct compatible smooth surgery charts and prove that the local equivalences are diffeomorphisms; the standard smooth endpoints alone are insufficient. Complete P9 (independent transcription review and final reproducible axiom audit) before declaring Figure 2 complete or beginning the rest of the paper.
 
 The challenge remains at **17 human prompts**. Figure 2 is **not complete**. No source transcription changed, no completion criterion was relaxed, and no theorem of the whole paper is claimed.
+
+### Prompt 18 — recovered actual band and embedded meridian cancellation audits
+
+Both prompt-17 review revisions now pass: [BlueSourceBand 47609671065](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47609671065) (14 named declarations, commit `e265d1025fa5c6e49dee8856f71ba8bd6fb6d524`) and [EmbeddedMeridianCancellation 47609778105](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47609778105) (8, commit `7650581a4ff1fab4384342e6f97e098057984d80`). All 22 declarations use only the permitted axioms. The exact audited blobs are integrated. The first module constructs a genuine embedded rectangular band with opposite source edge orientations, exact intersections with the full source, and a displaced upper edge. The second proves relative cancellation for the ordinary simultaneous filling of embedded meridian-pair tubes. Neither identifies the displaced edge with the global preferred-framed push-off or proves the framed slide producing B. The remaining two reviews failed on an elaboration timeout/section syntax and missing explicit types/proofs; they require corrected audits. Both challenge counters advance to 18. No phase-two claim.

@@ -30,6 +30,26 @@ theorem finite_radius {I : Type*} [Fintype I] (f : I → ℝ)
   obtain ⟨e,he,h⟩ := H Finset.univ
   exact ⟨e,he,fun i => h i (Finset.mem_univ _)⟩
 
+/-- Compact pair separation for arbitrary continuous families. Keeping the
+functions abstract prevents unfolding the dependent polygon charts during
+topological elaboration. -/
+theorem compact_pair_bound {K Y : Type*} [TopologicalSpace K] [CompactSpace K]
+    [TopologicalSpace Y] [T2Space Y] (F G : ℝ × K → Y)
+    (hF : Continuous F) (hG : Continuous G)
+    (h0 : ∀ t u : K, F (0,t)≠G (0,u)) :
+    ∃ ε : ℝ, 0<ε ∧ ∀ ρ : ℝ, 0<ρ → ρ≤ε → ∀ t u : K, F (ρ,t)≠G (ρ,u) := by
+  let B : Set (ℝ × (K × K)) :=
+    {x | F (x.1,x.2.1)=G (x.1,x.2.2)}
+  have hB : IsClosed B := isClosed_eq
+    (hF.comp (continuous_fst.prodMk continuous_snd.fst))
+    (hG.comp (continuous_fst.prodMk continuous_snd.snd))
+  have hz (x : K × K) : (0,x)∉B := h0 x.1 x.2
+  obtain ⟨e,he,h⟩ := small_parameter B hB hz
+  refine ⟨e/2,by positivity,?_⟩
+  intro ρ hp hr t u huv
+  have hρ : |ρ|<e := by rw [abs_of_pos hp]; linarith
+  exact h ρ hρ (t,u) huv
+
 variable {L : Link} {I : Type*} [Fintype I]
 variable (idx : I → Component L) (hi : Function.Injective idx)
 variable (good : Good L)
@@ -80,23 +100,16 @@ theorem pair_bound (i j : I) :
   classical
   by_cases heq : i=j
   · exact ⟨1,by norm_num,fun _ _ _ _ _ _ => heq⟩
-  let B : Set (ℝ × (Torus × Torus)) :=
-    {x | eval idx hc i x.1 x.2.1=eval idx hc j x.1 x.2.2}
-  have hB : IsClosed B := isClosed_eq
-    ((eval_joint idx hc i).comp (continuous_fst.prodMk continuous_snd.fst))
-    ((eval_joint idx hc j).comp (continuous_fst.prodMk continuous_snd.snd))
-  have h0 (x : Torus × Torus) : (0,x)∉B := by
+  let F : ℝ × Torus → R3 := fun x => eval idx hc i x.1 x.2
+  let G : ℝ × Torus → R3 := fun x => eval idx hc j x.1 x.2
+  have hz (t u : Torus) : F (0,t)≠G (0,u) := by
     intro h
-    change eval idx hc i 0 x.1=eval idx hc j 0 x.2 at h
-    rw [eval_zero,eval_zero] at h
-    exact heq (core_distinct idx hi good i j _ _ h)
-  obtain ⟨e,he,h⟩ := small_parameter B hB h0
-  refine ⟨e/2,by positivity,?_⟩
-  intro ρ hp hr t u huv
-  have hρ : |ρ|<e := by rw [abs_of_pos hp]; linarith
-  exact (h ρ hρ (t,u) huv).elim
+    change eval idx hc i 0 t=eval idx hc j 0 u at h
+    rw [eval_zero idx hc i t,eval_zero idx hc j u] at h
+    exact heq (core_distinct idx hi good i j t.2 u.2 h)
+  obtain ⟨ε,hε,h⟩ := compact_pair_bound F G (eval_joint idx hc i) (eval_joint idx hc j) hz
+  exact ⟨ε,hε,fun ρ hp hr t u huv => (h ρ hp hr t u huv).elim⟩
 
-include hi good in
 include hi good in
 theorem system_radius :
     ∃ ε : ℝ, 0<ε ∧ ∀ ρ : ℝ, 0<ρ → ρ≤ε →
@@ -133,10 +146,10 @@ theorem open_bound (O : Set R3) (ho : IsOpen O)
   by_contra ht
   exact h ρ hρ t ht
 
+include hi good in
 /-- All the selected reference tubes can simultaneously be fitted inside an
 open region containing their cores. In particular every other component
 of the link may be excluded by choosing the region appropriately. -/
-include hi good in
 theorem reference_system (O : Set R3) (ho : IsOpen O)
     (hcore : ∀ i w, core idx i w ∈ O) :
     ∃ (ρ : ℝ) (Q : FramedTubes R3 I), 0<ρ ∧

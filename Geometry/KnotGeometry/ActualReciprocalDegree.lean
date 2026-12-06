@@ -27,7 +27,7 @@ theorem actual_checker_framing (N : Match) :
     ∃ (D : Data N.R) (l : ℤ),
       Nonempty (BoundaryCharacter (normalizedCharacter D ∘ normalizedBoundary D l) 1 0) ∧
       ∃ G : RelativeComplement (replacement N) N.M.correction (replacement_seam N)
-        (U D) (red_avoids D),
+        (U D) (red_avoids D) → Circle,
         Continuous G ∧ Nonempty (BoundaryCharacter
           (G ∘ relativeBoundary (replacement N) N.M.correction (replacement_seam N)
             (U D) (red_avoids D) (normalizedBoundary D l)) 1 (-1)) := by

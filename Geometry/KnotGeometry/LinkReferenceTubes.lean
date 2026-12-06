@@ -11,6 +11,8 @@ namespace KnotGeometry.LinkReferenceTubes
 open Set PolygonCycle PolygonRealization FramedTubes FramingCoordinates
 open MiterTube
 open scoped Topology
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 10000
 
 theorem finite_radius {I : Type*} [Fintype I] (f : I → ℝ)
     (hp : ∀ i, 0<f i) : ∃ ε : ℝ, 0<ε ∧ ∀ i, ε≤f i := by

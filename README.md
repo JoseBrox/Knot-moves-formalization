@@ -14,7 +14,7 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 24, initial recovery):** Local pinned Lean/Mathlib is operational. The previous aggregate geometry run compiled all modules but failed an ambiguous short-name axiom audit; the exact name is now checked. Source-specific slide and cancellation, red output comparison and uniform smooth soundness remain under development. See [active handoff](docs/HANDOFF.md).
+**Latest checkpoint (prompt 24):** 56 additional locally kernel-audited declarations on actual radialized band admissibility, strict exterior pullback and framed radial restriction, exact red checker coordinates, and compactly supported smooth R1/R2/R3 local models. Actual two-stage assembly, B/D identification and uniform smooth soundness remain open. See [active handoff](docs/HANDOFF.md).
 
 **Previous checkpoint (prompt 23):** 65 audited declarations on affine seam, compactly supported detour, protected rays, general two-stage framed tube transport and the actual radial collar and embedded band. Source-specific two-stage transport, the red checker open chart and compactly supported smooth local R1/R2/R3 models have candidate implementations under review. Actual cancellation identification with B, red comparison with D and uniform marked-move/global smooth soundness remain open. See [active handoff](docs/HANDOFF.md).
 

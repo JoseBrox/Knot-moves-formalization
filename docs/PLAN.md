@@ -750,3 +750,17 @@ The first admissibility run [47710214418](https://github.com/JoseBrox/Knot-moves
 ### Prompt 24 — initial audit recovery and local interactive development
 
 The prior aggregate run [47711660139](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47711660139) compiled all geometry modules, but the final audit script failed because the unqualified suffix `affineChart` matched both `RedRoundCoordinates.affineChart` and `BlueSeamAffine.affineChart`. The older suffix is now qualified; all exact allowed-axiom checks remain mandatory. The toolchain restoration is infrastructure only; this substantive request increments the counter to 24. A consolidated review at `2a89ae9a0a1e34bb4a9400da8132c8efa6e23d14` ([47717034350](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47717034350)) corrects the latest known errors in admissibility, red chart and smooth model, and exports exact candidate sources plus the compiled accepted prerequisites for local interactive work. None of the candidate conclusions is accepted by this recovery checkpoint.
+
+### Prompt 24 — local kernel-verified exterior recovery, framed radial restriction and smooth models
+
+The restored Lean 4.19.0 / Mathlib pinned environment now supports local interactive proofs. A direct rebuild of `Figure2Realizations` exceeded the container's 4 GiB cgroup memory limit even with one Lean thread. The exact accepted prerequisite build from [47717034350](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47717034350) was exported as `p24-geometry-oleans` (artifact 16016432722, archive SHA-256 verified); its mathematical dependencies are unchanged from main. All five modules below subsequently passed local `lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/NAME.olean KnotGeometry/NAME.lean`, including all indicated named axiom checks (only propext, Classical.choice, Quot.sound). The blobs were matched to the local checked files by Git SHA-1. CI aggregate audit remains required for publication/final acceptance.
+
+| Module | Named | Exact checked source blob | Scope |
+|---|---:|---|---|
+| ExteriorTubePullback | 7 | `6022c91e4150b69c2c6429e69184df83c85ed210` | Strict exterior open homeomorphism, pull back all parametrized tubes, core compactness radius |
+| FramedTubeRestriction | 6 | `ddb214c18b68306218eb1d67959c7d8d39fcd875` | Exact radial restriction invariance with other actual framed tubes retained |
+| BlueRadialAdmissible | 13 | `f4d96680911495caed268ae4e1999a5515995a86` | Actual common radius, full upper/doubled upper and blue/red avoidance, embedded detour |
+| SupportedReidemeister | 19 | `d0de91236a9b97b145302df54ba2a77c37cfc33e` | Compactly supported smooth local R1/R2/R3 diffeomorphisms with fixed lower strands and joint continuity |
+| RedCheckerOpenChart | 11 | `a6f91a6fa227b5abec16f84a1618dbecc3c5be47` | Actual open sphere chart, complete central checker fibres and exact PL parameterization |
+
+Total 56 named local kernel-audited declarations. These do not identify the actual B or D outputs or establish the global uniform smooth theorem. The source-specific exterior and two-stage motion still need local verification. The failed aggregate audit's old ambiguous name was qualified, not removed; new collisions qualified: r1_fixed → KnotGeometry.ReidemeisterModels.r1_fixed. The current task count is 24; toolchain infrastructure did not increment the ledger.

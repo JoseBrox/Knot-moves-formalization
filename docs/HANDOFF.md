@@ -37,15 +37,22 @@ Prompt 22 accepted total: 44 named declarations.
 
 Prompt 23 accepted total: **65 named declarations**. Exact module audits passed with permitted axioms; source blobs and shared dependencies were matched to main. Aggregate geometry audit [47711660139](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47711660139) for `ef835c46c39e9588618ac00a9496ce4de455fe1e` compiled all modules but failed the final audit-script assertion `('affineChart', 2)` because the older short name also matched the new `BlueSeamAffine.affineChart`. The old name is now qualified as `RedRoundCoordinates.affineChart`; no axiom policy changed. The certificate, relative-isotopy and uniform closed-family audits passed.
 
+## Prompt 24 locally verified modules
+
+- ExteriorTubePullback: 7 named, exact local checked Git blob `6022c91e4150b69c2c6429e69184df83c85ed210`; permitted axioms only.
+- FramedTubeRestriction: 6 named, exact local checked Git blob `ddb214c18b68306218eb1d67959c7d8d39fcd875`; permitted axioms only.
+- BlueRadialAdmissible: 13 named, exact local checked Git blob `f4d96680911495caed268ae4e1999a5515995a86`; permitted axioms only.
+- SupportedReidemeister: 19 named, exact local checked Git blob `d0de91236a9b97b145302df54ba2a77c37cfc33e`; permitted axioms only.
+- RedCheckerOpenChart: 11 named, exact local checked Git blob `a6f91a6fa227b5abec16f84a1618dbecc3c5be47`; permitted axioms only.
+
+56 named declarations integrated after local checks; aggregate CI final audit pending. The initial corrected review source snapshot is `2a89ae9a0a1e34bb4a9400da8132c8efa6e23d14`, run [47717034350](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47717034350), verified prerequisite archive artifact 16016432722. Its final candidate check failed only after exporting the accepted prerequisites. The local proof files use the exact restored main mathematical sources. The failed local full dependency build was an OOM at Figure2Realizations; reuse this artifact instead of rebuilding that certificate under the 4 GiB cgroup limit.
+
 ## Outstanding review branches
 
 | Module | Review branch | Exact revision | Audit (checkpoint observation) | Scope |
 |---|---|---|---|---|
-| BlueRadialAdmissible | `review/p22-blue-radial-admissible` | `48a68c91c3c16f58493610873c7739bd37958b1d` | [47712192308](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47712192308) (pending at checkpoint) | 13 named; corrected actual common positive radius and upper/doubled-upper tube avoidance |
 | BlueRadialExteriorChart | `review/p22-radial-exterior-chart` | `b44d43cf4116abb5ae6e875c6ddb2b48f0b99854` | [47712296184](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47712296184) (pending at checkpoint) | 8 named; exterior open embedding, lower line and exact annular overlap; refreshed admissibility dependency |
 | BlueTwoStageMotion | `review/p23-blue-two-stage-motion` | `398c6a0cae67241375b3d90eed4a7ac20f210fdf` | [47712305704](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47712305704) (pending at checkpoint) | 19 named; actual common-side matching, entire blue/red tubes fixed, lower remainder and legs fixed, transported core and tube-system filling; refreshed admissibility dependency |
-| RedCheckerOpenChart | `review/p23-red-checker-open-chart` | `f3b2a292c3d7dc3273727a771a91ce36a35938de` | [47712403028](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47712403028) (pending at checkpoint) | 11 named; actual real angular-lift chart of central checker paths, complete fibres including attaching levels; does not identify independent D |
-| SupportedReidemeister | `review/p23-supported-reidemeister` | `8f4f936c2470b0874a6b84d60971199e6bec4648` | [47712263022](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47712263022) (pending at checkpoint) | 19 named; smooth compactly supported local R1/R2/R3 models, fixed lower strands and joint continuity; does not discharge actual marked regions |
 
 These are exact review snapshots, not accepted declarations. Check actual run results and dependency SHA compatibility before promoting. Do not retry superseded snapshots as if current. In particular the admissibility failure [47710214418](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47710214418) involved elaboration timeout at the continuous old band and a missing qualified `Admissible.D` projection; downstream errors were largely cascading. The revised branch uses the verified zero-band identity and explicit projection. The first smooth-model run [47711147887](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47711147887) failed on division nonzero side conditions in `fun_prop`, definitional unfolding of smooth charts, composition elaboration, and a square-bound rewrite. Corrections are submitted, not yet checked. The old exterior/composition snapshots depend on the failing admissibility snapshot. The refreshed exterior and composition runs must be inspected after the admissibility run; if needed copy the exact corrected dependencies to their review trees.
 

@@ -141,3 +141,8 @@ import KnotGeometry.DetourProtectedRays
 import KnotGeometry.TwoStageDetour
 import KnotGeometry.BlueRadialCollarChart
 import KnotGeometry.BlueRadialBand
+import KnotGeometry.ExteriorTubePullback
+import KnotGeometry.FramedTubeRestriction
+import KnotGeometry.BlueRadialAdmissible
+import KnotGeometry.SupportedReidemeister
+import KnotGeometry.RedCheckerOpenChart

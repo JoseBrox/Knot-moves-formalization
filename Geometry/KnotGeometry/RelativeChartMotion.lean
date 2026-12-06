@@ -108,6 +108,7 @@ theorem extended_continuous : Continuous (extended C H) := by
   · rw [continuousOn_iff_continuous_restrict]
     have he : (image C).restrict (extended C H)=localMap C H := by
       funext x
+      change extended C H x.val=localMap C H x
       unfold extended
       rw [dif_pos x.property]
     rw [he]
@@ -172,7 +173,9 @@ theorem ambient_joint :
       funext p
       change extended C (M p.val.1) p.val.2=_
       unfold extended
-      rw [dif_pos p.property]
+      have hp : p.val.2∈image C := p.property
+      rw [dif_pos hp]
+      rfl
     rw [he]
     exact C.continuous_map.comp (hc.comp hj)
   · apply continuous_snd.continuousOn.congr

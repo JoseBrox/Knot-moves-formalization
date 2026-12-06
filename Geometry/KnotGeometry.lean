@@ -86,3 +86,6 @@ import KnotGeometry.CorrectedMeridionalSphere
 import KnotGeometry.ActualRedReplacement
 import KnotGeometry.ActualRedBlowdown
 import KnotGeometry.MeridionalInverseCoordinates
+import KnotGeometry.MeridionalSphereForward
+import KnotGeometry.CutRestore
+import KnotGeometry.DisjointPairFilling

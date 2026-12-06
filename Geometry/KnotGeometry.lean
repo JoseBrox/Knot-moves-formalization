@@ -120,3 +120,4 @@ import KnotGeometry.BlueBandAvoidance
 import KnotGeometry.DetourRectangle
 import KnotGeometry.RedRelativeIsotopy
 import KnotGeometry.ClosedSeam
+import KnotGeometry.RelativeChartMotion

@@ -35,7 +35,7 @@ theorem graph_zero (p : R2) : gridC.diffR (graphPoint p)=0 := by
   ring
 
 theorem round_outer (p : Perimeter) :
-    redChart (graphPoint (outerPoint p))=((phase p).val,0) := by
+    redChart (graphPoint (outerPoint p))=((SquarePhaseDegree.phase p).val,0) := by
   change rounded (StraightenedRegions.chartC (graphPoint (outerPoint p)))=_
   rw [chartC_zero _ (graph_zero _)]
   have he : affineChart ((outerPoint p).1,(outerPoint p).2,0)=(xy p.val,0) := by
@@ -63,28 +63,28 @@ theorem round_stereo (w : Circle) : (sphereEmbed (w.val,0)).val=(w.val,0) := by
   · apply Complex.ext <;> norm_num
 
 theorem outerSphere (p : Perimeter) :
-    sourceSphere (graphPoint (outerPoint p))=(redCore (phase p)).val := by
+    sourceSphere (graphPoint (outerPoint p))=(redCore (SquarePhaseDegree.phase p)).val := by
   apply Subtype.ext
   unfold sourceSphere
-  rw [round_outer,round_stereo]
-  rfl
+  rw [round_outer]
+  exact round_stereo (SquarePhaseDegree.phase p)
 
 theorem outer_off (p : Perimeter) : graphPoint (outerPoint p)∉range (polygonMap P) := by
   rintro ⟨q,hq⟩
   have he := congrArg sourceSphere hq
   rw [outerSphere] at he
-  exact (redCore (phase p)).property ⟨q,he⟩
+  exact (redCore (SquarePhaseDegree.phase p)).property ⟨q,he⟩
 
 theorem outer_character (p : Perimeter) :
-    redCharacter (phase p)=QuaternionCharacter.polygonCharacter P
+    redCharacter (SquarePhaseDegree.phase p)=QuaternionCharacter.polygonCharacter P
       ⟨graphPoint (outerPoint p),outer_off p⟩ := by
   let x : QuaternionCharacter.Complement P := ⟨graphPoint (outerPoint p),outer_off p⟩
-  have he : CompactBlackCharacter.sourceComp x=redCore (phase p) :=
+  have he : CompactBlackCharacter.sourceComp x=redCore (SquarePhaseDegree.phase p) :=
     Subtype.ext (outerSphere p)
-  change CompactBlackCharacter.extended (redCore (phase p))=_
+  change CompactBlackCharacter.extended (redCore (SquarePhaseDegree.phase p))=_
   rw [← he,CompactBlackCharacter.extended_source]
 
-def perimeterCharacter : Perimeter → Circle := redCharacter ∘ phase
+def perimeterCharacter : Perimeter → Circle := redCharacter ∘ SquarePhaseDegree.phase
 theorem perimeterCharacter_continuous : Continuous perimeterCharacter :=
   redCharacter_continuous.comp phase_continuous
 
@@ -242,8 +242,8 @@ theorem reciprocal_from_outer (h : outerChange redGrid 3 1=2*Real.pi) :
     have hh := c.formula (1,w)
     simpa [a] using hh
   have hf : changeAngle perimeterCharacter perimeterCharacter_continuous=
-      changeAngle (fun p => (phase p)^l) (phase_continuous.zpow l) :=
-    correction_invariant _ _ _ _ (a ∘ phase) (ha.comp phase_continuous) (fun p => he (phase p))
+      changeAngle (fun p => (SquarePhaseDegree.phase p)^l) (phase_continuous.zpow l) :=
+    correction_invariant _ _ _ _ (a ∘ SquarePhaseDegree.phase) (ha.comp phase_continuous) (fun p => he (SquarePhaseDegree.phase p))
   rw [changeAngle_pow,square_degree,← outer_comparison,h] at hf
   have hl : l=1 := by
     have hp := Real.pi_pos

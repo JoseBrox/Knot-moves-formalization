@@ -6,7 +6,7 @@ Read this alongside [WORKFLOW.md](../WORKFLOW.md), the first 45 lines of [PLAN.m
 
 ## Accepted since prompt 20
 
-Last completed prior aggregate main geometric run: [47665892041](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47665892041). Prompt 21 integrated 61 named declarations with exact review evidence, permitted axioms only. Aggregate checks of the new main are separate.
+Last completed prior aggregate main geometric run: [47665892041](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47665892041). Prompt 21 integrated 61 named declarations with exact review evidence, permitted axioms only. Aggregate checks of the new main are separate; [47694040726](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694040726) was in progress at checkpoint.
 
 | Module | Named | Exact verified revision | Audit |
 |---|---:|---|---|
@@ -18,9 +18,11 @@ Last completed prior aggregate main geometric run: [47665892041](https://github.
 
 ## Outstanding review branches
 
-- `review/p21-blue-band-chart` at `dd4676e0c40e811a4ed33079ee65ef8c36faec58`: actual three-dimensional exterior band chart (positive band parameter), exact lower source line and open embedding in upper filling. Initial run [47692558326](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47692558326) failed on product extensionality, continuous-map types and ambiguous source namespace; corrected candidate, recheck exact revision.
-- `review/p21-blue-filled-collar` at `995444cde77c10b2177a34c8b6a4e5a8e668a875`: specialize the actual enlarged filled collar; entire original meridian disk in its open interior, full closed retained-tube avoidance, annular coordinate and radial formula. [47692965329](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47692965329), pending when recorded.
+- `review/p21-blue-band-chart` at `dd4676e0c40e811a4ed33079ee65ef8c36faec58`: actual three-dimensional exterior band chart (positive band parameter), exact lower source line and open embedding in upper filling. Initial run [47692558326](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47692558326) failed on product extensionality, continuous-map types and ambiguous source namespace; corrected candidate, recheck [47693718315](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47693718315).
+- `review/p21-blue-filled-collar` at `174d71d6d1748c1eb5223f9da12efdc4e3a6e956`: specialize the actual enlarged filled collar; entire original meridian disk in its open interior, full closed retained-tube avoidance, annular coordinate and radial formula. initial [47692965329](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47692965329) had one remaining product equality; corrected [47694257418](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694257418), pending when recorded.
 - `review/p21-blue-staged-transport` at `401f956d2fb4edf77d9e959ed966f9bd9f130722`: relabel the actual preferred A tube system, actual first-upper filling and retained tube equality, surgery transport under ambient homeomorphism. [47693661044](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47693661044), pending when recorded.
+
+- `review/p21-blue-seam-affine` at `af45d8ace5e5350f159ad34a2b104faa6ad10c3b`: explicit globally invertible affine cross-section interpolation, exact physical upper normal-sector and lower attaching coordinates. [47694436222](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694436222), pending. The new radialized band must be proved admissible; see the latest status entry and exact symbolic check.
 
 ## Next dependency order
 

@@ -70,6 +70,7 @@ theorem commonSwap_value (x : CommonExterior L M) :
   rw [cutEq_val]
   rfl
 
+include hP in
 theorem old_avoids (i : Unit) (x : Torus) : L.tube i x∉P.removed := by
   cases i
   exact left_off L P (core_disjoint_parallel r hr hr' P hP) x

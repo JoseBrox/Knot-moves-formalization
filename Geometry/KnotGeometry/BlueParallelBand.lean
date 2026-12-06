@@ -118,16 +118,9 @@ theorem graph_value (t ρ : ℝ) (ht : 0≤t ∧ t≤1) (hr : 0≤ρ ∧ ρ≤1)
   have h₃ : Ramp.evalR (.interval 200 210) (200-ρ)=0 := by
     change max 0 (min 1 ((200-ρ-200)/(210-200)))=0
     rw [max_eq_left (le_trans (min_le_right _ _) (by linarith [hr.1]))]
-  change ((1/12:ℝ) * Ramp.evalR (.interval 80 90) (200-ρ) +
-    ((1/12:ℝ) * Ramp.evalR (.interval 90 100) (200-ρ) +
-    ((5/6:ℝ) * Ramp.evalR (.interval 100 200) (200-ρ) +
-    ((-1:ℝ) * Ramp.evalR (.interval 200 210) (200-ρ) +
-    ((11/12:ℝ) * Ramp.evalR (.interval 20 40) (20+20*t)*Ramp.evalR (.interval 80 90) (200-ρ) +
-    ((-25/12:ℝ) * Ramp.evalR (.interval 20 40) (20+20*t)*Ramp.evalR (.interval 90 100) (200-ρ) +
-    ((-5/6:ℝ) * Ramp.evalR (.interval 20 40) (20+20*t)*Ramp.evalR (.interval 100 200) (200-ρ) +
-    ((2:ℝ) * Ramp.evalR (.interval 20 40) (20+20*t)*Ramp.evalR (.interval 200 210) (200-ρ) + 0))))))))=_
-  rw [hx,h₀,h₁,h₂,h₃]
-  ring
+  simp only [heightR,gridA,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Term.evalR,
+    Prod.fst,Prod.snd,hx,h₀,h₁,h₂,h₃]
+  norm_num [Ramp.evalR] <;> ring
 
 theorem top_height (ρ : ℝ) (v : Time) :
     gridA.diffR (physicalTop ρ v)=BlueSourceBand.height v := by
@@ -135,8 +128,10 @@ theorem top_height (ρ : ℝ) (v : Time) :
     heightR gridA.terms (20+20*timeValue ρ v,200-rad ρ)=_
   rw [graph_value _ _ ⟨(timeValue_bounds ρ v).1.le,(timeValue_bounds ρ v).2.le⟩ (rad_bounds ρ)]
   have hd : 4-rad ρ/120≠0 := by have h := (rad_bounds ρ).2; linarith
-  unfold timeValue
-  field_simp [hd] <;> ring
+  have ht : timeValue ρ v*(4-rad ρ/120)=BlueSourceBand.height v+2-rad ρ/120 := by
+    unfold timeValue
+    exact div_mul_cancel₀ _ hd
+  linear_combination ht
 
 theorem top_inside (ρ : ℝ) (v : Time) : gridA.insideR (physicalTop ρ v) := by
   obtain ⟨a,b⟩ := timeValue_bounds ρ v
@@ -186,14 +181,25 @@ def band (ρ : ℝ) (p : BlueSourceBand.BandParameter) : R3 :=
 
 theorem band_continuous_joint : Continuous (fun x : ℝ × BlueSourceBand.BandParameter =>
     band x.1 x.2) := by
-  have ht := chartA.continuous.comp physicalTop_continuous
-  have hx : Continuous (fun x : ℝ × BlueSourceBand.BandParameter => (top x.1 x.2.2).1) :=
-    continuous_fst.comp (ht.comp (continuous_fst.prodMk continuous_snd.snd))
-  have hr : Continuous rad := by unfold rad; fun_prop
-  have hv : Continuous BlueSourceBand.height := by unfold BlueSourceBand.height; fun_prop
+  let B := ℝ × BlueSourceBand.BandParameter
+  have ht : Continuous (fun x : ℝ × Time => top x.1 x.2) :=
+    chartA.continuous.comp physicalTop_continuous
+  have hq : Continuous (fun x : B => (x.1,x.2.2)) :=
+    continuous_fst.prodMk continuous_snd.snd
+  have hx : Continuous (fun x : B => (top x.1 x.2.2).1) :=
+    (ht.comp hq).fst
+  have hu : Continuous (fun x : B => x.2.1.val) :=
+    continuous_subtype_val.comp continuous_snd.fst
+  have hr : Continuous (fun x : B => rad x.1) :=
+    (show Continuous rad by unfold rad; fun_prop).comp continuous_fst
+  have hv : Continuous (fun x : B => BlueSourceBand.height x.2.2) :=
+    (show Continuous BlueSourceBand.height by unfold BlueSourceBand.height; fun_prop).comp continuous_snd.snd
   apply chartA.symm.continuous.comp
+  change Continuous (fun x : B => flatBand x.1 x.2)
   unfold flatBand mix
-  fun_prop
+  exact (((continuous_const.sub hu).mul hx).add (hu.mul continuous_const)).prodMk
+    ((((continuous_const.sub hu).mul (continuous_const.sub hr)).add
+      (hu.mul continuous_const)).prodMk hv)
 
 theorem band_injective (ρ : ℝ) : Function.Injective (band ρ) := by
   intro p q h
@@ -226,7 +232,8 @@ theorem upper_side (ρ : ℝ) (v : Time) : band ρ (zeroTime,v)=physicalTop ρ v
 
 theorem lower_side (ρ : ℝ) (v : Time) :
     band ρ (oneTime,v)=BlueSourceBand.band 0 (oneTime,v) := by
-  apply chartA.symm.injective
+  unfold band BlueSourceBand.band
+  congr 1
   simp [flatBand,mix,oneTime,BlueSourceBand.flatBand] <;> ring
 
 theorem upper_tube (ρ : ℝ) (hρ : 0≤ρ ∧ ρ≤1) (v : Time) :
@@ -253,8 +260,8 @@ theorem band_zero (p : BlueSourceBand.BandParameter) :
     change chartA (chartA.symm (BlueSourceBand.flatBand 0 (zeroTime,p.2)))=_
     rw [Homeomorph.apply_symm_apply]
     simp [BlueSourceBand.flatBand,zeroTime]
-  apply chartA.symm.injective
-  change flatBand 0 p=BlueSourceBand.flatBand 0 p
+  unfold band BlueSourceBand.band
+  congr 1
   simp [flatBand,he,rad_eq 0 (by norm_num),mix,BlueSourceBand.flatBand]
   <;> ring
 
@@ -322,7 +329,8 @@ def longitudeArc (t : Time) : ℝ := 4*(1-timeCoord edge t/period P.n)
 
 theorem longitudeArc_bounds (t : Time) :
     longitudeArc t∈Ico (0:ℝ) 4 ∧ longitudeArc t≤1 := by
-  have hp : period P.n=46 := by unfold period; norm_num [show P.n+1=46 by decide +kernel]
+  have hn : P.n+1=46 := by decide +kernel
+  have hp : period P.n=46 := by unfold period; exact_mod_cast hn
   unfold longitudeArc timeCoord
   rw [hp]
   change (0≤4*(1-(44+t.val)/46) ∧ 4*(1-(44+t.val)/46)<4) ∧

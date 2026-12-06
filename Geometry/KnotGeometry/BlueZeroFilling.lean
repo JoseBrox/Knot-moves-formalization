@@ -80,7 +80,7 @@ theorem hemisphere_injective (s : ℝ) (hs : s^2=1) :
     Function.Injective (hemisphere s hs) := by
   intro p q h
   exact Prod.ext (Subtype.ext (congrArg (fun x : Sphere2 × Circle => x.1.val.1) h))
-    (congrArg Prod.snd h)
+    (congrArg (fun x : Sphere2 × Circle => x.2) h)
 
 def upper := hemisphere 1 (by norm_num)
 def lower := hemisphere (-1) (by norm_num)
@@ -101,7 +101,7 @@ def doubleMap : ZeroDouble → Sphere2 × Circle :=
 
 theorem doubleMap_continuous : Continuous doubleMap :=
   continuous_quot_lift _ (continuous_sum_dom.mpr
-    ⟨hemisphere_continuous _ _,hemisphere_continuous _ _⟩)
+    ⟨hemisphere_continuous 1 (by norm_num),hemisphere_continuous (-1) (by norm_num)⟩)
 
 theorem opposite_seam (p q : Torus) (h : upper p=lower q) :
     (Quot.mk _ (.inl p) : ZeroDouble)=Quot.mk _ (.inr q) := by

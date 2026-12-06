@@ -8,13 +8,15 @@ The picture is a calculation with framed links and Kirby calculus, not just ordi
 
 | Target | Human prompts so far | Completion |
 | --- | ---: | --- |
-| First image — Figure 2 | **18** | In progress |
-| Entire paper (cumulative, including Figure 2) | **18** | In progress; Figure 2 first |
+| First image — Figure 2 | **19** | In progress |
+| Entire paper (cumulative, including Figure 2) | **19** | In progress; Figure 2 first |
 | Additional prompts after completing Figure 2 | 0 | Paper phase not started |
 
 Counts refer to all human task prompts in this project, not internal tool calls, AI messages, commits, or CI runs. A prompt asking for both milestones counts once in the cumulative total. See the [prompt ledger](results/PROMPTS.md) for the public counting convention and history.
 
-**Latest checkpoint (prompt 18):** 88 additional audited declarations: actual source band and embedded meridian cancellation, simultaneous reference tubes for all six realized links, actual zero surgery to the product sphere, compactified characters for arbitrary polygons, and the full physical representative of the red replacement with its exterior fixed. Preferred-framed band slide, comparison to the independently realized B/D panels and uniform smooth soundness remain open. Figure 2 is not complete.
+**Latest checkpoint (prompt 19):** 27 further audited declarations: supported integer framing correction and actual simultaneous A source tubes, with the entire closed blue tube avoided. Figure 2 is not complete.
+
+**Previous checkpoint (prompt 18):** 88 additional audited declarations: actual source band and embedded meridian cancellation, simultaneous reference tubes for all six realized links, actual zero surgery to the product sphere, compactified characters for arbitrary polygons, and the full physical representative of the red replacement with its exterior fixed. Preferred-framed band slide, comparison to the independently realized B/D panels and uniform smooth soundness remain open. Figure 2 is not complete.
 
 **Previous checkpoint (prompt 17):** 92 additional audited declarations accepted on main, including actual blue disk/product-tube geometry disjoint from all three retained components, exact nested gluing, relative embedded-tube cancellation, and standard smooth ±1 fillings. Four source-band/reference-tube/zero-filling candidates remain under audit. The actual framed slide, complete red output comparison and uniform geometric soundness are not closed. Figure 2 is not complete. See the [status ledger](results/STATUS.md#prompt-17--checkpoint-and-precise-resumption-order).
 
@@ -546,3 +548,14 @@ The following exact review revisions have passed and are integrated. All 51 name
 ### Prompt 18 — actual physical red replacement (verified)
 
 [PhysicalRedReplacement](https://github.com/JoseBrox/Knot-moves-formalization/blob/0ec127ff3e95b74790bff9793e5ca6321939b61f/Geometry/KnotGeometry/PhysicalRedReplacement.lean) passed [audit 47611775161](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47611775161), job 145962850024, with all 15 named declarations using only the allowed axioms. The exact audited blob is integrated. It restores the original product-filling sphere coordinates, proves pointwise agreement of the retained source arcs there, confines the inserted part to the actual marked grid-C collar, and proves that the entire actual transported target core has the specified finite physical representative. In particular `physical_outside` is a relative equality in the original physical three-space, and `actual_target_image` relates the full target tube core to that representative. This closes the physical-support and finite-target identification step, not the remaining relative isotopy from the inserted arcs to the independently transcribed D polygon. No new human prompt. Prompt-18 accepted total: 88.
+
+### Prompt 19 — verified supported framing and actual A reference system
+
+Recovered the two successful outstanding prompt-18 audits and integrated their exact blobs, 27 named declarations with only the permitted axioms. The preceding full main audit [47613152252](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47613152252) passed.
+
+| Module | Declarations | Audit | Job |
+| --- | ---: | ---: | ---: |
+| [RelativePreferredFraming](https://github.com/JoseBrox/Knot-moves-formalization/blob/02a2281968b9f59c6a6084e0cd4d82a6db8c3245/Geometry/KnotGeometry/RelativePreferredFraming.lean) | 15 | [47612635771](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47612635771) | 145965541343 |
+| [BlueReferenceSystem](https://github.com/JoseBrox/Knot-moves-formalization/blob/7d24cbc1626bf1d2277fbcc6429257119bf69752/Geometry/KnotGeometry/BlueReferenceSystem.lean) | 12 | [47613015791](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47613015791) | 145966735679 |
+
+`RelativePreferredFraming` proves that an integer framing adjustment can be supported away from a specified longitude arc; it proves coefficient transport, unchanged core and deleted region, and actual filling equivalence under the compensating zero-degree rephasing. `BlueReferenceSystem` proves that all three retained actual A reference tubes (both black and red) are simultaneously disjoint from the entire closed blue product tube, and provides exact meridian test edges. The general horizontal meridian and geometric braid reviews had residual Lean proof errors; corrected revisions are being audited. The dependent intrinsic A framing assembly awaits those exact successful dependencies. The slide itself and both full panel comparisons remain open. Both human prompt counters advance to 19.

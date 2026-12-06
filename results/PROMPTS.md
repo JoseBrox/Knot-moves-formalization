@@ -24,6 +24,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 16 | Figure 2 | Continue the master plan, minimize context usage, and close remaining geometric obligations before the full-paper phase. | 16 | 16 |
 | 17 | Figure 2 | Complete actual blue-band cancellation, red output identification, marked move soundness and uniform smooth compatibility. | 17 | 17 |
 | 18 | Figure 2 | Finish actual preferred-framed blue slide, red output comparison and uniform smooth marked-move soundness. | 18 | 18 |
+| 19 | Figure 2 | Finish actual preferred-framed slide and A/B identification, relative C/D isotopy, uniform smooth marked-move soundness. | 19 | 19 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

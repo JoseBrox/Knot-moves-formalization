@@ -277,7 +277,7 @@ theorem fillMap_injective : Function.Injective (fillMap D) := by
   intro q q' h
   have he := DetourDisk.left_exact (upper D).surgeryAttach pieceInclusion
     (DetourDisk.attach_injective (upper D)) DetourDisk.piece_injective h
-  exact Subtype.ext (spherical_injective D.ρ (congrArg Subtype.val he))
+  exact Subtype.ext (spherical_injective D.ρ (congrArg (fun x : Exterior (upper D) => x.val) he))
 
 theorem no_seam (q : Domain D) (v : Piece Unit) :
     fillMap D q≠Quot.mk _ (.inr v) := by
@@ -285,7 +285,7 @@ theorem no_seam (q : Domain D) (v : Piece Unit) :
   obtain ⟨b,hb,_⟩ := DetourDisk.cross_exact (upper D).surgeryAttach pieceInclusion
     (DetourDisk.attach_injective (upper D)) DetourDisk.piece_injective h
   rcases b with ⟨⟨⟩,u,w⟩
-  exact q.property.2.2 (Or.inl ⟨(asDisk w,u),congrArg Subtype.val hb⟩)
+  exact q.property.2.2 (Or.inl ⟨(asDisk w,u),congrArg (fun x : Exterior (upper D) => x.val) hb⟩)
 
 def sphericalImage (U : Set (Domain D)) : Set Sphere3 :=
   spherical D.ρ '' (Subtype.val '' U)

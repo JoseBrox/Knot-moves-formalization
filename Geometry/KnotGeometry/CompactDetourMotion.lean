@@ -300,6 +300,7 @@ theorem actual_endpoint :
     apply congrArg F
     apply Subtype.ext
     change compress e (AmbientDetour.motion oneTime (AmbientDetour.rightEdge v))=p.val
+    change AmbientDetour.motion oneTime (AmbientDetour.rightEdge v)=p.val at hv
     rw [hv,compress_rect e _ (other_rect _ p.property)]
 
 end Actual

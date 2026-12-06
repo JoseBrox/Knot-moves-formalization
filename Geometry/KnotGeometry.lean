@@ -62,3 +62,4 @@ import KnotGeometry.RectangleShrink
 import KnotGeometry.BlackMeridianBoundary
 import KnotGeometry.RedPunctureGrid
 import KnotGeometry.ActualSmoothPatches
+import KnotGeometry.PuncturedTubeCharacter

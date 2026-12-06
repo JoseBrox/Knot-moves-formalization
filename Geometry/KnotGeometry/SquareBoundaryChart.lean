@@ -12,7 +12,7 @@ open SquarePhaseDegree (XY Perimeter square_mem bound)
 open scoped Topology
 
 def corner (i : Edge 3) : XY :=
-  ![((1:ℝ),(-1:ℝ)),(1,1),(-1,1),(-1,-1)] i
+  if i.val=0 then (1,-1) else if i.val=1 then (1,1) else if i.val=2 then (-1,1) else (-1,-1)
 
 def edgeVal (i : Edge 3) (t : Time) : XY :=
   ((1-t.val)*(corner i).1+t.val*(corner (next i)).1,
@@ -24,12 +24,16 @@ theorem edge_coords (t : Time) :
     edgeVal 2 t=(-1,1-2*t.val) ∧
     edgeVal 3 t=(2*t.val-1,-1) := by
   constructor
-  · apply Prod.ext <;> norm_num [edgeVal,corner,next] <;> ring
+  · change ((1-t.val)*(1:ℝ)+t.val*(1:ℝ),(1-t.val)*(-1:ℝ)+t.val*(1:ℝ))=(1,2*t.val-1)
+    apply Prod.ext <;> ring
   constructor
-  · apply Prod.ext <;> norm_num [edgeVal,corner,next] <;> ring
+  · change ((1-t.val)*(1:ℝ)+t.val*(-1:ℝ),(1-t.val)*(1:ℝ)+t.val*(1:ℝ))=(1-2*t.val,1)
+    apply Prod.ext <;> ring
   constructor
-  · apply Prod.ext <;> norm_num [edgeVal,corner,next] <;> ring
-  · apply Prod.ext <;> norm_num [edgeVal,corner,next] <;> ring
+  · change ((1-t.val)*(-1:ℝ)+t.val*(-1:ℝ),(1-t.val)*(1:ℝ)+t.val*(-1:ℝ))=(-1,1-2*t.val)
+    apply Prod.ext <;> ring
+  · change ((1-t.val)*(-1:ℝ)+t.val*(1:ℝ),(1-t.val)*(-1:ℝ)+t.val*(-1:ℝ))=(2*t.val-1,-1)
+    apply Prod.ext <;> ring
 
 theorem linear_bound (t : Time) : |2*t.val-1|≤1 := by
   apply abs_le.mpr
@@ -44,10 +48,22 @@ theorem edge_mem (i : Edge 3) (t : Time) :
     rw [show 1-2*t.val= -(2*t.val-1) by ring,abs_neg]
     exact h
   fin_cases i
-  · rw [h0]; simp [max_eq_left h]
-  · rw [h1]; simp [max_eq_right hn]
-  · rw [h2]; simp [max_eq_left hn]
-  · rw [h3]; simp [max_eq_right h]
+  · change max |(edgeVal 0 t).1| |(edgeVal 0 t).2|=1
+    rw [h0]
+    norm_num only [abs_one,abs_neg]
+    exact max_eq_left h
+  · change max |(edgeVal 1 t).1| |(edgeVal 1 t).2|=1
+    rw [h1]
+    norm_num only [abs_one,abs_neg]
+    exact max_eq_right hn
+  · change max |(edgeVal 2 t).1| |(edgeVal 2 t).2|=1
+    rw [h2]
+    norm_num only [abs_one,abs_neg]
+    exact max_eq_left hn
+  · change max |(edgeVal 3 t).1| |(edgeVal 3 t).2|=1
+    rw [h3]
+    norm_num only [abs_one,abs_neg]
+    exact max_eq_right h
 
 def edgeMap (i : Edge 3) (t : Time) : Perimeter := ⟨edgeVal i t,edge_mem i t⟩
 
@@ -84,13 +100,131 @@ theorem edge_injective (i j : Edge 3) (t u : Time)
   have hu₀ := u.property.1
   obtain ⟨a,b,c,d⟩ := edge_coords t
   obtain ⟨a',b',c',d'⟩ := edge_coords u
-  fin_cases i <;> fin_cases j <;>
-    simp only [a,b,c,d,a',b',c',d'] at h
-  all_goals
+  fin_cases i <;> fin_cases j
+  · change edgeVal 0 t=edgeVal 0 u at h
+    rw [a,a'] at h
     have hx := congrArg Prod.fst h
     have hy := congrArg Prod.snd h
-    dsimp only at hx hy
-    first | (exact ⟨rfl,Subtype.ext (by linarith)⟩) | (exfalso; linarith)
+    change (1:ℝ)=(1:ℝ) at hx
+    change 2*t.val-1=2*u.val-1 at hy
+    exact ⟨rfl,Subtype.ext (by linarith)⟩
+  · change edgeVal 0 t=edgeVal 1 u at h
+    rw [a,b'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change (1:ℝ)=1-2*u.val at hx
+    change 2*t.val-1=(1:ℝ) at hy
+    exfalso
+    linarith
+  · change edgeVal 0 t=edgeVal 2 u at h
+    rw [a,c'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change (1:ℝ)=(-1:ℝ) at hx
+    change 2*t.val-1=1-2*u.val at hy
+    exfalso
+    linarith
+  · change edgeVal 0 t=edgeVal 3 u at h
+    rw [a,d'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change (1:ℝ)=2*u.val-1 at hx
+    change 2*t.val-1=(-1:ℝ) at hy
+    exfalso
+    linarith
+  · change edgeVal 1 t=edgeVal 0 u at h
+    rw [b,a'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change 1-2*t.val=(1:ℝ) at hx
+    change (1:ℝ)=2*u.val-1 at hy
+    exfalso
+    linarith
+  · change edgeVal 1 t=edgeVal 1 u at h
+    rw [b,b'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change 1-2*t.val=1-2*u.val at hx
+    change (1:ℝ)=(1:ℝ) at hy
+    exact ⟨rfl,Subtype.ext (by linarith)⟩
+  · change edgeVal 1 t=edgeVal 2 u at h
+    rw [b,c'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change 1-2*t.val=(-1:ℝ) at hx
+    change (1:ℝ)=1-2*u.val at hy
+    exfalso
+    linarith
+  · change edgeVal 1 t=edgeVal 3 u at h
+    rw [b,d'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change 1-2*t.val=2*u.val-1 at hx
+    change (1:ℝ)=(-1:ℝ) at hy
+    exfalso
+    linarith
+  · change edgeVal 2 t=edgeVal 0 u at h
+    rw [c,a'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change (-1:ℝ)=(1:ℝ) at hx
+    change 1-2*t.val=2*u.val-1 at hy
+    exfalso
+    linarith
+  · change edgeVal 2 t=edgeVal 1 u at h
+    rw [c,b'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change (-1:ℝ)=1-2*u.val at hx
+    change 1-2*t.val=(1:ℝ) at hy
+    exfalso
+    linarith
+  · change edgeVal 2 t=edgeVal 2 u at h
+    rw [c,c'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change (-1:ℝ)=(-1:ℝ) at hx
+    change 1-2*t.val=1-2*u.val at hy
+    exact ⟨rfl,Subtype.ext (by linarith)⟩
+  · change edgeVal 2 t=edgeVal 3 u at h
+    rw [c,d'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change (-1:ℝ)=2*u.val-1 at hx
+    change 1-2*t.val=(-1:ℝ) at hy
+    exfalso
+    linarith
+  · change edgeVal 3 t=edgeVal 0 u at h
+    rw [d,a'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change 2*t.val-1=(1:ℝ) at hx
+    change (-1:ℝ)=2*u.val-1 at hy
+    exfalso
+    linarith
+  · change edgeVal 3 t=edgeVal 1 u at h
+    rw [d,b'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change 2*t.val-1=1-2*u.val at hx
+    change (-1:ℝ)=(1:ℝ) at hy
+    exfalso
+    linarith
+  · change edgeVal 3 t=edgeVal 2 u at h
+    rw [d,c'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change 2*t.val-1=(-1:ℝ) at hx
+    change (-1:ℝ)=1-2*u.val at hy
+    exfalso
+    linarith
+  · change edgeVal 3 t=edgeVal 3 u at h
+    rw [d,d'] at h
+    have hx := congrArg Prod.fst h
+    have hy := congrArg Prod.snd h
+    change 2*t.val-1=2*u.val-1 at hx
+    change (-1:ℝ)=(-1:ℝ) at hy
+    exact ⟨rfl,Subtype.ext (by linarith)⟩
 
 theorem param_injective : Function.Injective param := by
   intro p q h
@@ -158,8 +292,8 @@ theorem perimeter_right (v : Time) : perimeterHomeo (sample 0 v)=SquarePhaseDegr
 
 def timeHomeo : Perimeter ≃ₜ AddCircle (4:ℝ) :=
   perimeterHomeo.symm.trans
-    ((Equiv.ofBijective (toAddCircle 3) ⟨toAddCircle_injective 3,toAddCircle_surjective 3⟩).
-      toHomeomorphOfContinuousClosed (continuous_toAddCircle 3) (continuous_toAddCircle 3).isClosedMap)
+    ((Equiv.ofBijective (toAddCircle 3) ⟨toAddCircle_injective 3,toAddCircle_surjective 3⟩).toHomeomorphOfContinuousClosed
+      (continuous_toAddCircle 3) (continuous_toAddCircle 3).isClosedMap)
 
 theorem right_time (v : Time) : timeHomeo (SquarePhaseDegree.right v)=(v.val:AddCircle (4:ℝ)) := by
   rw [← perimeter_right]

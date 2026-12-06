@@ -230,7 +230,7 @@ theorem physical_lower (ρ : ℝ) (hρ : 0<ρ) (v : Time) :
     chartA.symm (BlueSourceBand.flatBand 0 (oneTime,v))
   rw [forward_lower _ _ _ _ (by norm_num)]
   apply congrArg chartA.symm
-  have hf : ((30:ℝ)-0,200-(200-2200/23),(v.val-1/2)/10)=
+  have hf : ((30-0,200-(200-2200/23),(v.val-1/2)/10) : R3)=
     (30,2200/23,BlueSourceBand.height v) := by
     norm_num [BlueSourceBand.height]
   rw [hf]

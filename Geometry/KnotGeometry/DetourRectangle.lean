@@ -34,6 +34,7 @@ theorem diskMap_continuous : Continuous (diskMap C) :=
   (leftHalf_continuous.comp (continuous_fst.comp C.symm.continuous)).prodMk
     (continuous_snd.comp C.symm.continuous)
 
+include hC in
 theorem maps_seam (v : Time) : bandMap (bandEdge v)=diskMap C (diskEdge w v) := by
   unfold diskMap
   rw [← hC v,C.symm_apply_apply]
@@ -55,7 +56,7 @@ theorem bandMap_injective : Function.Injective bandMap := by
   intro p q h
   have hx := congrArg (fun z : Rectangle => z.1.val) h
   change (1+p.1.val)/2=(1+q.1.val)/2 at hx
-  exact Prod.ext (Subtype.ext (by linarith)) (congrArg Prod.snd h)
+  exact Prod.ext (Subtype.ext (by linarith)) (congrArg (fun x : Rectangle => x.2) h)
 
 theorem diskMap_injective : Function.Injective (diskMap C) := by
   intro p q h
@@ -64,6 +65,7 @@ theorem diskMap_injective : Function.Injective (diskMap C) := by
   apply C.symm.injective
   exact Prod.ext (Subtype.ext (by linarith)) (congrArg Prod.snd h)
 
+include hC in
 theorem cross_seam (p : Rectangle) (z : Disk)
     (h : bandMap p=diskMap C z) :
     p=bandEdge p.2 ∧ z=diskEdge w p.2 := by

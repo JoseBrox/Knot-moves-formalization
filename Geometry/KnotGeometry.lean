@@ -113,3 +113,4 @@ import KnotGeometry.DetourDisk
 import KnotGeometry.BluePreferredSystem
 import KnotGeometry.BlueParallelBand
 import KnotGeometry.RelativeDiskIsotopy
+import KnotGeometry.GeometricBraidBox

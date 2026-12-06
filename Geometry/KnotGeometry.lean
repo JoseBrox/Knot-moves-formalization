@@ -132,3 +132,5 @@ import KnotGeometry.StagedTubeSystem
 import KnotGeometry.FilledTubeCollar
 import KnotGeometry.AmbientDetour
 import KnotGeometry.BlueEnlargedUpper
+import KnotGeometry.BlueStagedTransport
+import KnotGeometry.BlueFilledCollar

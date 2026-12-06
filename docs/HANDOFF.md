@@ -1,8 +1,8 @@
-# Active handoff — Figure 2, prompt 21
+# Active handoff — Figure 2, prompt 22
 
 Read this alongside [WORKFLOW.md](../WORKFLOW.md), the first 45 lines of [PLAN.md](PLAN.md) and the scorecard in [README.md](../README.md). Historical detail: [STATUS.md](../results/STATUS.md), [PROMPTS.md](../results/PROMPTS.md), [Geometry README](../Geometry/README.md). Do not load those large append-only documents wholesale into a model context. Verify current main and review head SHAs before use.
 
-**Status:** Figure 2 not complete. Human task prompts: 21 (whole-paper cumulative 21). Technical interruption resumptions are not counted. No source transcription changed. Acceptance: every integer m, faithful independently reviewed source diagrams, actual geometric move soundness, framing transport, independently defined compatible smooth surgery manifolds, audited final theorem; no placeholders, extra axioms, native decision procedures or assumptions equivalent to the target.
+**Status:** Figure 2 not complete. Human task prompts: 22 (whole-paper cumulative 22). Technical interruption resumptions are not counted. No source transcription changed. Acceptance: every integer m, faithful independently reviewed source diagrams, actual geometric move soundness, framing transport, independently defined compatible smooth surgery manifolds, audited final theorem; no placeholders, extra axioms, native decision procedures or assumptions equivalent to the target.
 
 ## Accepted since prompt 20
 
@@ -16,11 +16,14 @@ Last completed aggregate main geometric run: [47691861031](https://github.com/Jo
 | AmbientDetour | 11 | `c7a8fe96e875d86cd504feeab233635b9280a039` | [47692608214](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47692608214) |
 | BlueEnlargedUpper | 8 | `a208d0d2dbf5c69a402989be4c3d271cd3fc49de` | [47691907979](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47691907979) |
 
+## Prompt 22 recovered audits
+
+- BlueStagedTransport: 11 declarations, exact `401f956d2fb4edf77d9e959ed966f9bd9f130722`, [audit 47693661044](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47693661044).
+- BlueFilledCollar: 19 declarations, exact `174d71d6d1748c1eb5223f9da12efdc4e3a6e956`, [audit 47694257418](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694257418).
+
 ## Outstanding review branches
 
-- `review/p21-blue-band-chart` at `dd4676e0c40e811a4ed33079ee65ef8c36faec58`: actual three-dimensional exterior band chart (positive band parameter), exact lower source line and open embedding in upper filling. Initial run [47692558326](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47692558326) failed on product extensionality, continuous-map types and ambiguous source namespace; corrected candidate, recheck [47693718315](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47693718315).
-- `review/p21-blue-filled-collar` at `174d71d6d1748c1eb5223f9da12efdc4e3a6e956`: specialize the actual enlarged filled collar; entire original meridian disk in its open interior, full closed retained-tube avoidance, annular coordinate and radial formula. initial [47692965329](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47692965329) had one remaining product equality; corrected [47694257418](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694257418), pending when recorded.
-- `review/p21-blue-staged-transport` at `401f956d2fb4edf77d9e959ed966f9bd9f130722`: relabel the actual preferred A tube system, actual first-upper filling and retained tube equality, surgery transport under ambient homeomorphism. [47693661044](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47693661044), pending when recorded.
+- `review/p21-blue-band-chart` at `426b27a2fa4cd699b6e9cc3fde11de8ed9295b86`: actual three-dimensional exterior band chart (positive band parameter), exact lower source line and open embedding in upper filling. Initial run [47692558326](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47692558326) failed on product extensionality, continuous-map types and ambiguous source namespace; second audit failed at two subtype projections, corrected candidate; prior audit [47693718315](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47693718315).
 
 - `review/p21-blue-seam-affine` at `af45d8ace5e5350f159ad34a2b104faa6ad10c3b`: explicit globally invertible affine cross-section interpolation, exact physical upper normal-sector and lower attaching coordinates. [47694436222](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47694436222), pending. The new radialized band must be proved admissible; see the latest status entry and exact symbolic check.
 

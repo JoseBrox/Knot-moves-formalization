@@ -27,6 +27,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 19 | Figure 2 | Finish actual preferred-framed slide and A/B identification, relative C/D isotopy, uniform smooth marked-move soundness. | 19 | 19 |
 | 20 | Figure 2 | Finish intrinsic A framing, full tube avoidance, actual detour disk and slide to B; C/D relative isotopy and uniform smooth soundness. | 20 | 20 |
 | 21 | Figure 2 | Construct the actual three-dimensional detour neighborhood and transport framed tubes to B; identify red output with D; establish uniform smooth marked-move soundness. | 21 | 21 |
+| 22 | Figure 2 | Complete seam-compatible neighborhood, actual framed slide and cancellation to B; identify red replacement with D; establish uniform smooth marked-move soundness. | 22 | 22 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

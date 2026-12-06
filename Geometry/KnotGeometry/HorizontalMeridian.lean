@@ -66,7 +66,7 @@ theorem midpoint_eq : midpoint P i=center D i := by
   change segment (P.at i) (P.at (next i)) midpointTime=center D i
   rw [← D.core_eq]
   simp [MiterEdge.Data.forward,MiterEdge.Data.xi,midpointTime,center,F.dy_zero,F.z_flat]
-  <;> ring
+  <;> ring <;> tauto
 
 include F in
 theorem endpoint_start :
@@ -125,7 +125,7 @@ theorem midpoint_tube (ρ : ℝ) (z : Disk) :
   have hb : (D.edge i).b= -(D.edge i).a := by linarith [F.symmetric]
   unfold MiterEdge.Data.forward MiterEdge.Data.xi samplePoint
   apply Prod.ext
-  · simp [midpointTime,center,F.dy_zero,hb] <;> ring
+  · simp [midpointTime,center,F.dy_zero,hb] <;> ring <;> tauto
   · apply Prod.ext <;> simp [midpointTime,center,F.dy_zero,F.z_flat,hb] <;> ring
 
 def w0 : Circle := domainHomeo P.n (sample i midpointTime)

@@ -10,6 +10,7 @@ open Set TopologicalSpace FramingCoordinates
 open ActualFillingCollar ActualFillingInteriors ActualSmoothPatches
 open ActualFillingAtlas SmoothFillingTransitions TorusSeamAtlas
 open scoped Manifold ContDiff Topology
+open IsManifold
 
 local instance : Fact (Module.finrank ℝ ℂ = 1+1) := finrank_real_complex_fact'
 
@@ -90,7 +91,8 @@ theorem smooth_on_patch {X Y M : Type*}
     (hs : ∀ x∈p.source,H x∈q.source)
     (he : ∀ x∈p.source,q (H x)=g (p x)) :
     ContMDiffOn 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ H p.source := by
-  have hc := hg.contMDiffOn.comp hp (fun _ _ => mem_univ _)
+  have hc : ContMDiffOn 𝓘(ℝ,E) I ∞ (g ∘ p) p.source :=
+    hg.contMDiffOn.comp hp (t := univ) (fun _ _ => mem_univ _)
   have hd := hq.comp hc (by
     intro x hx
     change g (p x)∈q.target
@@ -147,7 +149,7 @@ theorem seam_source (h : Angular) (n : ℤ) (x : Q h) :
     rotateFilling h n x∈(seamPatch (rotatedAttachment h n)).source ↔
       x∈(seamPatch h).source := by
   rw [seamPatch_source,seamPatch_source]
-  change 1/2<radius (rotatedAttachment h n) (rotateFilling h n x) ↔ 1/2<radius h x
+  change 1/2<ActualFillingCollar.radius (rotatedAttachment h n) (rotateFilling h n x) ↔ 1/2<ActualFillingCollar.radius h x
   rw [rotate_radius]
 
 theorem left_coordinate (h : Angular) (n : ℤ) (x : Q h)

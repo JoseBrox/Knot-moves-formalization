@@ -134,7 +134,8 @@ theorem diskHomeo_boundary (u : Circle) : diskHomeo (asDisk u)=asDisk u :=
 
 theorem diskHomeo_inner (z : Disk) :
     ‖(diskHomeo z).val‖<1 ↔ ‖z.val‖<1 := by
-  change profile ‖z.val‖<1 ↔ ‖z.val‖<1
+  change ‖(diskMap z).val‖<1 ↔ ‖z.val‖<1
+  rw [diskMap_norm]
   constructor
   · intro h
     by_contra hn

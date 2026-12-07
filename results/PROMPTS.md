@@ -37,6 +37,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 29 | Figure 2 | Prove local meridional degrees and unconditional lower framing, identify B; continue P6, P8 and P9. | 29 | 29 |
 | 30 | Figure 2 | Extend the marked planar graph across faces via certified triangulations, identify actual B; continue P6, P8 and P9. | 30 | 30 |
 | 31 | Figure 2 | Estimate remaining results, instantiate compatible B meshes and marked arcs, continue P7, P6, P8 and P9. | 31 | 31 |
+| 32 | Figure 2 | Complete actual band-sum-to-splice and framed peripheral identification with B; continue P6, P8 and P9. | 32 | 32 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

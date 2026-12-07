@@ -1228,3 +1228,16 @@ At the preceding main revision `5fc1830481fba98456c7f9898ea80264686a3f7d`, a lex
 
 The workflow now attempts to export a checksummed source and compiled project-library checkpoint after the generic geometry audit, before the costly concrete mesh check. The immutable Lean and Mathlib archives remain separately reusable. This new infrastructure still requires an observed successful artifact upload/restore. Use source hashes, pinned revisions and exact audit reports, not a cached build alone, for acceptance. Keep proofs single-threaded under the local memory limit; use the reusable geometric modules rather than recertifying the same constructions for each move.
 
+## Prompt 32 — exact full recentered band-sum core
+
+`BlueFullRadialLeg` proves the central affine-chart formula down to radius zero, the exact relative upper-tube recentering on each complete radial-band leg, and both directions of the piecewise-linear radial stretch. `BlueRecenteredCore.moved_core_union` then identifies the image of the whole actual restored lower survivor under the relative ambient homeomorphism: the original upper core minus the open attaching arc, the original lower core minus the closed attaching interval (its endpoints supplied by the two legs), and the two complete physical affine-chart legs, with exact longitude cuts and both inclusions. The red source tube is fixed by the already verified ambient recentering. This is a relative topological core description, not yet a comparison to the independently certified polygonal splice or a framed tube comparison.
+
+Both new handwritten modules compiled locally with Lean 4.19.0 (6caaee842e94), Mathlib revision `c44e0c8ee63ca166450922a373c7409c5d26b00b`, `lean -j 1`. All 13 named axiom commands (5+8) reported only `propext`, `Classical.choice`, and `Quot.sound`. Exact checked source blobs:
+
+- `BlueFullRadialLeg.lean`: `cc04a4fd3c2e2f199cb4b754c1db66e4cce0d9c1`.
+- `BlueRecenteredCore.lean`: `d1e1ee120726056e7d0624dcb5bbf8e646b9cd21`.
+
+The missing prerequisite objects through `BlueSlideCore` were rebuilt locally (including `BlueRadialExteriorChart`, 47.9 seconds); the exact previous `BlueSlideCoreUnion` blob `72662d2241cb59e492fd0ad1ac39067a959347f0` was restored and both its named audits passed again. These prerequisite rechecks are not counted as new results. Initial elaboration of the new union proof was expensive because of a dependent `change`; using qualified names and the existing membership lemmas reduced the final successful run to under 30 seconds. No trust setting was changed. The previous main CI run [47924291808](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47924291808) was still building the generic geometry at this checkpoint, with the three other audits successful. No fresh aggregate or offline-checkpoint export success is yet claimed.
+
+Next: standardize the two full legs in the exact graph-disk collar via supported ambient fibre maps and compare the resulting band region with the certified near-source polygonal splice; retain the complementary arcs, red and twist-box markings. Then establish full framed peripheral transport, P6 actual red comparison, P8 uniform marked-move and global smooth surgery soundness, and P9 independent review and final audit. Figure 2 remains incomplete, human prompts 32, whole-paper cumulative 32.
+

@@ -225,3 +225,5 @@ import KnotGeometry.BlueSlideCoreUnion
 import KnotGeometry.FibreSectionTransport
 import KnotGeometry.BlueUpperParallelTransport
 import KnotGeometry.BlueRecenteredBand
+import KnotGeometry.BlueFullRadialLeg
+import KnotGeometry.BlueRecenteredCore

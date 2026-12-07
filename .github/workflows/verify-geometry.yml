@@ -234,6 +234,11 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/ZeroSurgeryFraming.olean KnotGeometry/ZeroSurgeryFraming.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/ZeroSurgerySlideFraming.olean KnotGeometry/ZeroSurgerySlideFraming.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueSurvivorFraming.olean KnotGeometry/BlueSurvivorFraming.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/MixedCurtain.olean KnotGeometry/MixedCurtain.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/ActualMixedCurtain.olean KnotGeometry/ActualMixedCurtain.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/CurtainCells.olean KnotGeometry/CurtainCells.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/AnnularDegreeGrid.olean KnotGeometry/AnnularDegreeGrid.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/ActualMixedGrid.olean KnotGeometry/ActualMixedGrid.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -382,6 +387,11 @@ jobs:
                        "ZeroSurgeryFraming.solid_boundary", "ZeroSurgeryFraming.swapChar", "ZeroSurgeryFraming.powerChar", "ZeroSurgeryFraming.homotopy_boundary", "ZeroSurgeryFraming.extend_through", "ZeroSurgeryFraming.upper_extension", "ZeroSurgeryFraming.restore_framing",
                        "ZeroSurgerySlideFraming.scaleTime_end", "ZeroSurgerySlideFraming.upper_cross_after", "ZeroSurgerySlideFraming.staged_tube_eq", "ZeroSurgerySlideFraming.slide_coefficient",
                        "BlueSurvivorFraming.clear_system_exact", "BlueSurvivorFraming.single_chosen", "BlueSurvivorFraming.single_other", "BlueSurvivorFraming.red_coefficient", "BlueSurvivorFraming.lower_transport", "BlueSurvivorFraming.lower_coefficient", "BlueSurvivorFraming.cancellation_framing_exists",
+                       "MixedCurtain.curtain_continuous", "MixedCurtain.hit_iff", "MixedCurtain.height_bound",
+                       "ActualMixedCurtain.heightCertificate", "ActualMixedCurtain.upperCertificate", "ActualMixedCurtain.lowerCertificate", "ActualMixedCurtain.upper_hits", "ActualMixedCurtain.lower_hits", "ActualMixedCurtain.upper_sum", "ActualMixedCurtain.lower_sum",
+                       "CurtainCells.parameter_join", "CurtainCells.parameter_closed", "CurtainCells.parameter_first", "CurtainCells.parameter_second", "CurtainCells.parameter_vertex", "CurtainCells.longitude_sum",
+                       "AnnularDegreeGrid.cell_hit", "AnnularDegreeGrid.cell_join", "AnnularDegreeGrid.filled", "AnnularDegreeGrid.outer_degree", "AnnularDegreeGrid.puncture_sum",
+                       "ActualMixedGrid.upperModel", "ActualMixedGrid.lowerModel", "ActualMixedGrid.top_lift", "ActualMixedGrid.upper_top_lift", "ActualMixedGrid.lower_top_lift",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

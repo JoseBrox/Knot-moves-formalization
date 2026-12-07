@@ -165,9 +165,23 @@ Four new modules contribute 24 named local kernel audits using only the allowed 
 
 The local compilations succeeded, including the combined source-specific cancellation/framing statement. No new complete aggregate CI audit is claimed. The previous placement/adjustable-motion geometry audit [47746544172](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47746544172) succeeded. The current workflow checks of the new modules are pending.
 
+## Prompt 28 — actual mixed-annulus degree accounting
+
+`ActualMixedCurtain` proves the complete puncture lists of the two actual m=0 vertical annuli: eight upper-to-lower and four lower-to-upper mixed undercrossings, with no other intersections at any real parameter and signed sums zero in both directions. `CurtainCells` constructs the cyclic vertex-centered subdivision and verifies its exact parameterizations, including wraparound, and the total bottom-edge phase change 2πk for a longitude character of exponent k. `AnnularDegreeGrid` proves that the annular boundary degree equals the sum of punctured-cell circulations once the top edge has a real lift. `ActualMixedGrid` instantiates these annuli on the actual polygon core complements and constructs such lifts by contracting the top edges above both polygons. The remaining cross-degree obligation is the exact local meridional phase calculation at the twelve punctures for the actual normalized exterior characters; signed combinatorial sums alone have not been used to assert the lower framing.
+
+Five further modules contribute 26 new named local kernel audits, all using only permitted axioms. The total for prompt 28 is 50. Exact local-checked and uploaded Git blobs:
+
+- `MixedCurtain.lean`: 3 named audits; `16dae41720704e9df547734c5ec306575add534e`.
+- `ActualMixedCurtain.lean`: 7 named audits; `6222c50894a45a49b55d4b3d56f6f296a79d5c17`.
+- `CurtainCells.lean`: 6 named audits; `eddcfffcf6f09f61e006fdcc90e5c57081420d23`.
+- `AnnularDegreeGrid.lean`: 5 named audits; `944f56e6d2d156b86fcc93a0c6502b529f041165`.
+- `ActualMixedGrid.lean`: 5 named audits; `3d14d2748264b78bdda2c069e133edd614dc2f01`.
+
+Local Lean 4.19.0 with `lean -j 1` was reused; the five individual modules compiled successfully. The new aggregate CI audit is pending.
+
 ## Next dependency order
 
-1. **Actual A-to-B identification.** establish the two actual cross-longitude degrees in `MutualZero E` by comparing the normalized exterior characters with the oriented mixed-crossing computation on the two actual polygonal cores (including the geometric local degree and global sum); then the survivor coefficient 0 follows. Compare the restored band-sum lower core and transported framing with the near-source splice, using `BlueSlideCore.restored_core_cases` and `code/check_blue_splice.py`, and give an ambient identification with independent B. P6 red D comparison, P8 uniform marked-move and compatible smooth surgery soundness, and P9 independent source review/final audit remain open. Actual cancellation is unconditional; intrinsic red coefficient +1 is unconditional, while the lower coefficient 0 still depends on `MutualZero E`. This is not yet a framed A-to-B theorem or a smooth theorem.
+1. **Actual A-to-B identification.** evaluate the local cell circulations by the actual normal meridian coordinates, transport normalized exterior characters to the two polygon core complements, and combine the verified annular degree identity with the signed puncture sums. This will discharge `MutualZero E` and give the lower coefficient 0. Then identify the surviving actual band-sum link and transported framing with independent B. Actual cancellation and the red coefficient +1 are unconditional; lower coefficient 0 remains conditional on `MutualZero E`. This is not yet a framed A-to-B theorem or smooth theorem.
 2. **Actual C-to-D.** `RedCheckerOpenChart` proves exact central checker fibres and their open ambient coordinates. Construct marked ambient comparisons of the complementary planar graph/transition collars, then match the seven moves to independent D. Preserve the box and framing data. The different independent polygon drawings preclude simply asserting equality outside a common region.
 3. **Uniform P8.** `SupportedReidemeister` proves compactly supported smooth local R1/R2/R3 motions. Match the actual marked regions and fixed complementary strands, and prove rerouting soundness. Glue fixed-collar all-integer braid into every panel, prove preferred framing transport, independently build compatible global smooth surgery atlases and verify both directions of smoothness. The topological tube transports are not automatically smooth. P9 must succeed before freezing the Figure 2 score or beginning the whole-paper phase.
 

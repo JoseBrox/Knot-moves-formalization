@@ -192,3 +192,8 @@ import KnotGeometry.CoreExteriorFraming
 import KnotGeometry.ZeroSurgeryFraming
 import KnotGeometry.ZeroSurgerySlideFraming
 import KnotGeometry.BlueSurvivorFraming
+import KnotGeometry.MixedCurtain
+import KnotGeometry.ActualMixedCurtain
+import KnotGeometry.CurtainCells
+import KnotGeometry.AnnularDegreeGrid
+import KnotGeometry.ActualMixedGrid

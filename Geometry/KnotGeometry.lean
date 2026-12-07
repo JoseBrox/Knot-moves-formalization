@@ -236,3 +236,8 @@ import KnotGeometry.BlueBandHeightNormalization
 import KnotGeometry.BlueStandardBandCore
 import KnotGeometry.BlueStandardSurvivor
 import KnotGeometry.BlueStandardCancellation
+import KnotGeometry.BlueSeparatedChart
+import KnotGeometry.BlueSeparatedLegs
+import KnotGeometry.BlueSeparatedCore
+import KnotGeometry.PlanarMeshSubdividedBoundary
+import KnotGeometry.PlanarMeshLocalCertificate

@@ -8,6 +8,7 @@ on:
       - 'code/check_blue_splice.py'
       - 'code/check_blue_faces.py'
       - 'code/check_blue_mesh.py'
+      - 'code/check_blue_local_mesh.py'
       - 'code/generate_blue_mesh_lean.py'
       - 'code/generate_blue_mesh_arcs.py'
       - '.github/workflows/verify-geometry.yml'
@@ -25,6 +26,7 @@ jobs:
           python3 code/check_realized_disks.py
           python3 code/check_blue_faces.py
           python3 code/check_blue_mesh.py --output "$RUNNER_TEMP/blue_mesh.json"
+          python3 code/check_blue_local_mesh.py --out Geometry/KnotGeometry
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -286,6 +288,15 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueStandardBandCore.olean KnotGeometry/BlueStandardBandCore.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueStandardSurvivor.olean KnotGeometry/BlueStandardSurvivor.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueStandardCancellation.olean KnotGeometry/BlueStandardCancellation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueSeparatedChart.olean KnotGeometry/BlueSeparatedChart.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueSeparatedLegs.olean KnotGeometry/BlueSeparatedLegs.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueSeparatedCore.olean KnotGeometry/BlueSeparatedCore.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PlanarMeshSubdividedBoundary.olean KnotGeometry/PlanarMeshSubdividedBoundary.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PlanarMeshLocalCertificate.olean KnotGeometry/PlanarMeshLocalCertificate.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalMeshData.olean KnotGeometry/BlueLocalMeshData.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalMeshSource.olean KnotGeometry/BlueLocalMeshSource.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalMeshTarget.olean KnotGeometry/BlueLocalMeshTarget.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalMeshAmbient.olean KnotGeometry/BlueLocalMeshAmbient.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -338,7 +349,7 @@ jobs:
                        "power_smooth", "boundaryRotation", "boundarySwap", "rotation_on_boundary", "plus_one_boundary", "signedRotation", "signed_coordinates", "seamChartedSpace", "seamChart_transition", "seamManifold",
                        "stereo", "sphereEmbed_continuous", "sphereEmbed_injective", "coordinate_core", "coordinate_core_image", "sphere_first_lt", "capFrom_to", "capTo_from", "StereographicExterior.exteriorHomeo", "exterior_angle", "compact_in_cap",
                        "radii", "productTube", "exterior_criterion", "plusExterior", "tube_boundary", "preferredDisk_continuous", "preferredDisk_injective", "preferredDisk_boundary", "natural_plus_coordinates", "fillingChange_boundary", "plusOne_reparam", "plusTubeFilling", "plusTubeSphere",
-                       "roundHomeo", "norm_round", "radius_square", "RedRoundCoordinates.affineChart", "rounded_inside", "rounded_inner", "rounded_boundary", "redChart", "actual_disk", "actual_core", "red_source_image", "surviving_disjoint", "diskPoint_inner", "round_marked_image", "round_relative",
+                       "roundHomeo", "norm_round", "radius_square", "RedRoundCoordinates.affineChart", "rounded_inside", "rounded_inner", "rounded_boundary", "redChart", "actual_disk", "RedRoundCoordinates.actual_core", "red_source_image", "surviving_disjoint", "diskPoint_inner", "round_marked_image", "round_relative",
                        "graph_arg_up", "graph_arg_down", "graph_im_up", "graph_im_down", "graph_zero", "continuous_phase_correction", "same_side_not_opposite", "source_degree_comparison",
                        "localizedTwist", "localized_fixed", "localized_seam", "asDisk_closedEmbedding", "extend_disk_phase", "fillingRotation", "newFillingMap_seam", "localized_cut_seam", "localizedPlusWithOthers", "localAngle_middle", "localCorrection_continuous", "localUnit_value", "localTwist_fixed",
                        "sourceSphere_continuous", "sourceSphere_injective", "source_core_image", "blackSphere_injective", "source_cap_exists", "actual_red_tube_core", "blackInTorus_continuous", "blackInTorus_injective", "exteriorPhase_continuous", "phase_zero", "source_standard_degree", "actual_exterior_degree", "actual_meridian_disk",
@@ -478,6 +489,15 @@ jobs:
                        "BlueStandardBandCore.upper_passage", "BlueStandardBandCore.normalize_vertical", "BlueStandardBandCore.normalize_trace", "BlueStandardBandCore.normalize_upperCut", "BlueStandardBandCore.normalize_lowerCut", "BlueStandardBandCore.upper_chart_cut", "BlueStandardBandCore.lower_chart_cut",
                        "BlueStandardSurvivor.upper_cut_image", "BlueStandardSurvivor.lower_cut_image", "BlueStandardSurvivor.upper_chart", "BlueStandardSurvivor.lower_chart", "BlueStandardSurvivor.norm_upper", "BlueStandardSurvivor.norm_lower", "BlueStandardSurvivor.norm_leg", "BlueStandardSurvivor.standard_core", "BlueStandardSurvivor.standard_red",
                        "BlueStandardCancellation.lower_core_value", "BlueStandardCancellation.red_core_value", "BlueStandardCancellation.lower_core", "BlueStandardCancellation.red_core", "BlueStandardCancellation.standard_filling", "BlueStandardCancellation.standard_lower_coefficient", "BlueStandardCancellation.standard_red_coefficient", "BlueStandardCancellation.actual_standard_cancellation_exists",
+                       "BlueSeparatedChart.newHat_bounds", "BlueSeparatedChart.newCenter_bounds", "BlueSeparatedChart.newCenter_upper", "BlueSeparatedChart.newCenter_lower", "BlueSeparatedChart.newAx_off", "BlueSeparatedChart.chart_retained",
+                       "BlueSeparatedLegs.newHat_on", "BlueSeparatedLegs.newCenter_on", "BlueSeparatedLegs.newAx_leg", "BlueSeparatedLegs.ayY_strict", "BlueSeparatedLegs.ayY_interval", "BlueSeparatedLegs.physicalLeg_projection", "BlueSeparatedLegs.leg_image",
+                       "BlueSeparatedCore.original_chart", "BlueSeparatedCore.upperRaw_chart", "BlueSeparatedCore.lowerRaw_chart", "BlueSeparatedCore.upperCut_chart", "BlueSeparatedCore.lowerCut_chart", "BlueSeparatedCore.physicalBlack_chart", "BlueSeparatedCore.separate_retained", "BlueSeparatedCore.separate_black", "BlueSeparatedCore.separate_red",
+                       "PlanarMeshSubdividedBoundary.angle_split", "PlanarMeshSubdividedBoundary.closed_cover_of_degree", "PlanarMeshSubdividedBoundary.eval_onto", "PlanarMeshSubdividedBoundary.squareHomeo", "PlanarMeshSubdividedBoundary.ambient_exists", "PlanarMeshSubdividedBoundary.ambient_affine_edges",
+                       "PlanarMeshLocalCertificate.covered",
+                       "BlueLocalMeshData.balance",
+                       "BlueLocalMeshSource.wf_full", "BlueLocalMeshSource.det_check", "BlueLocalMeshSource.bounds", "BlueLocalMeshSource.sep_full",
+                       "BlueLocalMeshTarget.wf_full", "BlueLocalMeshTarget.det_check", "BlueLocalMeshTarget.bounds", "BlueLocalMeshTarget.sep_full",
+                       "BlueLocalMeshAmbient.source_boundary", "BlueLocalMeshAmbient.target_boundary", "BlueLocalMeshAmbient.geom_degree", "BlueLocalMeshAmbient.source_cover", "BlueLocalMeshAmbient.target_cover", "BlueLocalMeshAmbient.fixed_boundary", "BlueLocalMeshAmbient.local_planar_comparison",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

@@ -39,6 +39,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 31 | Figure 2 | Estimate remaining results, instantiate compatible B meshes and marked arcs, continue P7, P6, P8 and P9. | 31 | 31 |
 | 32 | Figure 2 | Complete actual band-sum-to-splice and framed peripheral identification with B; continue P6, P8 and P9. | 32 | 32 |
 | 33 | Figure 2 | Extend planarization to the sphere and finish P7 comparison/peripheral transport; continue P6, P8 and P9. | 33 | 33 |
+| 34 | Figure 2 | Compare standardized survivor with certified splice and independent B; continue P6, P8 and P9. | 34 | 34 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

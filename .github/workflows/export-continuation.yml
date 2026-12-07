@@ -1,0 +1,23 @@
+name: Export exact continuation sources
+on:
+  push:
+    branches: [infra/p24-continuation-source]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git archive HEAD | zstd -T1 -o "$RUNNER_TEMP/continuation.tar.zst"
+          cd "$RUNNER_TEMP"
+          sha256sum continuation.tar.zst > continuation.sha256
+          echo "$GITHUB_SHA" > continuation.commit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuation-source
+          path: |
+            ${{ runner.temp }}/continuation.tar.zst
+            ${{ runner.temp }}/continuation.sha256
+            ${{ runner.temp }}/continuation.commit

@@ -246,6 +246,9 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/ActualMixedDegrees.olean KnotGeometry/ActualMixedDegrees.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueMeridianCharacter.olean KnotGeometry/BlueMeridianCharacter.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueMutualZero.olean KnotGeometry/BlueMutualZero.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/FlatPolygonCheck.olean KnotGeometry/FlatPolygonCheck.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueSpliceData.olean KnotGeometry/BlueSpliceData.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueSpliceRealization.olean KnotGeometry/BlueSpliceRealization.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -406,6 +409,9 @@ jobs:
                        "ActualMixedDegrees.upper_local_cert", "ActualMixedDegrees.lower_local_cert", "ActualMixedDegrees.upper_signed_cells", "ActualMixedDegrees.lower_signed_cells", "ActualMixedDegrees.upper_puncture", "ActualMixedDegrees.lower_puncture", "ActualMixedDegrees.outer_zero", "ActualMixedDegrees.upper_outer_zero", "ActualMixedDegrees.lower_outer_zero",
                        "BlueMeridianCharacter.core_value", "BlueMeridianCharacter.fromPolygon_continuous", "BlueMeridianCharacter.character_continuous", "BlueMeridianCharacter.adjust_radial", "BlueMeridianCharacter.meridian_law",
                        "BlueMutualZero.cross_boundary_zero", "BlueMutualZero.upper_in_lower_zero", "BlueMutualZero.lower_in_upper_zero", "BlueMutualZero.mutual_zero", "BlueMutualZero.lower_preferred", "BlueMutualZero.actual_framed_cancellation_exists",
+                       "FlatPolygonCheck.key_eq", "FlatPolygonCheck.check_flat", "FlatPolygonCheck.flat_good",
+                       "BlueSpliceData.splice_sizes", "BlueSpliceData.splice_word", "BlueSpliceData.splice_positive", "BlueSpliceData.rows_eq",
+                       "BlueSpliceRealization.splice_check", "BlueSpliceRealization.splice_realized",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

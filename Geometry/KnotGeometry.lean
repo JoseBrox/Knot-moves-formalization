@@ -204,3 +204,6 @@ import KnotGeometry.MixedMeridianDegree
 import KnotGeometry.ActualMixedDegrees
 import KnotGeometry.BlueMeridianCharacter
 import KnotGeometry.BlueMutualZero
+import KnotGeometry.FlatPolygonCheck
+import KnotGeometry.BlueSpliceData
+import KnotGeometry.BlueSpliceRealization

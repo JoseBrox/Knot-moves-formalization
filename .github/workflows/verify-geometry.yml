@@ -48,7 +48,7 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PolygonData.olean KnotGeometry/PolygonData.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/Figure2Realizations.olean KnotGeometry/Figure2Realizations.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/SlabMoves.olean KnotGeometry/SlabMoves.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
-          lake env lean KnotGeometry/ReidemeisterModels.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/ReidemeisterModels.olean KnotGeometry/ReidemeisterModels.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/FramedUnknot.olean KnotGeometry/FramedUnknot.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/DiskTwistRealization.olean KnotGeometry/DiskTwistRealization.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/DiskTwistTurn.olean KnotGeometry/DiskTwistTurn.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"

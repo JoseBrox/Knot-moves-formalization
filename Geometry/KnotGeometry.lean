@@ -222,3 +222,6 @@ import KnotGeometry.PlanarMeshIntegerCertificate
 import KnotGeometry.PlanarMeshArcTransport
 import KnotGeometry.PlanarMeshArcCoverage
 import KnotGeometry.BlueSlideCoreUnion
+import KnotGeometry.FibreSectionTransport
+import KnotGeometry.BlueUpperParallelTransport
+import KnotGeometry.BlueRecenteredBand

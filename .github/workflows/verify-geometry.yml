@@ -272,6 +272,9 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PlanarMeshArcTransport.olean KnotGeometry/PlanarMeshArcTransport.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PlanarMeshArcCoverage.olean KnotGeometry/PlanarMeshArcCoverage.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueSlideCoreUnion.olean KnotGeometry/BlueSlideCoreUnion.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/FibreSectionTransport.olean KnotGeometry/FibreSectionTransport.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueUpperParallelTransport.olean KnotGeometry/BlueUpperParallelTransport.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueRecenteredBand.olean KnotGeometry/BlueRecenteredBand.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -450,6 +453,9 @@ jobs:
                        "PlanarMeshArcTransport.edgeWeights_mem", "PlanarMeshArcTransport.evaluate_edge", "PlanarMeshArcTransport.ambient_affine_edges", "PlanarMeshArcTransport.reparam_sample_of_time", "PlanarMeshArcTransport.marked_arc",
                        "PlanarMeshArcCoverage.exists_mixTime", "PlanarMeshArcCoverage.append_interval", "PlanarMeshArcCoverage.full_interval", "PlanarMeshArcCoverage.markedValue_cast", "PlanarMeshArcCoverage.edgePoint_cast", "PlanarMeshArcCoverage.full_rational_interval", "PlanarMeshArcCoverage.rational_arc",
                        "BlueSlideCoreUnion.output_membership", "BlueSlideCoreUnion.restored_core_union",
+                       "FibreSectionTransport.map_bijective", "FibreSectionTransport.homeo", "FibreSectionTransport.homeo_center", "FibreSectionTransport.homeo_ray", "FibreSectionTransport.ambient_section", "FibreSectionTransport.inverse_fixed",
+                       "BlueUpperParallelTransport.move", "BlueUpperParallelTransport.parallel_to_core", "BlueUpperParallelTransport.fixed_other", "BlueUpperParallelTransport.radial_leg",
+                       "BlueRecenteredBand.band_outside", "BlueRecenteredBand.band_inside_coordinates", "BlueRecenteredBand.recentered_bounds", "BlueRecenteredBand.recentered_band",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
@@ -460,6 +466,85 @@ jobs:
               if m.group(2) is not None:
                   assert {x.strip() for x in m.group(2).split(",")} <= allowed, m.group(0)
           PY
+      - name: Prepare offline generic geometry checkpoint
+        id: geometry_checkpoint
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          cache="$RUNNER_TEMP/geometry-checkpoint"
+          mkdir -p "$cache"
+          git archive --format=tar.gz HEAD > "$cache/source.tar.gz"
+          git rev-parse HEAD > "$cache/revision.txt"
+          git -C Geometry/.lake/packages/mathlib rev-parse HEAD > "$cache/mathlib-revision.txt"
+          lean --version > "$cache/lean-version.txt"
+          cp "$RUNNER_TEMP/geometry-report.txt" "$cache/geometry-report.txt"
+          cp Geometry/lake-manifest.json "$cache/lake-manifest.json"
+          tar -C Geometry -I 'zstd -T1 -3' -cf "$cache/project-oleans.tar.zst" .lake/build/lib/lean
+          cd "$cache"
+          sha256sum source.tar.gz project-oleans.tar.zst geometry-report.txt lake-manifest.json > SHA256SUMS
+          split -b 60M -d -a 3 project-oleans.tar.zst project-oleans-
+          if test -f project-oleans-004; then
+            echo "Checkpoint larger than four parts; increase the upload slots."
+            exit 1
+          fi
+          for n in 000 001 002 003; do
+            if test -f "project-oleans-$n"; then
+              echo "part$n=true" >> "$GITHUB_OUTPUT"
+            fi
+          done
+      - name: Upload source and checkpoint manifest
+        if: steps.geometry_checkpoint.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: geometry-checkpoint-metadata
+          path: |
+            ${{ runner.temp }}/geometry-checkpoint/source.tar.gz
+            ${{ runner.temp }}/geometry-checkpoint/revision.txt
+            ${{ runner.temp }}/geometry-checkpoint/mathlib-revision.txt
+            ${{ runner.temp }}/geometry-checkpoint/lean-version.txt
+            ${{ runner.temp }}/geometry-checkpoint/geometry-report.txt
+            ${{ runner.temp }}/geometry-checkpoint/lake-manifest.json
+            ${{ runner.temp }}/geometry-checkpoint/SHA256SUMS
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload compiled project checkpoint 000
+        if: steps.geometry_checkpoint.outcome == 'success' && steps.geometry_checkpoint.outputs.part000 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: geometry-checkpoint-000
+          path: ${{ runner.temp }}/geometry-checkpoint/project-oleans-000
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload compiled project checkpoint 001
+        if: steps.geometry_checkpoint.outcome == 'success' && steps.geometry_checkpoint.outputs.part001 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: geometry-checkpoint-001
+          path: ${{ runner.temp }}/geometry-checkpoint/project-oleans-001
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload compiled project checkpoint 002
+        if: steps.geometry_checkpoint.outcome == 'success' && steps.geometry_checkpoint.outputs.part002 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: geometry-checkpoint-002
+          path: ${{ runner.temp }}/geometry-checkpoint/project-oleans-002
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload compiled project checkpoint 003
+        if: steps.geometry_checkpoint.outcome == 'success' && steps.geometry_checkpoint.outputs.part003 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: geometry-checkpoint-003
+          path: ${{ runner.temp }}/geometry-checkpoint/project-oleans-003
+          compression-level: 0
+          if-no-files-found: error
       - name: Verify concrete compatible mesh and full marked ambient comparison
         shell: bash
         run: |

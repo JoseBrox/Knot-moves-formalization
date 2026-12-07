@@ -151,3 +151,5 @@ import KnotGeometry.BlueTwoStageMotion
 import KnotGeometry.BlueSlideExterior
 import KnotGeometry.BlueSlideCore
 import KnotGeometry.BlueSlideDisk
+import KnotGeometry.FramedTubeRestrictionAt
+import KnotGeometry.BlueDiskNeighborhood

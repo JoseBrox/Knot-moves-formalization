@@ -56,12 +56,35 @@ structure PolarNested where
   height_zero : height zeroDisk=0
   exact_blue : ∀ z w,N.L.tube blueIndex (z,w)=sphereEmbed (radius z • w.val+p,height z)
 
-/-- A common restriction and a single protected compression give the
-entire circular-section representative. -/
-theorem polar_nested_exists : Nonempty (PolarNested C) := by
+/-- A common restriction and supported compression, with arbitrary
+specified smallness and a fixed open neighborhood of the retained
+core and tubes. Independent of a choice of outer peripheral marking. -/
+structure PolarMotion (ε : ℝ) where
+  H : Sphere3 ≃ₜ Sphere3
+  U : Set Sphere3
+  U_open : IsOpen U
+  upper_core : ∀ w : Circle,C.L.tube upperIndex (zeroDisk,w)∈U
+  lower_tube : ∀ t : Torus,C.L.tube lowerIndex t∈U
+  red_tube : ∀ t : Torus,C.L.tube redIndex t∈U
+  fixed : ∀ x∈U,H x=x
+  s : ℝ
+  s_pos : 0<s
+  s_lt : s<1
+  radius : Disk → ℝ
+  height : Disk → ℝ
+  radius_pos : ∀ z,0<radius z
+  height_zero : height zeroDisk=0
+  radius_small : ∀ z,radius z<ε
+  height_small : ∀ z,|height z|<ε
+  exact_blue : ∀ z w,H (C.L.tube blueIndex (coreMap s s_pos s_lt (z,w)))=sphereEmbed (radius z • w.val+p,height z)
+  blue_interior : ∀ t : Torus,H (C.L.tube blueIndex (coreMap s s_pos s_lt t))∈V C
+
+theorem polar_motion_exists (ε : ℝ) (hε : 0<ε) : Nonempty (PolarMotion C ε) := by
   obtain ⟨e,he,hfit⟩ := chart_fits recenter recenter_supported (open_support C) (disk_support C)
   have hp := puncture_interior C
-  obtain ⟨d,hd,hball⟩ := Metric.isOpen_iff.mp ((V_open C).preimage sphereEmbed_continuous) (p,0) hp
+  obtain ⟨d₀,hd₀,hball⟩ := Metric.isOpen_iff.mp ((V_open C).preimage sphereEmbed_continuous) (p,0) hp
+  let d := min d₀ ε
+  have hd : 0<d := lt_min hd₀ hε
   let a := min (min (d/4) (α/4)) (1/2)
   let c := min (baseRadius e/2) (min (d/(4*(1+e))) (α/(4*(1+e))))
   have ha : 0<a := lt_min (lt_min (by positivity) (by norm_num)) (by norm_num)
@@ -116,6 +139,7 @@ theorem polar_nested_exists : Nonempty (PolarNested C) := by
     rcases t with ⟨z,w⟩
     rw [hblue]
     apply hball
+    apply lt_of_lt_of_le _ (min_le_left d₀ ε)
     change dist (rr z • w.val+p,hh z) (p,0)<d
     obtain ⟨_,_,_,_,_,hr,ht⟩ := hWz z
     rw [Prod.dist_eq, max_lt_iff,dist_eq_norm,add_sub_cancel_right,norm_smul,Real.norm_of_nonneg (hpos z).le,circleNorm,mul_one,Real.dist_eq,sub_zero]
@@ -124,6 +148,29 @@ theorem polar_nested_exists : Nonempty (PolarNested C) := by
   let U := (annulus recenter e c)ᶜ
   have hU : IsOpen U := (annulus_closed recenter e c).isOpen_compl
   have hfixed (x : Sphere3) (hx : x∈U) : H x=x := H_fixed recenter e he a c ha ha' hc hc' x hx
+  refine ⟨⟨H,U,hU,hu,hl,hr,hfixed,s,hs,hs',rr,hh,hpos,?_,?_,?_,hblue,hblueV⟩⟩
+  · simp [hh,BluePolarTube.ht,zeroDisk,diskOf]
+  · intro z
+    exact (hWz z).2.2.2.2.2.1.trans_le (min_le_right _ _)
+  · intro z
+    exact (hWz z).2.2.2.2.2.2.trans_le (min_le_right _ _)
+
+/-- The original nested statement is recovered with the original
+preferred outer marking. -/
+theorem polar_nested_exists : Nonempty (PolarNested C) := by
+  obtain ⟨M⟩ := polar_motion_exists C 1 zero_lt_one
+  let H := M.H
+  let U := M.U
+  let s := M.s
+  have hs := M.s_pos
+  have hs' := M.s_lt
+  have hU := M.U_open
+  have hu := M.upper_core
+  have hl := M.lower_tube
+  have hr := M.red_tube
+  have hfixed := M.fixed
+  have hblueV := M.blue_interior
+  have hblue := M.exact_blue
   obtain ⟨r,hposr,hltr,hupper⟩ := restrict_core (C.L.tube BlueDiskNeighborhood.upperIndex) (C.L.continuous_tube _) U hU hu
   let A := restrictAt C.L BlueDiskNeighborhood.upperIndex r hposr hltr
   let B := restrictAt A blueIndex s hs hs'
@@ -152,15 +199,15 @@ theorem polar_nested_exists : Nonempty (PolarNested C) := by
   let N : Nested C := ⟨L,r,hposr,hltr,hup,fun t => by rw [hb]; exact hblueV t,hlow,hred,
     C.filling.trans ((FramedTubeRestrictionAt.filling C.L BlueDiskNeighborhood.upperIndex r hposr hltr).symm.trans
       ((FramedTubeRestrictionAt.filling A blueIndex s hs hs').symm.trans (B.filledPush H)))⟩
-  refine ⟨⟨N,rr,hh,hpos,?_,?_⟩⟩
-  · simp [hh,BluePolarTube.ht,zeroDisk,diskOf]
-  · intro z w
-    change L.tube blueIndex (z,w)=_
-    rw [hb,hblue]
+  refine ⟨⟨N,M.radius,M.height,M.radius_pos,M.height_zero,?_⟩⟩
+  intro z w
+  change L.tube blueIndex (z,w)=_
+  rw [hb,hblue]
 
 #print axioms recenter_inner
 #print axioms recenter_outer
 #print axioms recenter_zero
 #print axioms recenter_supported
+#print axioms polar_motion_exists
 #print axioms polar_nested_exists
 end KnotGeometry.BluePolarCompression

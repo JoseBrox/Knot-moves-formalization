@@ -31,6 +31,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 23 | Figure 2 | Complete two-stage ambient motion, framed tube transport and cancellation to B; identify red replacement with D; establish uniform smooth marked-move soundness. | 23 | 23 |
 | 24 | Figure 2 | Verify source-specific two-stage motion, transported framing and cancellation to B; identify red output with D; establish uniform smooth marked-move soundness using local Lean. | 24 | 24 |
 | 25 | Figure 2 | Identify the transported framed pair and surviving B; complete red D comparison, uniform marked-move and smooth surgery soundness, and final audit. | 25 | 25 |
+| 26 | Figure 2 | Place the actual upper chart, finish peripheral comparison, cancellation and B identification; continue P6, P8 and P9. | 26 | 26 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

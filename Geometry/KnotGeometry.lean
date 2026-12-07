@@ -175,3 +175,4 @@ import KnotGeometry.BoxGermExtension
 import KnotGeometry.BlueUpperChartGerms
 import KnotGeometry.BlueUpperChartExact
 import KnotGeometry.BlueUpperGermMotion
+import KnotGeometry.BlueUpperBoxPlacement

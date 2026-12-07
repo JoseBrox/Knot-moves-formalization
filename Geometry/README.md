@@ -769,3 +769,23 @@ Six additional modules contribute 43 new named local kernel audits, added to the
 The preceding full geometry CI audit [47741359151](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47741359151) succeeded. The current aggregate audit is pending.
 
 Construct the explicit `BlueProductCancellation.DiskExtension` witness: a boundary-fixed disk homeomorphism extending the actual exchanged cross-section after a smaller radial restriction (not an assumed filling equivalence). A possible constructive route is to retain the scalar polar-motion parameters and use the exact stereographic radius/height formulas to factor the local planar map into monotone coordinate germs, then extend them by the already verified fibre-germ method. This route remains to be verified. Apply the conditional cancellation, compute the surviving preferred framing coefficient, and identify the complete surviving link with independent B. P6 red D comparison, P8 uniform marked-move and smooth soundness, and P9 independent review remain open.
+
+
+### Prompt 27 — unconditional actual blue meridian-pair cancellation
+
+`BlueActualCancellation.actual_cancellation_exists` now proves unconditional actual upper/blue meridian-pair cancellation at m=0: there is an actual admissible A source and a cleared restored band-sum presentation whose surgery is homeomorphic to surgery on exactly the two surviving transported lower/red framed tubes, independently defined by `survivors C`. `PolarSectionExtension.disk_extension` supplies the previously missing boundary-fixed disk-extension witness by explicit stereographic, radial and angular fibre-germ extensions, rotation and translation, agreeing with the whole smaller parametrized section. The refactored actual compression and corrected-meridian existence proofs retain the scalar profile and the actual positive longitude slope. The final statement assumes no disk-extension witness or surgery equivalence. Surviving preferred framing and identification with independently realized B are not yet established; the result is topological and source-specific at m=0, not the uniform smooth theorem.
+
+Six new modules and two refactored modules contribute 28 new named local kernel audits, all using only permitted axioms. The refactors preserve the previous statements and recheck all their existing named audits. Exact local-checked and uploaded Git blobs:
+
+- `PlanarGermExtension.lean`: 3 new named audits; `30ebab20eb437bf0025fcc3128f8e2e06f1cdc64`.
+- `PolarProfileOrder.lean`: 1 new named audits; `3d0b81801ac469d3543361e2fb7db631968f7769`.
+- `PlanarStereographicGerm.lean`: 4 new named audits; `ee515c9cfa18f6619fc6ec3f023c3e023d1199d7`.
+- `PlanarAngleGerm.lean`: 7 new named audits; `a8b756e70b68dcec778fe65015264ff1fe819497`.
+- `PolarSectionExtension.lean`: 5 new named audits; `5531641a23c4d9ef7bc332610193e6ba7806bb53`.
+- `BlueActualCancellation.lean`: 5 new named audits; `e27cce1f153ef3c96b52b8331ecd74f638235fd6`.
+- `BluePolarCompression.lean`: 1 new named audits; `adb652c0109f9d72758264efe0fed2d8cc8ec48a`.
+- `BlueCorrectedMeridian.lean`: 2 new named audits; `6f2a2360373bff5dfa2ddb5703f74d2e28a3fcbb`.
+
+The local Lean 4.19.0 / pinned Mathlib toolchain was reused with `lean -j 1`. The previous placement/adjustable-motion aggregate geometry run [47746544172](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47746544172) succeeded. The prompt-26 corrected-product aggregate run [47747765652](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47747765652) remained in progress at the last check; its other three workflows passed. The new integrated aggregate CI audit is pending. Local dependent-module recompilation passed through the corrected-coordinate module; a bounded full recheck stopped at the corrected assembly due to the tool timeout, so no complete fresh aggregate local build is claimed.
+
+P7: the actual upper/blue pair has been cancelled without an additional geometric hypothesis. Compare the remaining actual lower band-sum core to the near-source B splice, track its transported longitude and determine the surviving preferred coefficient (target 0), and give a relative ambient identification with the independently realized B including red and box markings. P6: compare the full physical red replacement with independently realized D. P8: complete marked-move soundness and independently compatible global smooth surgery structures for every integer m. P9: complete the independent transcription review and audit of the final assembled theorem. Figure 2 and the full paper remain open.

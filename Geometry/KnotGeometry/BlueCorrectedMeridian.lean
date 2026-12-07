@@ -57,11 +57,36 @@ structure Corrected where
   longitude : Disk → Circle
   exact_blue : ∀ z w,L.tube blueIndex (z,w)=outer.tube () (meridianDisk (radius z) (radius_pos z) (radius_lt z) w,longitude z)
 
+/-- The actual scalar profile in the corrected marking. The positive
+angular slope uses the actual polygon longitude, not a chosen orientation. -/
+structure SectionData (N : Corrected C) where
+  k : ℝ
+  k_pos : 0<k
+  k_lt : k<1
+  f : ℝ × ℝ → ℝ
+  continuous_f : Continuous f
+  η : ℝ
+  η_pos : 0<η
+  strict_f : ∀ h : ℝ,|h|≤η → StrictMonoOn (fun x => f (1+x,h)) (Icc (-η) η)
+  κ : ℝ
+  κ_pos : 0<κ
+  w₀ : _root_.Circle
+  radius_eq : ∀ z,N.radius z=f (BluePolarTube.rad k z,BluePolarTube.ht k z)
+  longitude_eq : ∀ z,N.longitude z=w₀*Circle.exp (κ*BluePolarTube.ht k z)
+
+/-- The actual marked polygon longitude has positive exponential
+slope along its parameter, including at the upper puncture. -/
+theorem longitude_exp (t : Time) : BlueParallelBand.longitude t=
+    Circle.exp (2*Real.pi/period BlueParallelBand.P.n*timeCoord BlueParallelBand.edge t) := by
+  change AddCircle.homeomorphCircle (period_pos BlueParallelBand.P.n).ne'
+    (↑(timeCoord BlueParallelBand.edge t):AddCircle (period BlueParallelBand.P.n))=_
+  rw [AddCircle.homeomorphCircle_apply,AddCircle.toCircle_apply_mk]
+
 /-- Exact full meridian sections in a boundary-fixed actual upper
 marking. The two ambient motions are deliberately ordered: first
 remark the upper tube, then compress the blue tube after restricting
 the remarked upper tube in the fixed open set. -/
-theorem corrected_exists : Nonempty (Corrected C) := by
+theorem corrected_profile_exists : ∃ N : Corrected C, Nonempty (SectionData C N) := by
   let b := min (E.D.ρ/4) (1/2)
   have hb : 0<b := lt_min (by linarith [E.D.positive]) (by norm_num)
   have hb' : b≤1 := (min_le_right _ _).trans (by norm_num)
@@ -72,7 +97,7 @@ theorem corrected_exists : Nonempty (Corrected C) := by
   let F := ambient G
   have hfixedCore := ambient_core C G hb' hbr hρ
   have hfixedOther := ambient_retained C G hb' hbr hρ
-  obtain ⟨M⟩ := polar_motion_exists C (d/65) (by positivity)
+  obtain ⟨M,⟨D⟩⟩ := polar_motion_profile_exists C (d/65) (by positivity)
   let L₀ := C.L.push F
   let Q₀ := BluePreferredSystem.single L₀ upperIndex
   have hU (w : Circle) : L₀.tube upperIndex (zeroDisk,w)∈M.U := by
@@ -120,7 +145,28 @@ theorem corrected_exists : Nonempty (Corrected C) := by
     have hb₁ : b≤1/2 := min_le_right _ _
     constructor <;> linarith⟩
   let lon : Disk → Circle := fun z => BlueParallelBand.longitude (t z)
-  refine ⟨⟨Q₀,L,r,hr,hr',hup,?_,?_,hkeep lowerIndex (Or.inl rfl),hkeep redIndex (Or.inr rfl),?_,rad,radpos,radlt,lon,?_⟩⟩
+  suffices hh : ∃ N : Corrected C, N.radius=rad ∧ N.longitude=lon by
+    obtain ⟨N,hNrad,hNlon⟩ := hh
+    let f : ℝ × ℝ → ℝ := fun q => 65*D.f q/E.D.ρ
+    let κ := Real.pi/(20*period BlueParallelBand.P.n)
+    let w₀ : _root_.Circle := BlueParallelBand.longitude BlueSlideDisk.middleTime
+    have hκ : 0<κ := div_pos Real.pi_pos (by have := period_pos BlueParallelBand.P.n; positivity)
+    refine ⟨N,⟨D.k,D.k_pos,D.k_lt,f,((continuous_const.mul D.continuous_f).div_const _),D.η,D.η_pos,?_,κ,hκ,w₀,?_,?_⟩⟩
+    · intro h hh x hx y hy hxy
+      exact (div_lt_div_iff_of_pos_right hρ).mpr (mul_lt_mul_of_pos_left (D.strict_f h hh hx hy hxy) (by norm_num))
+    · intro z
+      rw [hNrad]
+      change 65*M.radius z/E.D.ρ=f _
+      rw [D.radius_eq]
+    · intro z
+      rw [hNlon]
+      change BlueParallelBand.longitude (t z)=w₀*Circle.exp (κ*BluePolarTube.ht D.k z)
+      rw [longitude_exp,show w₀=BlueParallelBand.longitude BlueSlideDisk.middleTime from rfl,longitude_exp,← Circle.exp_add,← D.height_eq]
+      congr 1
+      unfold timeCoord t BlueSlideDisk.middleTime κ
+      simp only
+      field_simp [(period_pos BlueParallelBand.P.n).ne'] <;> ring
+  refine ⟨⟨Q₀,L,r,hr,hr',hup,?_,?_,hkeep lowerIndex (Or.inl rfl),hkeep redIndex (Or.inr rfl),?_,rad,radpos,radlt,lon,?_⟩,rfl,rfl⟩
   · intro j hj x y he
     change F (C.L.tube upperIndex x)=L.tube j y at he
     rw [hkeep j hj,← hfixedOther j (by rcases hj with rfl|rfl <;> decide) y] at he
@@ -183,6 +229,10 @@ theorem corrected_exists : Nonempty (Corrected C) := by
       unfold l
       ring
 
+theorem corrected_exists : Nonempty (Corrected C) := by
+  obtain ⟨N,_⟩ := corrected_profile_exists C
+  exact ⟨N⟩
+
 variable (N : Corrected C)
 
 theorem radius_outside (z : Disk) : N.r<N.radius z := by
@@ -204,6 +254,8 @@ theorem radius_outside (z : Disk) : N.r<N.radius z := by
 
 #print axioms phase_val
 #print axioms meridianDisk_norm
+#print axioms longitude_exp
+#print axioms corrected_profile_exists
 #print axioms corrected_exists
 #print axioms radius_outside
 end KnotGeometry.BlueCorrectedMeridian

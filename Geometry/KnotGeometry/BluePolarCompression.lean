@@ -1,6 +1,6 @@
 import KnotGeometry.BlueNestedPair
 import KnotGeometry.BluePolarTube
-import KnotGeometry.PolarCompression
+import KnotGeometry.PolarProfileOrder
 
 /-! Choose the protected compression with specified polar coordinates.
 The entire restricted actual blue tube is mapped to circular normal
@@ -79,7 +79,22 @@ structure PolarMotion (ε : ℝ) where
   exact_blue : ∀ z w,H (C.L.tube blueIndex (coreMap s s_pos s_lt (z,w)))=sphereEmbed (radius z • w.val+p,height z)
   blue_interior : ∀ t : Torus,H (C.L.tube blueIndex (coreMap s s_pos s_lt t))∈V C
 
-theorem polar_motion_exists (ε : ℝ) (hε : 0<ε) : Nonempty (PolarMotion C ε) := by
+/-- Retain the scalar data of the actual compression, including its
+strict radial order near the original unit circle. -/
+structure ProfileData (radius height : Disk → ℝ) where
+  k : ℝ
+  k_pos : 0<k
+  k_lt : k<1
+  f : ℝ × ℝ → ℝ
+  continuous_f : Continuous f
+  η : ℝ
+  η_pos : 0<η
+  strict_f : ∀ h : ℝ,|h|≤η → StrictMonoOn (fun x => f (1+x,h)) (Icc (-η) η)
+  radius_eq : ∀ z,radius z=f (BluePolarTube.rad k z,BluePolarTube.ht k z)
+  height_eq : ∀ z,height z=BluePolarTube.ht k z
+
+theorem polar_motion_profile_exists (ε : ℝ) (hε : 0<ε) :
+    ∃ M : PolarMotion C ε, Nonempty (ProfileData M.radius M.height) := by
   obtain ⟨e,he,hfit⟩ := chart_fits recenter recenter_supported (open_support C) (disk_support C)
   have hp := puncture_interior C
   obtain ⟨d₀,hd₀,hball⟩ := Metric.isOpen_iff.mp ((V_open C).preimage sphereEmbed_continuous) (p,0) hp
@@ -148,12 +163,25 @@ theorem polar_motion_exists (ε : ℝ) (hε : 0<ε) : Nonempty (PolarMotion C ε
   let U := (annulus recenter e c)ᶜ
   have hU : IsOpen U := (annulus_closed recenter e c).isOpen_compl
   have hfixed (x : Sphere3) (hx : x∈U) : H x=x := H_fixed recenter e he a c ha ha' hc hc' x hx
-  refine ⟨⟨H,U,hU,hu,hl,hr,hfixed,s,hs,hs',rr,hh,hpos,?_,?_,?_,hblue,hblueV⟩⟩
-  · simp [hh,BluePolarTube.ht,zeroDisk,diskOf]
-  · intro z
-    exact (hWz z).2.2.2.2.2.1.trans_le (min_le_right _ _)
-  · intro z
-    exact (hWz z).2.2.2.2.2.2.trans_le (min_le_right _ _)
+  let M : PolarMotion C ε := ⟨H,U,hU,hu,hl,hr,hfixed,s,hs,hs',rr,hh,hpos,
+    by simp [hh,BluePolarTube.ht,zeroDisk,diskOf],
+    fun z => (hWz z).2.2.2.2.2.1.trans_le (min_le_right _ _),
+    fun z => (hWz z).2.2.2.2.2.2.trans_le (min_le_right _ _),hblue,hblueV⟩
+  have hk1 : k<1 := (mul_lt_of_lt_one_left hs E.D.R.s_lt).trans hs'
+  let η := min (e/2) (1/2)
+  have hη : 0<η := lt_min (by positivity) (by norm_num)
+  refine ⟨M,⟨k,hk,hk1,f,hf,η,hη,?_,fun _ => rfl,fun _ => rfl⟩⟩
+  intro h hh x hx y hy hxy
+  have hηe : η≤e/2 := min_le_left _ _
+  have hη1 : η≤1/2 := min_le_right _ _
+  have hm := PolarProfileOrder.profile_strict a c ha ha' hc e he hc' h
+    (by linarith [(abs_le.mp hh).1]) (by linarith [(abs_le.mp hh).2])
+  exact hm (show 1+x∈Icc (0:ℝ) (1+e) from ⟨by linarith [hx.1],by linarith [hx.2]⟩)
+    (show 1+y∈Icc (0:ℝ) (1+e) from ⟨by linarith [hy.1],by linarith [hy.2]⟩) (show 1+x<1+y by linarith)
+
+theorem polar_motion_exists (ε : ℝ) (hε : 0<ε) : Nonempty (PolarMotion C ε) := by
+  obtain ⟨M,_⟩ := polar_motion_profile_exists C ε hε
+  exact ⟨M⟩
 
 /-- The original nested statement is recovered with the original
 preferred outer marking. -/
@@ -208,6 +236,7 @@ theorem polar_nested_exists : Nonempty (PolarNested C) := by
 #print axioms recenter_outer
 #print axioms recenter_zero
 #print axioms recenter_supported
+#print axioms polar_motion_profile_exists
 #print axioms polar_motion_exists
 #print axioms polar_nested_exists
 end KnotGeometry.BluePolarCompression

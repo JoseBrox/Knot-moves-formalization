@@ -182,3 +182,9 @@ import KnotGeometry.BlueCorrectedAssembly
 import KnotGeometry.FramedTubeLongitudePhase
 import KnotGeometry.ProductParallelFilling
 import KnotGeometry.BlueProductCancellation
+import KnotGeometry.PlanarGermExtension
+import KnotGeometry.PolarProfileOrder
+import KnotGeometry.PlanarStereographicGerm
+import KnotGeometry.PlanarAngleGerm
+import KnotGeometry.PolarSectionExtension
+import KnotGeometry.BlueActualCancellation

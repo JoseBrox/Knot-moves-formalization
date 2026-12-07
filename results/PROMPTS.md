@@ -35,6 +35,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 27 | Figure 2 | Construct the planar disk extension, discharge actual blue cancellation, determine surviving framing and identify B; continue P6, P8 and P9. | 27 | 27 |
 | 28 | Figure 2 | Determine the actual survivor framing and identify independent B; continue P6, P8 and P9. | 28 | 28 |
 | 29 | Figure 2 | Prove local meridional degrees and unconditional lower framing, identify B; continue P6, P8 and P9. | 29 | 29 |
+| 30 | Figure 2 | Extend the marked planar graph across faces via certified triangulations, identify actual B; continue P6, P8 and P9. | 30 | 30 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

@@ -213,3 +213,7 @@ import KnotGeometry.MarkedPolygonParameters
 import KnotGeometry.BlueSpliceGraphMatching
 import KnotGeometry.VerticalHeightShear
 import KnotGeometry.BlueSpliceHeightComparison
+import KnotGeometry.PlanarMeshCover
+import KnotGeometry.PlanarMeshSquare
+import KnotGeometry.PlanarMeshGluing
+import KnotGeometry.PlanarMeshRational

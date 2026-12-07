@@ -149,3 +149,4 @@ import KnotGeometry.RedCheckerOpenChart
 import KnotGeometry.BlueRadialExteriorChart
 import KnotGeometry.BlueTwoStageMotion
 import KnotGeometry.BlueSlideExterior
+import KnotGeometry.BlueSlideCore

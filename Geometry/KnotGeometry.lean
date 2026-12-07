@@ -235,3 +235,4 @@ import KnotGeometry.TwoPointSlab
 import KnotGeometry.BlueBandHeightNormalization
 import KnotGeometry.BlueStandardBandCore
 import KnotGeometry.BlueStandardSurvivor
+import KnotGeometry.BlueStandardCancellation

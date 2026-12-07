@@ -1269,3 +1269,9 @@ The generic geometry CI checkpoint export of the preceding main revision `26ddfb
 
 Next: compare the fixed actual survivor with the independently certified near-source polygonal splice by an explicit relative ambient comparison (including attachment and red/twist-box markings), then finish the full peripheral transport to B. P6 actual red comparison, P8 uniform marked-move and global smooth surgery soundness, and P9 independent review/final audit remain open. Figure 2 is incomplete; 33 human prompts, whole-paper cumulative 33.
 
+### Prompt 33 — integrated actual standardized cancellation
+
+`BlueStandardCancellation.actual_standard_cancellation_exists` combines the unconditional actual cancellation, full tube pushforward, fixed explicit standard cores and intrinsic coefficients 0 and +1 in one theorem: actual A surgery is homeomorphic to surgery on a genuine framed tube system on the standard survivor. It does not assert uniqueness of tubular neighborhoods or independent B peripheral equivalence.
+
+The additional module `BlueStandardCancellation.lean` (blob `f3d370678aa1f0de0a34e8f703d5d89f342150cc`) passed local compilation and all eight named axiom checks using the same pinned toolchain and permitted axioms. The combined prompt-33 total is 57 audited named declarations in seven new modules. Both the entire framed tube transport and the coefficient preservation are proved using the actual cancellation witness; the comparison to the independently chosen B tubes remains open. Human-prompt count remains 33.
+

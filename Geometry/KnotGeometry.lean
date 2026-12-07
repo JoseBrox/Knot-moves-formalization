@@ -150,3 +150,4 @@ import KnotGeometry.BlueRadialExteriorChart
 import KnotGeometry.BlueTwoStageMotion
 import KnotGeometry.BlueSlideExterior
 import KnotGeometry.BlueSlideCore
+import KnotGeometry.BlueSlideDisk

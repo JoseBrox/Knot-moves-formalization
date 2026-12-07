@@ -220,3 +220,5 @@ import KnotGeometry.PlanarMeshRational
 import KnotGeometry.PlanarMeshInteger
 import KnotGeometry.PlanarMeshIntegerCertificate
 import KnotGeometry.PlanarMeshArcTransport
+import KnotGeometry.PlanarMeshArcCoverage
+import KnotGeometry.BlueSlideCoreUnion

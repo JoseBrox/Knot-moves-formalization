@@ -1241,3 +1241,14 @@ The missing prerequisite objects through `BlueSlideCore` were rebuilt locally (i
 
 Next: standardize the two full legs in the exact graph-disk collar via supported ambient fibre maps and compare the resulting band region with the certified near-source polygonal splice; retain the complementary arcs, red and twist-box markings. Then establish full framed peripheral transport, P6 actual red comparison, P8 uniform marked-move and global smooth surgery soundness, and P9 independent review and final audit. Figure 2 remains incomplete, human prompts 32, whole-paper cumulative 32.
 
+## Prompt 32 — supported full-band planarization
+
+`BlueBandStrip` proves strict positivity of the full-band affine height slope, the uniform height bound 2/25, the interior x bounds and both exact endpoint fibres at x=30. `BlueBandPlanarize` constructs an explicit supported ambient homeomorphism of three-space in the straightened graph-disk chart, sending the whole central band (including both full legs) to the plane x=30, with exact y and height coordinates. Its support is confined to 20<x<40, 2200/23<y<200, |z|<1/10; the entire original retained A strands are fixed pointwise. This supplies the planarization needed after recentering, not yet the ambient comparison to the independently certified splice or a framed peripheral identification.
+
+Both new handwritten modules compiled locally with Lean 4.19.0, pinned Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, `lean -j 1`. All 17 named axiom checks (6+11) reported only `propext`, `Classical.choice`, and `Quot.sound`. Exact checked source blobs:
+
+- `BlueBandStrip.lean`: `688afaceb84278f026fc48ce135db3390e9c679b`.
+- `BlueBandPlanarize.lean`: `fb2e74a8fe6c65ee6b23909219142373c5061f1a`.
+
+The prompt-32 total is now 30 locally kernel-audited named declarations in four new modules; no fresh aggregate CI success is claimed. The planarization uses continuous clipped inverse band coordinates and a supported piecewise-linear fibre warp, not a smooth diffeomorphism. Next extend the chart comparison to the sphere, standardize the two planar legs and attaching intervals relative to the retained strands, then identify the resulting marked geometry with the near-source polygonal splice and establish full framed peripheral transport. P6/P8/P9 remain open. No new human task prompt was counted.
+

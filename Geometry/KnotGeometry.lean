@@ -227,3 +227,5 @@ import KnotGeometry.BlueUpperParallelTransport
 import KnotGeometry.BlueRecenteredBand
 import KnotGeometry.BlueFullRadialLeg
 import KnotGeometry.BlueRecenteredCore
+import KnotGeometry.BlueBandStrip
+import KnotGeometry.BlueBandPlanarize

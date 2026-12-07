@@ -277,6 +277,8 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueRecenteredBand.olean KnotGeometry/BlueRecenteredBand.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueFullRadialLeg.olean KnotGeometry/BlueFullRadialLeg.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueRecenteredCore.olean KnotGeometry/BlueRecenteredCore.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueBandStrip.olean KnotGeometry/BlueBandStrip.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueBandPlanarize.olean KnotGeometry/BlueBandPlanarize.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -460,6 +462,8 @@ jobs:
                        "BlueRecenteredBand.band_outside", "BlueRecenteredBand.band_inside_coordinates", "BlueRecenteredBand.recentered_bounds", "BlueRecenteredBand.recentered_band",
                        "BlueFullRadialLeg.central_upper", "BlueFullRadialLeg.fullLeg_radial", "BlueFullRadialLeg.stretch_range", "BlueFullRadialLeg.stretch_surjective", "BlueFullRadialLeg.moved_band",
                        "BlueRecenteredCore.phase_range", "BlueRecenteredCore.lower_param_iff", "BlueRecenteredCore.moved_upper", "BlueRecenteredCore.moved_remainder", "BlueRecenteredCore.modelQ_onto", "BlueRecenteredCore.moved_leg_at", "BlueRecenteredCore.moved_leg", "BlueRecenteredCore.moved_core_union",
+                       "BlueBandStrip.strip_continuous", "BlueBandStrip.slope_pos", "BlueBandStrip.height_bound", "BlueBandStrip.strip_inner", "BlueBandStrip.strip_start", "BlueBandStrip.strip_finish",
+                       "BlueBandPlanarize.qClip_at", "BlueBandPlanarize.vClip_at", "BlueBandPlanarize.aRaw_bounds", "BlueBandPlanarize.aRaw_continuous", "BlueBandPlanarize.centerX_continuous", "BlueBandPlanarize.centerX_bounds", "BlueBandPlanarize.centerX_off", "BlueBandPlanarize.planarize_fixed", "BlueBandPlanarize.planarize_strip", "BlueBandPlanarize.planarize_physical", "BlueBandPlanarize.planarize_retained",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

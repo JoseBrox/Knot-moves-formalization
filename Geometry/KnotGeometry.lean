@@ -165,3 +165,8 @@ import KnotGeometry.BlueNestedPair
 import KnotGeometry.CoreFillingInnerCoordinates
 import KnotGeometry.BlueNestedCoordinates
 import KnotGeometry.BlueNestedAssembly
+import KnotGeometry.BluePeripheralSource
+import KnotGeometry.PlateauPointTransport
+import KnotGeometry.BluePolarTube
+import KnotGeometry.PolarCompression
+import KnotGeometry.BluePolarCompression

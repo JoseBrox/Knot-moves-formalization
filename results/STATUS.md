@@ -994,3 +994,20 @@ The seven exact modules passed local Lean 4.19.0 (one thread) with 39 named `#pr
 The preceding main geometry CI run [47735148223](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47735148223) was still in progress when checked; the preceding certificate, relative-isotopy and uniform closed-family audits passed. The new aggregate check remains pending. Prompt 25 is the substantive task; its technical continuation does not increment the count.
 
 Next derive the actual peripheral coordinates of the exchanged blue tube, including the zero-framed parallel's identification in the exchanged torus. Prove its filling restores the original outer torus relative to the exchanged boundary, then establish the surviving lower framing and complete B comparison. The red output comparison, uniform marked-move and smooth filling soundness, and final independent review remain open. No source diagram or completion gate has changed.
+
+
+### Prompt 25 technical continuation — exact polar parametrization of the full transported blue tube
+
+`BluePeripheralSource` proves the actual blue normalization correction vanishes and identifies the original full blue product tube and the upper marked section's exact normal coordinates. `PlateauPointTransport` supplies exact translation on an inner disk and identity on an outer annulus. `BluePolarTube` computes the complete stereographic polar tube, with a uniform small-radius profile, and `PolarCompression` proves the protected compression's exact positive polar profile. `BluePolarCompression.polar_nested_exists` constructs a full actual nested system whose entire blue parametrization has circular sections about the upper puncture, with positive radius and the original angular parameter, preserving both surviving tubes and the concentrically restricted upper tube. This is a geometric parametrization theorem, not yet cancellation in the upper peripheral marking.
+
+Five further modules passed local pinned Lean 4.19.0 with `lean -j 1 -o .lake/build/lib/lean/KnotGeometry/<Module>.olean KnotGeometry/<Module>.lean`. All 28 named `#print axioms` checks returned only `propext`, `Classical.choice`, `Quot.sound`; source hashes matched the published blobs. Exact verified Git blobs:
+
+- `BluePeripheralSource.lean`: 6 named audits; `be58fbb6f368ecd8471953fb8394977357b75777`.
+- `PlateauPointTransport.lean`: 6 named audits; `da637d1954fbe0171f6e531d4b252d406d61ad64`.
+- `BluePolarTube.lean`: 5 named audits; `3ee34d139a9c93c8fc78325247e765f2ada9e551`.
+- `PolarCompression.lean`: 6 named audits; `b648050807d989b935865f4da9da5ace54d0d124`.
+- `BluePolarCompression.lean`: 5 named audits; `368c611ab274f4a215098bd9b62c14dd49361964`.
+
+Prompt 25 cumulative: **67 named audits in twelve modules** (39 recovered + 28 new). The interruption continuation adds no human task prompt. Aggregate CI on the newly integrated revision remains to be confirmed. No source diagram or completion gate changed.
+
+Next convert the exact circular-section tube to the original upper normal chart, with a boundary-relative supported comparison; identify the exchanged blue filling's meridian and longitude and prove relative restoration of the upper torus. The upper marked section formula in `BluePeripheralSource.upper_section` and the inverse rounded/straightened chart give concrete coordinates for this comparison. Then establish the surviving preferred framing and identify independent B. P6's actual red replacement comparison with independent D, P8's marked-move and uniform smooth surgery soundness, and P9's independent source review/final audit remain open.

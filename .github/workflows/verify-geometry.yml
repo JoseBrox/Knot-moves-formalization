@@ -207,6 +207,11 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/CoreFillingInnerCoordinates.olean KnotGeometry/CoreFillingInnerCoordinates.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueNestedCoordinates.olean KnotGeometry/BlueNestedCoordinates.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueNestedAssembly.olean KnotGeometry/BlueNestedAssembly.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BluePeripheralSource.olean KnotGeometry/BluePeripheralSource.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/PlateauPointTransport.olean KnotGeometry/PlateauPointTransport.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BluePolarTube.olean KnotGeometry/BluePolarTube.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/PolarCompression.olean KnotGeometry/PolarCompression.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BluePolarCompression.olean KnotGeometry/BluePolarCompression.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -327,7 +332,12 @@ jobs:
                        "BlueNestedPair.Q", "BlueNestedPair.puncture_interior", "BlueNestedPair.nested_exists", "BlueNestedPair.retained_avoids",
                        "CoreFillingInnerCoordinates.innerPoint", "CoreFillingInnerCoordinates.model_inner",
                        "BlueNestedCoordinates.blueCoord_value", "BlueNestedCoordinates.blueCoord_continuous", "BlueNestedCoordinates.blueCoord_open", "BlueNestedCoordinates.blueTube", "BlueNestedCoordinates.outside", "BlueNestedCoordinates.exchanged_inside", "BlueNestedCoordinates.exchanged_inverse", "BlueNestedCoordinates.localFilling", "BlueNestedCoordinates.local_boundary",
-                       "BlueNestedAssembly.inner_value", "BlueNestedAssembly.outside_cut", "BlueNestedAssembly.retainedPort", "BlueNestedAssembly.removed_eq", "BlueNestedAssembly.split", "BlueNestedAssembly.exact_boundary", "BlueNestedAssembly.localChange_outer", "BlueNestedAssembly.actualReduction"):
+                       "BlueNestedAssembly.inner_value", "BlueNestedAssembly.outside_cut", "BlueNestedAssembly.retainedPort", "BlueNestedAssembly.removed_eq", "BlueNestedAssembly.split", "BlueNestedAssembly.exact_boundary", "BlueNestedAssembly.localChange_outer", "BlueNestedAssembly.actualReduction",
+                       "BluePeripheralSource.reference_blue", "BluePeripheralSource.blue_correction_zero", "BluePeripheralSource.adjust_zero", "BluePeripheralSource.actual_blue", "BluePeripheralSource.blue_exact_product", "BluePeripheralSource.upper_section",
+                       "PlateauPointTransport.plateau_lipschitz", "PlateauPointTransport.contracts", "PlateauPointTransport.move", "PlateauPointTransport.move_small", "PlateauPointTransport.move_off", "PlateauPointTransport.inverse_off",
+                       "BluePolarTube.profile_uniform", "BluePolarTube.denom_pos", "BluePolarTube.rad_pos", "BluePolarTube.polar_value", "BluePolarTube.profile_continuousAt",
+                       "PolarCompression.profile_pos", "PolarCompression.motion_turn", "PolarCompression.motion_positive_ray", "PolarCompression.profile_continuous", "PolarCompression.profile_center_bound", "PolarCompression.H_polar",
+                       "BluePolarCompression.recenter_inner", "BluePolarCompression.recenter_outer", "BluePolarCompression.recenter_zero", "BluePolarCompression.recenter_supported", "BluePolarCompression.polar_nested_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

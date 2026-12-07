@@ -672,3 +672,20 @@ No additional challenge prompt is counted. New `BlueSlideDisk.lean` (exact Git b
 ### Prompt 24 — technical resumption: full framed disk clearance and exact puncture
 
 No additional challenge prompt is counted. Single-threaded local Lean 4.19.0 accepted all 7 named audits of `FramedTubeRestrictionAt.lean` (exact Git blob `d549224e098c298c1b9a7dce04dad80adeee1f6a`) and all 6 of `BlueDiskNeighborhood.lean` (exact Git blob `9f1c6a7d29deee0a4b6993be726f503f1fce4246`) with permitted axioms only. Generic indexed radial restriction preserves the actual filling and every core parametrization, leaving all other tubes pointwise unchanged. Applied twice to the actual restored band-sum system, it yields complete lower and red framed-tube clearance of the compact blue graph disk, with unchanged upper and blue tubes and exactly one upper-core intersection. This establishes the geometric clearance needed for a relative meridian compression; it does not identify the full meridian-pair tube coordinates or the B filling. Prompt 24 accepted total: 134. Aggregate CI audit remains pending.
+
+
+### Prompt 24 — technical resumption: actual relative meridian compression
+
+`BlueDiskCompression.relative_compression` proves, for the actual cleared restored m=0 band-sum system, that an ambient homeomorphism compresses the entire blue graph disk into any open neighborhood of its unique upper puncture, fixing the entire upper core and both surviving lower/red framed tubes pointwise. The supported cylinder lies in the complement of both surviving tubes and the nonlocal upper-core points. The proof uses an explicit strictly increasing radial homeomorphism, height interpolation, a sphere chart recentered on the puncture, compact separation, and exact source coordinates. This is a relative topological compression, not yet a comparison of the upper/blue parametrized surgery tubes or their framings.
+
+The five new modules passed single-threaded local Lean 4.19.0 with 27 named `#print axioms` audits, each using only `propext`, `Classical.choice`, and `Quot.sound`. Exact checked Git blobs:
+
+- `MeridianDiskCompression.lean`: 8 named audits; `c214b7acc5e750cfeee8db59fe2ceebb1b5966cb`.
+- `MeridianCompressionCylinder.lean`: 4 named audits; `f522660a669ffb38c32ffca9945a3ac03919aa31`.
+- `MeridianCompressionAmbient.lean`: 6 named audits; `08c4077a455b273ab5263438c32428d276755aed`.
+- `BlueCompressionClearance.lean`: 8 named audits; `27aba1e11053d2343e2ac351482a5d4adc5e1f72`.
+- `BlueDiskCompression.lean`: 1 named audits; `1014301dbcc0c6ba4d9fc48e24d0b13df35d173b`.
+
+The pinned Mathlib revision and exported archives were restored with checksums verified; the 12 previously accepted prompt-24 modules were rechecked without counting them again. Source snapshot: [47732662030](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47732662030), artifact 16022221530. The preceding aggregate geometry audit [47731638647](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47731638647) succeeded on `35be73fe7f4ccfe525b148288b654d19967acda8`. The new aggregate CI audit is pending. No new challenge prompt is counted; prompt 24 accepted total: **161** named declarations.
+
+Next establish the compression-to-cancellation comparison of the full transported upper/blue framed tubes (not just their cores), including the exact meridian parametrization, zero-framing compatibility and relative cancellation; compute the surviving preferred framing coefficient and identify the complete result with independent B. Then finish the red ambient comparison to independent D, uniform marked-move soundness and compatible global smooth surgery structures, and the final independent review. The m=0 topological result does not prove any of these remaining obligations.

@@ -153,3 +153,8 @@ import KnotGeometry.BlueSlideCore
 import KnotGeometry.BlueSlideDisk
 import KnotGeometry.FramedTubeRestrictionAt
 import KnotGeometry.BlueDiskNeighborhood
+import KnotGeometry.MeridianDiskCompression
+import KnotGeometry.MeridianCompressionCylinder
+import KnotGeometry.MeridianCompressionAmbient
+import KnotGeometry.BlueCompressionClearance
+import KnotGeometry.BlueDiskCompression

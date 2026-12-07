@@ -239,6 +239,13 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/CurtainCells.olean KnotGeometry/CurtainCells.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/AnnularDegreeGrid.olean KnotGeometry/AnnularDegreeGrid.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/ActualMixedGrid.olean KnotGeometry/ActualMixedGrid.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/AnnularCellShrink.olean KnotGeometry/AnnularCellShrink.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/CurtainVertexNormal.olean KnotGeometry/CurtainVertexNormal.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/CurtainNormalDegree.olean KnotGeometry/CurtainNormalDegree.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/MixedMeridianDegree.olean KnotGeometry/MixedMeridianDegree.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/ActualMixedDegrees.olean KnotGeometry/ActualMixedDegrees.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueMeridianCharacter.olean KnotGeometry/BlueMeridianCharacter.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueMutualZero.olean KnotGeometry/BlueMutualZero.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -392,6 +399,13 @@ jobs:
                        "CurtainCells.parameter_join", "CurtainCells.parameter_closed", "CurtainCells.parameter_first", "CurtainCells.parameter_second", "CurtainCells.parameter_vertex", "CurtainCells.longitude_sum",
                        "AnnularDegreeGrid.cell_hit", "AnnularDegreeGrid.cell_join", "AnnularDegreeGrid.filled", "AnnularDegreeGrid.outer_degree", "AnnularDegreeGrid.puncture_sum",
                        "ActualMixedGrid.upperModel", "ActualMixedGrid.lowerModel", "ActualMixedGrid.top_lift", "ActualMixedGrid.upper_top_lift", "ActualMixedGrid.lower_top_lift",
+                       "AnnularCellShrink.cellPoint_continuous", "AnnularCellShrink.smallXY_inside", "AnnularCellShrink.smallXY_ne", "AnnularCellShrink.shrink_circulation",
+                       "CurtainVertexNormal.horizontal_coords", "CurtainVertexNormal.normal_real", "CurtainVertexNormal.center_imag", "CurtainVertexNormal.normal_ne", "CurtainVertexNormal.tube_value",
+                       "CurtainNormalDegree.small_exists", "CurtainNormalDegree.target_degree", "CurtainNormalDegree.normal_agrees", "CurtainNormalDegree.normal_degree",
+                       "MixedMeridianDegree.cell_degree",
+                       "ActualMixedDegrees.upper_local_cert", "ActualMixedDegrees.lower_local_cert", "ActualMixedDegrees.upper_signed_cells", "ActualMixedDegrees.lower_signed_cells", "ActualMixedDegrees.upper_puncture", "ActualMixedDegrees.lower_puncture", "ActualMixedDegrees.outer_zero", "ActualMixedDegrees.upper_outer_zero", "ActualMixedDegrees.lower_outer_zero",
+                       "BlueMeridianCharacter.core_value", "BlueMeridianCharacter.fromPolygon_continuous", "BlueMeridianCharacter.character_continuous", "BlueMeridianCharacter.adjust_radial", "BlueMeridianCharacter.meridian_law",
+                       "BlueMutualZero.cross_boundary_zero", "BlueMutualZero.upper_in_lower_zero", "BlueMutualZero.lower_in_upper_zero", "BlueMutualZero.mutual_zero", "BlueMutualZero.lower_preferred", "BlueMutualZero.actual_framed_cancellation_exists",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

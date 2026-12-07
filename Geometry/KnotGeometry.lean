@@ -197,3 +197,10 @@ import KnotGeometry.ActualMixedCurtain
 import KnotGeometry.CurtainCells
 import KnotGeometry.AnnularDegreeGrid
 import KnotGeometry.ActualMixedGrid
+import KnotGeometry.AnnularCellShrink
+import KnotGeometry.CurtainVertexNormal
+import KnotGeometry.CurtainNormalDegree
+import KnotGeometry.MixedMeridianDegree
+import KnotGeometry.ActualMixedDegrees
+import KnotGeometry.BlueMeridianCharacter
+import KnotGeometry.BlueMutualZero

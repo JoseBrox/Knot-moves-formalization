@@ -1,8 +1,8 @@
-# Active handoff — Figure 2, prompt 28
+# Active handoff — Figure 2, prompt 29
 
 Read this alongside [WORKFLOW.md](../WORKFLOW.md), the first 45 lines of [PLAN.md](PLAN.md) and the scorecard in [README.md](../README.md). Historical detail: [STATUS.md](../results/STATUS.md), [PROMPTS.md](../results/PROMPTS.md), [Geometry README](../Geometry/README.md). Do not load those large append-only documents wholesale into a model context. Verify current main and review head SHAs before use.
 
-**Status:** Figure 2 not complete. Human task prompts: 28 (whole-paper cumulative 28). Technical interruption resumptions are not counted. No source transcription changed. Acceptance: every integer m, faithful independently reviewed source diagrams, actual geometric move soundness, framing transport, independently defined compatible smooth surgery manifolds, audited final theorem; no placeholders, extra axioms, native decision procedures or assumptions equivalent to the target.
+**Status:** Figure 2 not complete. Human task prompts: 29 (whole-paper cumulative 29). Technical interruption resumptions are not counted. No source transcription changed. Acceptance: every integer m, faithful independently reviewed source diagrams, actual geometric move soundness, framing transport, independently defined compatible smooth surgery manifolds, audited final theorem; no placeholders, extra axioms, native decision procedures or assumptions equivalent to the target.
 
 ## Accepted since prompt 20
 
@@ -179,9 +179,25 @@ Five further modules contribute 26 new named local kernel audits, all using only
 
 Local Lean 4.19.0 with `lean -j 1` was reused; the five individual modules compiled successfully. The new aggregate CI audit is pending.
 
+## Prompt 29 — unconditional actual survivor framing
+
+`BlueMutualZero.actual_framed_cancellation_exists` now gives unconditional actual m=0 A cancellation with both intrinsic surviving coefficients: lower 0 and red +1. `AnnularCellShrink` preserves the oriented phase circulation on a smaller square about each puncture, including the cyclic seam. `CurtainVertexNormal` identifies the exact physical transverse coordinates in the actual target vertex frame, despite unequal incoming and outgoing source slopes. `CurtainNormalDegree` and `MixedMeridianDegree` prove the signed meridian circulation by a continuous real phase correction. `ActualMixedDegrees` checks all eight upper-under-lower and four lower-under-upper local certificates and derives zero annular degree in both directions. `BlueMeridianCharacter` transports the actual normalized exterior character to the original polygon core complement, proving the exact fixed-longitude meridian law using the radial retraction and the phase of the preferred-framing adjustment. `BlueMutualZero.mutual_zero` establishes both initial cross-longitude exponents for every admissible m=0 source; `lower_preferred` therefore proves the actual transported lower coefficient 0 without an additional linking hypothesis. The final theorem retains both actual survivor tube parametrizations. This closes the missing intrinsic framing obligation of actual cancellation, but is not yet a framed A-to-B identification or a uniform smooth theorem.
+
+Seven further modules contribute 34 new named local kernel audits, all using only permitted axioms. Exact local-checked and uploaded Git blobs:
+
+- `AnnularCellShrink.lean`: 4 named audits; `d3affb00c726abfe1ccc8bb9b05c6df4ef490625`.
+- `CurtainVertexNormal.lean`: 5 named audits; `c41154d2f9e809df854158395ea1348e4aa5f11c`.
+- `CurtainNormalDegree.lean`: 4 named audits; `295ffe61c9966162932c5bf056f1b91be93f38fa`.
+- `MixedMeridianDegree.lean`: 1 named audits; `f316a0734ad04a3cb6af7c6ac7f9bd73538e646d`.
+- `ActualMixedDegrees.lean`: 9 named audits; `53710d78b1029308f08a54441edbe24c79954537`.
+- `BlueMeridianCharacter.lean`: 5 named audits; `810e09972f13a9011c881f76f354560d5714896e`.
+- `BlueMutualZero.lean`: 6 named audits; `06236612889fd3ceb3280d76c837121197fc90b8`.
+
+The preceding full geometry CI audit [47755088344](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47755088344) passed (as did the other three prompt-28 workflows). The local toolchain was restored from the checksummed offline Lean 4.19.0 and Mathlib archives; Mathlib revision `c44e0c8ee63ca166450922a373c7409c5d26b00b` was verified. Exact main source snapshot exported on `infra/p29-source`, commit `a3984817a757e73f57d57918ef90c3e23946b7d6`, [run 47878971999](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47878971999); archive checksum verified. Reused compiled prerequisite objects and rebuilt missing dependencies through `BlueSurvivorFraming`; used direct `lean -j 1` with explicit LEAN_PATH after Lake attempted an unnecessary dependency clone. All seven new files compiled and their named axioms were checked. No full fresh local aggregate build is claimed; the new aggregate CI audit is pending.
+
 ## Next dependency order
 
-1. **Actual A-to-B identification.** evaluate the local cell circulations by the actual normal meridian coordinates, transport normalized exterior characters to the two polygon core complements, and combine the verified annular degree identity with the signed puncture sums. This will discharge `MutualZero E` and give the lower coefficient 0. Then identify the surviving actual band-sum link and transported framing with independent B. Actual cancellation and the red coefficient +1 are unconditional; lower coefficient 0 remains conditional on `MutualZero E`. This is not yet a framed A-to-B theorem or smooth theorem.
+1. **Actual A-to-B identification.** the actual upper/blue cancellation and both surviving intrinsic coefficients are proved unconditionally at m=0. Use the actual restored lower-core decomposition and near-source splice witness (`BlueSlideCore.restored_core_cases`, `code/check_blue_splice.py`) to construct a relative ambient identification of the whole survivor link with independently realized B, preserving the red component and box marking. Match the actual framed peripheral parametrizations or prove the requisite relative filling comparison; numerical coefficient equality alone is not that comparison. The actual m=0 result is topological; the independent B comparison and smooth uniform theorem remain open.
 2. **Actual C-to-D.** `RedCheckerOpenChart` proves exact central checker fibres and their open ambient coordinates. Construct marked ambient comparisons of the complementary planar graph/transition collars, then match the seven moves to independent D. Preserve the box and framing data. The different independent polygon drawings preclude simply asserting equality outside a common region.
 3. **Uniform P8.** `SupportedReidemeister` proves compactly supported smooth local R1/R2/R3 motions. Match the actual marked regions and fixed complementary strands, and prove rerouting soundness. Glue fixed-collar all-integer braid into every panel, prove preferred framing transport, independently build compatible global smooth surgery atlases and verify both directions of smoothness. The topological tube transports are not automatically smooth. P9 must succeed before freezing the Figure 2 score or beginning the whole-paper phase.
 

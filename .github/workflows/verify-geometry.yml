@@ -5,6 +5,8 @@ on:
       - 'Geometry/**'
       - 'Lean/**'
       - 'code/check_realized_disks.py'
+      - 'code/check_blue_splice.py'
+      - 'code/check_blue_faces.py'
       - '.github/workflows/verify-geometry.yml'
   workflow_dispatch:
 permissions:
@@ -16,7 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Check realized crossing-disk controls
-        run: python3 code/check_realized_disks.py
+        run: |
+          python3 code/check_realized_disks.py
+          python3 code/check_blue_faces.py
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -249,6 +253,12 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/FlatPolygonCheck.olean KnotGeometry/FlatPolygonCheck.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueSpliceData.olean KnotGeometry/BlueSpliceData.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueSpliceRealization.olean KnotGeometry/BlueSpliceRealization.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/MarkedCircleSubdivision.olean KnotGeometry/MarkedCircleSubdivision.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/MarkedProjectionMatching.olean KnotGeometry/MarkedProjectionMatching.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/MarkedPolygonParameters.olean KnotGeometry/MarkedPolygonParameters.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueSpliceGraphMatching.olean KnotGeometry/BlueSpliceGraphMatching.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/VerticalHeightShear.olean KnotGeometry/VerticalHeightShear.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueSpliceHeightComparison.olean KnotGeometry/BlueSpliceHeightComparison.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -412,6 +422,12 @@ jobs:
                        "FlatPolygonCheck.key_eq", "FlatPolygonCheck.check_flat", "FlatPolygonCheck.flat_good",
                        "BlueSpliceData.splice_sizes", "BlueSpliceData.splice_word", "BlueSpliceData.splice_positive", "BlueSpliceData.rows_eq",
                        "BlueSpliceRealization.splice_check", "BlueSpliceRealization.splice_realized",
+                       "MarkedCircleSubdivision.value_injective", "MarkedCircleSubdivision.value_surjective", "MarkedCircleSubdivision.toTarget_continuous", "MarkedCircleSubdivision.reparam", "MarkedCircleSubdivision.reparam_vertex",
+                       "MarkedProjectionMatching.collision_iff", "MarkedProjectionMatching.same_fibres", "MarkedProjectionMatching.rangeEquiv_value", "MarkedProjectionMatching.graphHomeo", "MarkedProjectionMatching.graphHomeo_value",
+                       "MarkedPolygonParameters.curve_vertex", "MarkedPolygonParameters.marked_complete", "MarkedPolygonParameters.param", "MarkedPolygonParameters.visit_iff",
+                       "BlueSpliceGraphMatching.label_match", "BlueSpliceGraphMatching.positive_match", "BlueSpliceGraphMatching.matching", "BlueSpliceGraphMatching.graph", "BlueSpliceGraphMatching.graph_value", "BlueSpliceGraphMatching.projected_range",
+                       "VerticalHeightShear.extend_difference", "VerticalHeightShear.shear", "VerticalHeightShear.ambient_lift",
+                       "BlueSpliceHeightComparison.height_certificate", "BlueSpliceHeightComparison.marked_height", "BlueSpliceHeightComparison.difference_fibres", "BlueSpliceHeightComparison.height_shear", "BlueSpliceHeightComparison.ambient_from_planar",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

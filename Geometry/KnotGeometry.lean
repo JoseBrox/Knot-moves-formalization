@@ -207,3 +207,9 @@ import KnotGeometry.BlueMutualZero
 import KnotGeometry.FlatPolygonCheck
 import KnotGeometry.BlueSpliceData
 import KnotGeometry.BlueSpliceRealization
+import KnotGeometry.MarkedCircleSubdivision
+import KnotGeometry.MarkedProjectionMatching
+import KnotGeometry.MarkedPolygonParameters
+import KnotGeometry.BlueSpliceGraphMatching
+import KnotGeometry.VerticalHeightShear
+import KnotGeometry.BlueSpliceHeightComparison

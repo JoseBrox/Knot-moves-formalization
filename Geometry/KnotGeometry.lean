@@ -176,3 +176,9 @@ import KnotGeometry.BlueUpperChartGerms
 import KnotGeometry.BlueUpperChartExact
 import KnotGeometry.BlueUpperGermMotion
 import KnotGeometry.BlueUpperBoxPlacement
+import KnotGeometry.BlueCorrectedMeridian
+import KnotGeometry.BlueCorrectedCoordinates
+import KnotGeometry.BlueCorrectedAssembly
+import KnotGeometry.FramedTubeLongitudePhase
+import KnotGeometry.ProductParallelFilling
+import KnotGeometry.BlueProductCancellation

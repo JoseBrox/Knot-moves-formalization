@@ -217,3 +217,6 @@ import KnotGeometry.PlanarMeshCover
 import KnotGeometry.PlanarMeshSquare
 import KnotGeometry.PlanarMeshGluing
 import KnotGeometry.PlanarMeshRational
+import KnotGeometry.PlanarMeshInteger
+import KnotGeometry.PlanarMeshIntegerCertificate
+import KnotGeometry.PlanarMeshArcTransport

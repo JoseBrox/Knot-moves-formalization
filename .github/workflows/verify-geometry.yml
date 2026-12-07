@@ -265,6 +265,9 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PlanarMeshSquare.olean KnotGeometry/PlanarMeshSquare.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PlanarMeshGluing.olean KnotGeometry/PlanarMeshGluing.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PlanarMeshRational.olean KnotGeometry/PlanarMeshRational.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/PlanarMeshInteger.olean KnotGeometry/PlanarMeshInteger.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/PlanarMeshIntegerCertificate.olean KnotGeometry/PlanarMeshIntegerCertificate.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/PlanarMeshArcTransport.olean KnotGeometry/PlanarMeshArcTransport.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -438,6 +441,9 @@ jobs:
                        "PlanarMeshSquare.motion_ne", "PlanarMeshSquare.boundary_degree", "PlanarMeshSquare.closed_cover",
                        "PlanarMeshGluing.face_range", "PlanarMeshGluing.common_support", "PlanarMeshGluing.independent_weights", "PlanarMeshGluing.evaluate_injective", "PlanarMeshGluing.range_hulls", "PlanarMeshGluing.eval_onto", "PlanarMeshGluing.boundary_weights", "PlanarMeshGluing.ambient_exists",
                        "PlanarMeshRational.determinant_cast", "PlanarMeshRational.independent_det", "PlanarMeshRational.separator_of_valid", "PlanarMeshRational.certificate_sound",
+                       "PlanarMeshInteger.gap_valid", "PlanarMeshInteger.testLine_sound", "PlanarMeshInteger.checkTree_sound", "PlanarMeshInteger.crossCheck_sound", "PlanarMeshInteger.separated_branch", "PlanarMeshInteger.unscale_valid",
+                       "PlanarMeshIntegerCertificate.edgeBalance_merge", "PlanarMeshIntegerCertificate.meshBalance_merge", "PlanarMeshIntegerCertificate.radix_perm", "PlanarMeshIntegerCertificate.perm_of_radix_eq", "PlanarMeshIntegerCertificate.det_from_rows", "PlanarMeshIntegerCertificate.tree_branch_check", "PlanarMeshIntegerCertificate.rowDet_branch", "PlanarMeshIntegerCertificate.balance_of_labels", "PlanarMeshIntegerCertificate.perm_of_sorted_eq", "PlanarMeshIntegerCertificate.det_unscale", "PlanarMeshIntegerCertificate.separation_of_tree", "PlanarMeshIntegerCertificate.certificate",
+                       "PlanarMeshArcTransport.edgeWeights_mem", "PlanarMeshArcTransport.evaluate_edge", "PlanarMeshArcTransport.ambient_affine_edges", "PlanarMeshArcTransport.reparam_sample_of_time", "PlanarMeshArcTransport.marked_arc",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

@@ -200,6 +200,13 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/MeridianCompressionAmbient.olean KnotGeometry/MeridianCompressionAmbient.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueCompressionClearance.olean KnotGeometry/BlueCompressionClearance.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueDiskCompression.olean KnotGeometry/BlueDiskCompression.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/ProtectedMeridianCompression.olean KnotGeometry/ProtectedMeridianCompression.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/ProtectedCompressionAmbient.olean KnotGeometry/ProtectedCompressionAmbient.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueProtectedCompression.olean KnotGeometry/BlueProtectedCompression.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueNestedPair.olean KnotGeometry/BlueNestedPair.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/CoreFillingInnerCoordinates.olean KnotGeometry/CoreFillingInnerCoordinates.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueNestedCoordinates.olean KnotGeometry/BlueNestedCoordinates.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueNestedAssembly.olean KnotGeometry/BlueNestedAssembly.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -313,7 +320,14 @@ jobs:
                        "MeridianCompressionCylinder.cylHomeo", "MeridianCompressionCylinder.cyl_boundary", "MeridianCompressionCylinder.cyl_axis", "MeridianCompressionCylinder.cyl_middle",
                        "MeridianCompressionAmbient.chart", "MeridianCompressionAmbient.chart_fits", "MeridianCompressionAmbient.compress", "MeridianCompressionAmbient.compress_fixed", "MeridianCompressionAmbient.compress_axis", "MeridianCompressionAmbient.compress_disk",
                        "BlueCompressionClearance.upperBad_compact", "BlueCompressionClearance.upperBad_avoids", "BlueCompressionClearance.upper_good", "BlueCompressionClearance.protected_compact", "BlueCompressionClearance.protected_avoids", "BlueCompressionClearance.disk_image", "BlueCompressionClearance.open_support", "BlueCompressionClearance.disk_support",
-                       "BlueDiskCompression.relative_compression"):
+                       "BlueDiskCompression.relative_compression",
+                       "ProtectedMeridianCompression.motion", "ProtectedMeridianCompression.motion_inner", "ProtectedMeridianCompression.motion_boundary", "ProtectedMeridianCompression.motion_height", "ProtectedMeridianCompression.radial_lower", "ProtectedMeridianCompression.motion_middle_bound",
+                       "ProtectedCompressionAmbient.annulus_closed", "ProtectedCompressionAmbient.H", "ProtectedCompressionAmbient.H_fixed", "ProtectedCompressionAmbient.axis_off", "ProtectedCompressionAmbient.H_disk_bound",
+                       "BlueProtectedCompression.disk_rep", "BlueProtectedCompression.puncture_value", "BlueProtectedCompression.blue_core_disk", "BlueProtectedCompression.annulus_avoids", "BlueProtectedCompression.relative_open_fixed",
+                       "BlueNestedPair.Q", "BlueNestedPair.puncture_interior", "BlueNestedPair.nested_exists", "BlueNestedPair.retained_avoids",
+                       "CoreFillingInnerCoordinates.innerPoint", "CoreFillingInnerCoordinates.model_inner",
+                       "BlueNestedCoordinates.blueCoord_value", "BlueNestedCoordinates.blueCoord_continuous", "BlueNestedCoordinates.blueCoord_open", "BlueNestedCoordinates.blueTube", "BlueNestedCoordinates.outside", "BlueNestedCoordinates.exchanged_inside", "BlueNestedCoordinates.exchanged_inverse", "BlueNestedCoordinates.localFilling", "BlueNestedCoordinates.local_boundary",
+                       "BlueNestedAssembly.inner_value", "BlueNestedAssembly.outside_cut", "BlueNestedAssembly.retainedPort", "BlueNestedAssembly.removed_eq", "BlueNestedAssembly.split", "BlueNestedAssembly.exact_boundary", "BlueNestedAssembly.localChange_outer", "BlueNestedAssembly.actualReduction"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

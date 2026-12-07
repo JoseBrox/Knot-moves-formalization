@@ -158,3 +158,10 @@ import KnotGeometry.MeridianCompressionCylinder
 import KnotGeometry.MeridianCompressionAmbient
 import KnotGeometry.BlueCompressionClearance
 import KnotGeometry.BlueDiskCompression
+import KnotGeometry.ProtectedMeridianCompression
+import KnotGeometry.ProtectedCompressionAmbient
+import KnotGeometry.BlueProtectedCompression
+import KnotGeometry.BlueNestedPair
+import KnotGeometry.CoreFillingInnerCoordinates
+import KnotGeometry.BlueNestedCoordinates
+import KnotGeometry.BlueNestedAssembly

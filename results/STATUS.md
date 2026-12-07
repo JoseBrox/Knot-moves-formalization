@@ -975,3 +975,22 @@ The five new modules passed single-threaded local Lean 4.19.0 with 27 named `#pr
 The pinned Mathlib revision and exported archives were restored with checksums verified; the 12 previously accepted prompt-24 modules were rechecked without counting them again. Source snapshot: [47732662030](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47732662030), artifact 16022221530. The preceding aggregate geometry audit [47731638647](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47731638647) succeeded on `35be73fe7f4ccfe525b148288b654d19967acda8`. The new aggregate CI audit is pending. No new challenge prompt is counted; prompt 24 accepted total: **161** named declarations.
 
 Next establish the compression-to-cancellation comparison of the full transported upper/blue framed tubes (not just their cores), including the exact meridian parametrization, zero-framing compatibility and relative cancellation; compute the surviving preferred framing coefficient and identify the complete result with independent B. Then finish the red ambient comparison to independent D, uniform marked-move soundness and compatible global smooth surgery structures, and the final independent review. The m=0 topological result does not prove any of these remaining obligations.
+
+
+### Prompt 25 — actual full-tube nesting and boundary-marked local reduction
+
+`BlueProtectedCompression.relative_open_fixed` strengthens compression to fix an open neighborhood of the entire upper core and of the complete lower/red tubes. `BlueNestedPair.nested_exists` constructs an actual concentrically restricted upper tube and a complete transported blue tube inside the original preferred upper torus, preserving the simultaneous surgery and the two surviving parametrizations. `BlueNestedCoordinates` reads the whole blue parametrization in the strict annulus and proves the exact involutive angular exchange. `BlueNestedAssembly.actualReduction` gives a homeomorphism from actual A surgery to the exterior glued to the filling of the single explicitly exchanged blue tube, with exchanged outer marking and both retained surgery attachments unchanged. The local tube's longitudinal/meridional identification and boundary-relative filling restoration remain open.
+
+The seven exact modules passed local Lean 4.19.0 (one thread) with 39 named `#print axioms` checks, all using only permitted axioms. The interrupted run's source hashes, compiled objects and logs were recovered and checked before integration. Exact checked Git blobs:
+
+- `ProtectedMeridianCompression.lean`: 6 named audits; `f6d8c0e0625f50a4138c6c2b23d28f12937fe837`.
+- `ProtectedCompressionAmbient.lean`: 5 named audits; `b9f43a58a1b77b4326ec495f818997a4dd6fcfc2`.
+- `BlueProtectedCompression.lean`: 5 named audits; `9975edfd77f1037c242b341d6fc8b2677f13925f`.
+- `BlueNestedPair.lean`: 4 named audits; `5e540958a6023157647558633a3cfaf06dbddb70`.
+- `CoreFillingInnerCoordinates.lean`: 2 named audits; `02fd1e3220cdc456842a77fe8db580fb895092f8`.
+- `BlueNestedCoordinates.lean`: 9 named audits; `55ed26aece0736dba19731da4f73171b73314026`.
+- `BlueNestedAssembly.lean`: 8 named audits; `b055e37f923eefc18dea0cde41d31aef8d882079`.
+
+The preceding main geometry CI run [47735148223](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47735148223) was still in progress when checked; the preceding certificate, relative-isotopy and uniform closed-family audits passed. The new aggregate check remains pending. Prompt 25 is the substantive task; its technical continuation does not increment the count.
+
+Next derive the actual peripheral coordinates of the exchanged blue tube, including the zero-framed parallel's identification in the exchanged torus. Prove its filling restores the original outer torus relative to the exchanged boundary, then establish the surviving lower framing and complete B comparison. The red output comparison, uniform marked-move and smooth filling soundness, and final independent review remain open. No source diagram or completion gate has changed.

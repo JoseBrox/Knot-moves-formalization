@@ -648,3 +648,15 @@ The restored Lean 4.19.0 / Mathlib pinned environment now supports local interac
 | RedCheckerOpenChart | 11 | `a6f91a6fa227b5abec16f84a1618dbecc3c5be47` | Actual open sphere chart, complete central checker fibres and exact PL parameterization |
 
 Total 56 named local kernel-audited declarations. These do not identify the actual B or D outputs or establish the global uniform smooth theorem. The source-specific exterior and two-stage motion still need local verification. The failed aggregate audit's old ambiguous name was qualified, not removed; new collisions qualified: r1_fixed → KnotGeometry.ReidemeisterModels.r1_fixed. The current task count is 24; toolchain infrastructure did not increment the ledger.
+
+### Prompt 24 — actual framed slide and exterior return completed locally
+
+Three further modules were compiled locally, single-threaded, with the exact accepted dependency artifacts and all named axioms checked. Source blobs below were matched byte-for-byte to the checked local files.
+
+| Module | Named | Exact checked blob | Scope |
+|---|---:|---|---|
+| BlueRadialExteriorChart | 8 | `3a38db82be7855d902cd512e21f7b9fa5b5cc1d6` | Actual exterior open chart with exact annular overlap |
+| BlueTwoStageMotion | 19 | `1dbe3f936fd72878042bb808d29f64b1d7748bc2` | Actual common-side matching, entire blue/red tubes fixed, lower remainder and legs fixed, transported core and complete tube system |
+| BlueSlideExterior | 11 | `2745110dd1181c0119a4aed1f0faea9eed29c554` | Strict exterior endpoint, uniformly restricted transported tube, actual framed presentation restored in original sphere, blue/red parametrizations unchanged |
+
+The central new result is `BlueSlideExterior.actualBandSumFilling`: for the actual admissible A data and an existing positive restriction radius, it gives a homeomorphism of the actual filled A and the filled, restored band-sum presentation in the original sphere. This is obtained by the explicit source-specific two-stage motion in the upper-first filling, radial restriction preserving framed filling, and pullback of the entire framed tube to the original exterior. The alternate collar arc is at radius 3/4, strictly outside the original radius-1/2 filling piece. The theorem does not assume a replacement framing and does not claim the preferred numerical framing coefficient, smoothness of the homeomorphism, or cancellation with B. The actual upper/blue meridian-pair cancellation relative to the restored lower/red tubes and the full comparison with independent B remain open. Red central checker geometry and compactly supported smooth local R1/R2/R3 models were verified earlier in this prompt; the independent D comparison, marked-region matching, uniform all-integer geometry and global smooth surgery compatibility remain open. Prompt 24 adds 94 named locally kernel-checked declarations in total, using only propext, Classical.choice and Quot.sound. Aggregate CI audit remains pending; no completion claim, no change to the challenge count (24).

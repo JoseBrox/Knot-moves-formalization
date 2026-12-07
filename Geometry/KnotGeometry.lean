@@ -146,3 +146,6 @@ import KnotGeometry.FramedTubeRestriction
 import KnotGeometry.BlueRadialAdmissible
 import KnotGeometry.SupportedReidemeister
 import KnotGeometry.RedCheckerOpenChart
+import KnotGeometry.BlueRadialExteriorChart
+import KnotGeometry.BlueTwoStageMotion
+import KnotGeometry.BlueSlideExterior

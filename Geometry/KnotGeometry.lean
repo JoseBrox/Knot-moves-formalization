@@ -188,3 +188,7 @@ import KnotGeometry.PlanarStereographicGerm
 import KnotGeometry.PlanarAngleGerm
 import KnotGeometry.PolarSectionExtension
 import KnotGeometry.BlueActualCancellation
+import KnotGeometry.CoreExteriorFraming
+import KnotGeometry.ZeroSurgeryFraming
+import KnotGeometry.ZeroSurgerySlideFraming
+import KnotGeometry.BlueSurvivorFraming

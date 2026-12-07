@@ -230,6 +230,10 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PlanarAngleGerm.olean KnotGeometry/PlanarAngleGerm.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PolarSectionExtension.olean KnotGeometry/PolarSectionExtension.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueActualCancellation.olean KnotGeometry/BlueActualCancellation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/CoreExteriorFraming.olean KnotGeometry/CoreExteriorFraming.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/ZeroSurgeryFraming.olean KnotGeometry/ZeroSurgeryFraming.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/ZeroSurgerySlideFraming.olean KnotGeometry/ZeroSurgerySlideFraming.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueSurvivorFraming.olean KnotGeometry/BlueSurvivorFraming.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -374,6 +378,10 @@ jobs:
                        "PlanarAngleGerm.first_realized", "PlanarAngleGerm.second_realized", "PlanarAngleGerm.exact_polar", "PlanarAngleGerm.polar_realized", "PlanarAngleGerm.rotation_inverse", "PlanarAngleGerm.rotation_realized", "PlanarAngleGerm.translation_realized",
                        "PolarSectionExtension.compressed_realized", "PolarSectionExtension.section_realized", "PolarSectionExtension.rad_scaled", "PolarSectionExtension.ht_scaled", "PolarSectionExtension.disk_extension",
                        "BlueActualCancellation.center_eq", "BlueActualCancellation.diskExtension_exists", "BlueActualCancellation.retained_eq", "BlueActualCancellation.cancellation", "BlueActualCancellation.actual_cancellation_exists",
+                       "CoreExteriorFraming.retract_continuous", "CoreExteriorFraming.retract_outside", "CoreExteriorFraming.retract_scaled", "CoreExteriorFraming.whole_character", "CoreExteriorFraming.coefficient_push", "CoreExteriorFraming.coefficient_restrict",
+                       "ZeroSurgeryFraming.solid_boundary", "ZeroSurgeryFraming.swapChar", "ZeroSurgeryFraming.powerChar", "ZeroSurgeryFraming.homotopy_boundary", "ZeroSurgeryFraming.extend_through", "ZeroSurgeryFraming.upper_extension", "ZeroSurgeryFraming.restore_framing",
+                       "ZeroSurgerySlideFraming.scaleTime_end", "ZeroSurgerySlideFraming.upper_cross_after", "ZeroSurgerySlideFraming.staged_tube_eq", "ZeroSurgerySlideFraming.slide_coefficient",
+                       "BlueSurvivorFraming.clear_system_exact", "BlueSurvivorFraming.single_chosen", "BlueSurvivorFraming.single_other", "BlueSurvivorFraming.red_coefficient", "BlueSurvivorFraming.lower_transport", "BlueSurvivorFraming.lower_coefficient", "BlueSurvivorFraming.cancellation_framing_exists",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

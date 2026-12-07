@@ -33,6 +33,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 25 | Figure 2 | Identify the transported framed pair and surviving B; complete red D comparison, uniform marked-move and smooth surgery soundness, and final audit. | 25 | 25 |
 | 26 | Figure 2 | Place the actual upper chart, finish peripheral comparison, cancellation and B identification; continue P6, P8 and P9. | 26 | 26 |
 | 27 | Figure 2 | Construct the planar disk extension, discharge actual blue cancellation, determine surviving framing and identify B; continue P6, P8 and P9. | 27 | 27 |
+| 28 | Figure 2 | Determine the actual survivor framing and identify independent B; continue P6, P8 and P9. | 28 | 28 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

@@ -725,3 +725,20 @@ Five further modules passed local pinned Lean 4.19.0 with `lean -j 1 -o .lake/bu
 Prompt 25 cumulative: **67 named audits in twelve modules** (39 recovered + 28 new). The interruption continuation adds no human task prompt. Aggregate CI on the newly integrated revision remains to be confirmed. No source diagram or completion gate changed.
 
 Next convert the exact circular-section tube to the original upper normal chart, with a boundary-relative supported comparison; identify the exchanged blue filling's meridian and longitude and prove relative restoration of the upper torus. The upper marked section formula in `BluePeripheralSource.upper_section` and the inverse rounded/straightened chart give concrete coordinates for this comparison. Then establish the surviving preferred framing and identify independent B. P6's actual red replacement comparison with independent D, P8's marked-move and uniform smooth surgery soundness, and P9's independent source review/final audit remain open.
+
+
+### Prompt 25 — exact inverse-chart germ and relative box motion (technical continuation)
+
+`FibreGermExtension` and `BoxGermExtension` give a relative homeomorphism extending a continuous strictly increasing coordinate germ to a compact box, fixing all boundary faces and prescribed axis fibres, with an exact central germ. `BlueUpperChartGerms` computes the actual piecewise graph height on both sides of the upper puncture and proves four increasing inverse-coordinate germs. `BlueUpperChartExact.exact_germ` identifies their composition with the actual inverse blue source chart on a neighborhood, with its exact puncture at (0,11/13) in the complex coordinate. `BlueUpperGermMotion.model_exists` composes their extensions into a single boundary- and axis-fixed box homeomorphism agreeing with that inverse chart on a smaller box. The construction is explicit and topological; the box has not yet been placed inside the actual preferred upper tube.
+
+Five further modules passed local pinned Lean 4.19.0 (one thread) with 40 named `#print axioms` checks, each using only `propext`, `Classical.choice`, and `Quot.sound`. Local Git hashes and uploaded blob hashes agree exactly:
+
+- `FibreGermExtension.lean`: 8 named audits; `71ca8dc56811181eaea4a597a70f9a52a91230d2`.
+- `BoxGermExtension.lean`: 3 named audits; `e94aabf6df6250008062f8d0c9afdee47be6444a`.
+- `BlueUpperChartGerms.lean`: 13 named audits; `59f87a0e3d27f8a876735b974b21fa6483a929b8`.
+- `BlueUpperChartExact.lean`: 9 named audits; `062acb7ffb8b2cb8c3b6c96ee9330415680f3bc8`.
+- `BlueUpperGermMotion.lean`: 7 named audits; `30a0e1a60270332dc40bb1da5939ce06fc990ea4`.
+
+The preceding full geometry audit [47739086818](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47739086818) passed; [47741359151](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47741359151) was still in progress at the last check, with its other three workflows successful. The aggregate audit of this new checkpoint is pending. This is a technical resumption of prompt 25, bringing its local total to 107 named audits in seventeen modules.
+
+Next embed the common compact box wholly inside the actual preferred upper tube, extend the box motion to the sphere relative to the upper boundary, other tubes and upper axis, and choose a sufficiently small blue polar restriction. In the corrected upper marking, read the exact transported full meridian tube and its angular exchange. Then prove boundary-relative filling restoration and the surviving preferred framing and identify independent B. The red D comparison, uniform marked-move and smooth surgery soundness, and final independent audit remain open.

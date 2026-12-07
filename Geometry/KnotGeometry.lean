@@ -170,3 +170,8 @@ import KnotGeometry.PlateauPointTransport
 import KnotGeometry.BluePolarTube
 import KnotGeometry.PolarCompression
 import KnotGeometry.BluePolarCompression
+import KnotGeometry.FibreGermExtension
+import KnotGeometry.BoxGermExtension
+import KnotGeometry.BlueUpperChartGerms
+import KnotGeometry.BlueUpperChartExact
+import KnotGeometry.BlueUpperGermMotion

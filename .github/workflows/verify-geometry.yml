@@ -212,6 +212,11 @@ jobs:
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BluePolarTube.olean KnotGeometry/BluePolarTube.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/PolarCompression.olean KnotGeometry/PolarCompression.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -o .lake/build/lib/lean/KnotGeometry/BluePolarCompression.olean KnotGeometry/BluePolarCompression.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/FibreGermExtension.olean KnotGeometry/FibreGermExtension.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BoxGermExtension.olean KnotGeometry/BoxGermExtension.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueUpperChartGerms.olean KnotGeometry/BlueUpperChartGerms.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueUpperChartExact.olean KnotGeometry/BlueUpperChartExact.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -o .lake/build/lib/lean/KnotGeometry/BlueUpperGermMotion.olean KnotGeometry/BlueUpperGermMotion.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -337,7 +342,12 @@ jobs:
                        "PlateauPointTransport.plateau_lipschitz", "PlateauPointTransport.contracts", "PlateauPointTransport.move", "PlateauPointTransport.move_small", "PlateauPointTransport.move_off", "PlateauPointTransport.inverse_off",
                        "BluePolarTube.profile_uniform", "BluePolarTube.denom_pos", "BluePolarTube.rad_pos", "BluePolarTube.polar_value", "BluePolarTube.profile_continuousAt",
                        "PolarCompression.profile_pos", "PolarCompression.motion_turn", "PolarCompression.motion_positive_ray", "PolarCompression.profile_continuous", "PolarCompression.profile_center_bound", "PolarCompression.H_polar",
-                       "BluePolarCompression.recenter_inner", "BluePolarCompression.recenter_outer", "BluePolarCompression.recenter_zero", "BluePolarCompression.recenter_supported", "BluePolarCompression.polar_nested_exists"):
+                       "BluePolarCompression.recenter_inner", "BluePolarCompression.recenter_outer", "BluePolarCompression.recenter_zero", "BluePolarCompression.recenter_supported", "BluePolarCompression.polar_nested_exists",
+                       "FibreGermExtension.homeo_identity_fibre", "FibreGermExtension.homeo_fixed_zero", "FibreGermExtension.extended_continuous", "FibreGermExtension.extended_strict", "FibreGermExtension.blended_strict", "FibreGermExtension.homeo", "FibreGermExtension.homeo_middle", "FibreGermExtension.homeo_fixed",
+                       "BoxGermExtension.weight_inner", "BoxGermExtension.weight_off", "BoxGermExtension.localize",
+                       "BlueUpperChartGerms.graph_upper", "BlueUpperChartGerms.roundU_continuous", "BlueUpperChartGerms.roundV_continuous", "BlueUpperChartGerms.warpV_continuous", "BlueUpperChartGerms.flattenL_continuous", "BlueUpperChartGerms.roundU_strict", "BlueUpperChartGerms.roundV_strict", "BlueUpperChartGerms.warpV_strict", "BlueUpperChartGerms.flattenL_strict", "BlueUpperChartGerms.roundU_axis", "BlueUpperChartGerms.roundV_axis", "BlueUpperChartGerms.warpV_axis", "BlueUpperChartGerms.flattenL_axis",
+                       "BlueUpperChartExact.first_continuous", "BlueUpperChartExact.second_continuous", "BlueUpperChartExact.third_continuous", "BlueUpperChartExact.fourth_continuous", "BlueUpperChartExact.puncture", "BlueUpperChartExact.unround_exact", "BlueUpperChartExact.unwarp_exact", "BlueUpperChartExact.unwarp_flatten_exact", "BlueUpperChartExact.exact_germ",
+                       "BlueUpperGermMotion.moveU_exact", "BlueUpperGermMotion.moveV_exact", "BlueUpperGermMotion.moveU_axis", "BlueUpperGermMotion.moveV_axis", "BlueUpperGermMotion.moveL_axis", "BlueUpperGermMotion.small_box", "BlueUpperGermMotion.model_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
                          r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
               matches = list(re.finditer(pattern, report, re.MULTILINE))

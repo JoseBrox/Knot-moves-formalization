@@ -1,0 +1,23 @@
+name: Export prompt 29 local sources
+on:
+  push:
+    branches: [infra/p29-source]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          git archive HEAD | zstd -T1 -o "$RUNNER_TEMP/p29-source.tar.zst"
+          cd "$RUNNER_TEMP"
+          sha256sum p29-source.tar.zst > p29-source.sha256
+          echo "$GITHUB_SHA" > p29-source.commit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p29-source
+          path: |
+            ${{ runner.temp }}/p29-source.tar.zst
+            ${{ runner.temp }}/p29-source.sha256
+            ${{ runner.temp }}/p29-source.commit

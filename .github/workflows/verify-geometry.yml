@@ -279,6 +279,12 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueRecenteredCore.olean KnotGeometry/BlueRecenteredCore.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueBandStrip.olean KnotGeometry/BlueBandStrip.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueBandPlanarize.olean KnotGeometry/BlueBandPlanarize.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/SphereAmbientExtension.olean KnotGeometry/SphereAmbientExtension.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueBandSphereComparison.olean KnotGeometry/BlueBandSphereComparison.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/TwoPointSlab.olean KnotGeometry/TwoPointSlab.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueBandHeightNormalization.olean KnotGeometry/BlueBandHeightNormalization.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueStandardBandCore.olean KnotGeometry/BlueStandardBandCore.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueStandardSurvivor.olean KnotGeometry/BlueStandardSurvivor.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -464,6 +470,12 @@ jobs:
                        "BlueRecenteredCore.phase_range", "BlueRecenteredCore.lower_param_iff", "BlueRecenteredCore.moved_upper", "BlueRecenteredCore.moved_remainder", "BlueRecenteredCore.modelQ_onto", "BlueRecenteredCore.moved_leg_at", "BlueRecenteredCore.moved_leg", "BlueRecenteredCore.moved_core_union",
                        "BlueBandStrip.strip_continuous", "BlueBandStrip.slope_pos", "BlueBandStrip.height_bound", "BlueBandStrip.strip_inner", "BlueBandStrip.strip_start", "BlueBandStrip.strip_finish",
                        "BlueBandPlanarize.qClip_at", "BlueBandPlanarize.vClip_at", "BlueBandPlanarize.aRaw_bounds", "BlueBandPlanarize.aRaw_continuous", "BlueBandPlanarize.centerX_continuous", "BlueBandPlanarize.centerX_bounds", "BlueBandPlanarize.centerX_off", "BlueBandPlanarize.planarize_fixed", "BlueBandPlanarize.planarize_strip", "BlueBandPlanarize.planarize_physical", "BlueBandPlanarize.planarize_retained",
+                       "SphereAmbientExtension.embed_range", "SphereAmbientExtension.compactify", "SphereAmbientExtension.extend_finite", "SphereAmbientExtension.extend_north", "SphereAmbientExtension.extend_range",
+                       "BlueBandSphereComparison.planeMove_value", "BlueBandSphereComparison.planeMove_retained", "BlueBandSphereComparison.actual_core", "BlueBandSphereComparison.planeMove_core", "BlueBandSphereComparison.planeMove_leg", "BlueBandSphereComparison.leg_image", "BlueBandSphereComparison.upper_fixed", "BlueBandSphereComparison.lower_fixed", "BlueBandSphereComparison.planar_core", "BlueBandSphereComparison.red_core_fixed",
+                       "TwoPointSlab.upperMark_bounds", "TwoPointSlab.homeo_value", "TwoPointSlab.value_affine", "TwoPointSlab.value_lower", "TwoPointSlab.value_upper", "TwoPointSlab.value_off", "TwoPointSlab.value_identity", "TwoPointSlab.value_strict",
+                       "BlueBandHeightNormalization.lower_profile", "BlueBandHeightNormalization.taper_bounds", "BlueBandHeightNormalization.marks_bounds", "BlueBandHeightNormalization.normalize_value", "BlueBandHeightNormalization.normHeight_strict", "BlueBandHeightNormalization.normHeight_off", "BlueBandHeightNormalization.marks_at", "BlueBandHeightNormalization.normalize_band", "BlueBandHeightNormalization.normalize_fixed", "BlueBandHeightNormalization.normalize_retained",
+                       "BlueStandardBandCore.upper_passage", "BlueStandardBandCore.normalize_vertical", "BlueStandardBandCore.normalize_trace", "BlueStandardBandCore.normalize_upperCut", "BlueStandardBandCore.normalize_lowerCut", "BlueStandardBandCore.upper_chart_cut", "BlueStandardBandCore.lower_chart_cut",
+                       "BlueStandardSurvivor.upper_cut_image", "BlueStandardSurvivor.lower_cut_image", "BlueStandardSurvivor.upper_chart", "BlueStandardSurvivor.lower_chart", "BlueStandardSurvivor.norm_upper", "BlueStandardSurvivor.norm_lower", "BlueStandardSurvivor.norm_leg", "BlueStandardSurvivor.standard_core", "BlueStandardSurvivor.standard_red",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

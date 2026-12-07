@@ -229,3 +229,9 @@ import KnotGeometry.BlueFullRadialLeg
 import KnotGeometry.BlueRecenteredCore
 import KnotGeometry.BlueBandStrip
 import KnotGeometry.BlueBandPlanarize
+import KnotGeometry.SphereAmbientExtension
+import KnotGeometry.BlueBandSphereComparison
+import KnotGeometry.TwoPointSlab
+import KnotGeometry.BlueBandHeightNormalization
+import KnotGeometry.BlueStandardBandCore
+import KnotGeometry.BlueStandardSurvivor

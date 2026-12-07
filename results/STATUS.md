@@ -1252,3 +1252,20 @@ Both new handwritten modules compiled locally with Lean 4.19.0, pinned Mathlib `
 
 The prompt-32 total is now 30 locally kernel-audited named declarations in four new modules; no fresh aggregate CI success is claimed. The planarization uses continuous clipped inverse band coordinates and a supported piecewise-linear fibre warp, not a smooth diffeomorphism. Next extend the chart comparison to the sphere, standardize the two planar legs and attaching intervals relative to the retained strands, then identify the resulting marked geometry with the near-source polygonal splice and establish full framed peripheral transport. P6/P8/P9 remain open. No new human task prompt was counted.
 
+## Prompt 33 — sphere-level comparison and fixed actual survivor
+
+`SphereAmbientExtension` proves a general sphere homeomorphism extending any finite-space homeomorphism via the one-point compactification, fixing the compactification point. `BlueBandSphereComparison` assembles the actual recentered restored survivor with the lifted planarization, preserving the original complementary arcs and fixing the red core pointwise. `TwoPointSlab` supplies simultaneous ordered two-mark fibre transport with exact affine interpolation and exterior fixation. `BlueBandHeightNormalization`, `BlueStandardBandCore` and `BlueStandardSurvivor` remove the source-radius dependence and identify the complete restored lower survivor by an actual ambient sphere homeomorphism with one fixed representative: the original upper and lower curves in the straightened chart with exact attaching cuts, joined by two straight legs at x=30, heights ±1/20, and y in [2200/23,200]. The original red core is fixed pointwise. The result is topological and at m=0, for every admissible source and its restriction. It is not yet a comparison to the independently certified splice or a framed peripheral equivalence with B.
+
+All six new modules compiled locally with Lean 4.19.0 (6caaee842e94), Mathlib revision `c44e0c8ee63ca166450922a373c7409c5d26b00b`, single-threaded `lean -j 1`. All 49 named axiom checks (5+10+8+10+7+9) reported only the permitted axioms. Exact checked source blobs:
+
+- `SphereAmbientExtension.lean`: `0faa8555fac5720a8d8b95b11578298d1416de3a` (5 named audits).
+- `BlueBandSphereComparison.lean`: `cc7cf9d47fca1628804439b6c724ec5a0d45f7d6` (10 named audits).
+- `TwoPointSlab.lean`: `5153c93f646c5a1b818c5db36b90eeeea2868725` (8 named audits).
+- `BlueBandHeightNormalization.lean`: `56899b52f10250efc8ec8b1f75298a6768e65884` (10 named audits).
+- `BlueStandardBandCore.lean`: `c3ef96d7d00d9c5ee486b073f1375d8f1c2b5b1d` (7 named audits).
+- `BlueStandardSurvivor.lean`: `3119244210fc1cd2184bf981967982d3bd0ded2d` (9 named audits).
+
+The generic geometry CI checkpoint export of the preceding main revision `26ddfb81a7af64907ffd951a043eca43dc23bcf5` succeeded in [run 47929369370](https://github.com/JoseBrox/Knot-moves-formalization/actions/runs/47929369370). Its metadata artifact 16111947674 and project-library part 16111543094 were restored locally. The source archive, project library, report and lake manifest checksums were verified, together with the previously pinned Lean and Mathlib archives; a local import smoke test passed. This validates the generic compiled-checkpoint reuse procedure. No new aggregate CI success is claimed for the six new modules. The two-point piecewise-linear fibre warp is not a smooth diffeomorphism.
+
+Next: compare the fixed actual survivor with the independently certified near-source polygonal splice by an explicit relative ambient comparison (including attachment and red/twist-box markings), then finish the full peripheral transport to B. P6 actual red comparison, P8 uniform marked-move and global smooth surgery soundness, and P9 independent review/final audit remain open. Figure 2 is incomplete; 33 human prompts, whole-paper cumulative 33.
+

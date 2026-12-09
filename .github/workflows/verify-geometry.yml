@@ -11,8 +11,15 @@ on:
       - 'code/check_blue_local_mesh.py'
       - 'code/generate_blue_mesh_lean.py'
       - 'code/generate_blue_mesh_arcs.py'
+      - 'code/lean_cache_imports.lean'
+      - 'code/export_lean_import_cache.py'
       - '.github/workflows/verify-geometry.yml'
   workflow_dispatch:
+    inputs:
+      export_import_cache:
+        description: Export checksum-verified direct-Lean dependency import closure
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -327,6 +334,12 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueGlobalSmoothBoxes.olean KnotGeometry/BlueGlobalSmoothBoxes.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/IndependentBraidEmbedding.olean KnotGeometry/IndependentBraidEmbedding.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/IndependentPanelBraids.olean KnotGeometry/IndependentPanelBraids.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PolarCollar.olean KnotGeometry/PolarCollar.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PeripheralBoundaryExtension.olean KnotGeometry/PeripheralBoundaryExtension.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/AnnularPeripheralComparison.olean KnotGeometry/AnnularPeripheralComparison.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/CirclePhaseIsotopy.olean KnotGeometry/CirclePhaseIsotopy.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/FibrePeripheralIsotopy.olean KnotGeometry/FibrePeripheralIsotopy.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/AnnularAmbientExtension.olean KnotGeometry/AnnularAmbientExtension.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -558,6 +571,12 @@ jobs:
                        "BlueGlobalSmoothBoxes.germ_open", "BlueGlobalSmoothBoxes.box_germ", "BlueGlobalSmoothBoxes.globalA_image", "BlueGlobalSmoothBoxes.globalB_image", "BlueGlobalSmoothBoxes.germ_agreement", "BlueGlobalSmoothBoxes.germ_source", "BlueGlobalSmoothBoxes.germ_target", "BlueGlobalSmoothBoxes.global_smooth", "BlueGlobalSmoothBoxes.global_inv_smooth", "BlueGlobalSmoothBoxes.compare_image", "BlueGlobalSmoothBoxes.compare_braid",
                        "IndependentBraidEmbedding.braidMap_continuous", "IndependentBraidEmbedding.braidMap_injective", "IndependentBraidEmbedding.braidMap_fixed", "IndependentBraidEmbedding.replace_fixed", "IndependentBraidEmbedding.replace_range", "IndependentBraidEmbedding.replace_embedding",
                        "IndependentPanelBraids.normalized_exact", "IndependentPanelBraids.physical_embedding", "IndependentPanelBraids.B_range", "IndependentPanelBraids.A_embedding", "IndependentPanelBraids.B_embedding",
+                       "PolarCollar.chart", "PolarCollar.cylinder", "PolarCollar.extend", "PolarCollar.extend_boundary", "PolarCollar.extend_core",
+                       "PeripheralBoundaryExtension.diagonal_boundary", "PeripheralBoundaryExtension.extension", "PeripheralBoundaryExtension.extension_boundary", "PeripheralBoundaryExtension.swappedIsotopy", "PeripheralBoundaryExtension.both_extend",
+                       "AnnularPeripheralComparison.surgery_seam", "AnnularPeripheralComparison.piece_seam", "AnnularPeripheralComparison.exterior", "AnnularPeripheralComparison.exterior_outer", "AnnularPeripheralComparison.exterior_inner", "AnnularPeripheralComparison.filling", "AnnularPeripheralComparison.filling_outer", "AnnularPeripheralComparison.fillingWithOthers", "AnnularPeripheralComparison.fillingWithOthers_piece", "AnnularPeripheralComparison.actualFilling",
+                       "CirclePhaseIsotopy.lift_strict", "CirclePhaseIsotopy.value_injective", "CirclePhaseIsotopy.value_surjective", "CirclePhaseIsotopy.positive", "CirclePhaseIsotopy.signed_value",
+                       "FibrePeripheralIsotopy.move_bijective", "FibrePeripheralIsotopy.isotopy", "FibrePeripheralIsotopy.from_character",
+                       "AnnularAmbientExtension.localAmbient", "AnnularAmbientExtension.local_inner", "AnnularAmbientExtension.local_fixed", "AnnularAmbientExtension.ambient", "AnnularAmbientExtension.ambient_fixed", "AnnularAmbientExtension.ambient_inner", "AnnularAmbientExtension.ambient_tube",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
@@ -682,3 +701,157 @@ jobs:
               if matches[0].group(2) is not None:
                   assert {x.strip() for x in matches[0].group(2).split(",")} <= allowed, matches[0].group(0)
           PY
+      - name: Export compact pinned dependency import closure
+        id: compact_import_cache
+        if: (github.event_name == 'workflow_dispatch' && inputs.export_import_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[export-import-cache]'))
+        working-directory: Geometry
+        shell: bash
+        run: |
+          set -euo pipefail
+          cache="$RUNNER_TEMP/import-cache"
+          lake env python3 ../code/export_lean_import_cache.py "$cache"
+          cd "$cache"
+          sha256sum -c SHA256SUMS
+          test ! -f import-cache-016
+          for n in {000..015}; do
+            if test -f "import-cache-$n"; then echo "part$n=true" >> "$GITHUB_OUTPUT"; fi
+          done
+      - name: Upload import cache metadata
+        if: steps.compact_import_cache.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-metadata
+          path: |
+            ${{ runner.temp }}/import-cache/import-cache.json
+            ${{ runner.temp }}/import-cache/lake-manifest.json
+            ${{ runner.temp }}/import-cache/SHA256SUMS
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 000
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part000 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-000
+          path: ${{ runner.temp }}/import-cache/import-cache-000
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 001
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part001 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-001
+          path: ${{ runner.temp }}/import-cache/import-cache-001
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 002
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part002 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-002
+          path: ${{ runner.temp }}/import-cache/import-cache-002
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 003
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part003 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-003
+          path: ${{ runner.temp }}/import-cache/import-cache-003
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 004
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part004 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-004
+          path: ${{ runner.temp }}/import-cache/import-cache-004
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 005
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part005 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-005
+          path: ${{ runner.temp }}/import-cache/import-cache-005
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 006
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part006 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-006
+          path: ${{ runner.temp }}/import-cache/import-cache-006
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 007
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part007 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-007
+          path: ${{ runner.temp }}/import-cache/import-cache-007
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 008
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part008 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-008
+          path: ${{ runner.temp }}/import-cache/import-cache-008
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 009
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part009 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-009
+          path: ${{ runner.temp }}/import-cache/import-cache-009
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 010
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part010 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-010
+          path: ${{ runner.temp }}/import-cache/import-cache-010
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 011
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part011 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-011
+          path: ${{ runner.temp }}/import-cache/import-cache-011
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 012
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part012 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-012
+          path: ${{ runner.temp }}/import-cache/import-cache-012
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 013
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part013 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-013
+          path: ${{ runner.temp }}/import-cache/import-cache-013
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 014
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part014 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-014
+          path: ${{ runner.temp }}/import-cache/import-cache-014
+          retention-days: 90
+          compression-level: 0
+      - name: Upload import cache 015
+        if: steps.compact_import_cache.outcome == 'success' && steps.compact_import_cache.outputs.part015 == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-cache-015
+          path: ${{ runner.temp }}/import-cache/import-cache-015
+          retention-days: 90
+          compression-level: 0

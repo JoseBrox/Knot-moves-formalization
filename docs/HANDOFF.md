@@ -364,6 +364,16 @@ The preceding main geometry audit [47948582739](https://github.com/JoseBrox/Knot
 
 Next: reconstruct exact source and target arc exhaustion and the unchanged exterior edge correspondence, apply the verified relative spatial map to the entire links, lift and compose to independent B, then address framed peripheral equivalence. P6/P8/P9 remain open. Human prompts 35 (whole-paper cumulative 35); the technical continuation does not increment the count.
 
+
+## Prompt 35 — exterior and leg exhaustion (technical continuation)
+
+**Further recovery (prompt 35, technical continuation):** `BlueExteriorEdges` verifies equality of the integer endpoint sets for all unchanged exterior edges (115 black, 30 red), promotes this equality to their entire real segments, and proves that these segments avoid the open comparison rectangle. `BlueLocalLegExhaustion` verifies that the two complete physical survivor legs are exactly the seven corresponding mesh arcs, including endpoints and ramp breakpoints. Both files were rebuilt locally with the pinned Lean/Mathlib toolchain, with all 16 named axiom checks passing. Exact retained-source arcs, target arc exhaustion, full-link composition and peripheral identification remain open.
+
+- `BlueExteriorEdges.lean`: `afe6255c9eb43fda42ef2fa192eaac6c71c6b5c8` (10 named axiom checks).
+- `BlueLocalLegExhaustion.lean`: `0b67bd2f474524fac4badd3b43f1c2eb62f54960` (6 named axiom checks).
+
+Total for prompt 35: 32 locally verified named declarations in six modules. No additional human prompt counted. Dependent-coordinate elaboration in the retained-source proof has not yet been resolved. P6/P8/P9 remain open. Aggregate CI for the new checkpoint is pending.
+
 ## Next dependency order
 
 1. **Actual A-to-B identification.** the actual near-source splice-to-B spatial comparison is now kernel checked without a planar-extension hypothesis. Use `BlueSeparatedCore.separate_black` and `separate_red` to return the actual standardized cancellation cores to physical coordinates. Identify the complete local projected arcs of `physicalBlack` and the certified splice with the 19-vertex mesh edges, prove exterior agreement and compatible height transport, and apply `BlueLocalMeshAmbient.local_planar_comparison` and sphere extension, preserving red and twist-box markings. Then compose with the existing splice-to-B map and establish compatible full framed peripheral parametrizations and transport the surgery filling. Actual cancellation and both intrinsic coefficients (0,+1) are unconditional at m=0. The comparison of the two polygons is unframed and topological; the actual band-sum and full framed comparison are not yet established.

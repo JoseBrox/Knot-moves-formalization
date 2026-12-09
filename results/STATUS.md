@@ -1305,3 +1305,12 @@ The four source blobs uploaded before the interruption were recovered and recomp
 
 Next reconstruct the actual full source and target arc exhaustion, exterior correspondence, spatial composition to independent B and framed peripheral identification. P6/P8/P9 remain open. No source transcription changed. Prompt count 35, technical continuation excluded.
 
+
+## Prompt 35 — exterior and leg exhaustion (technical continuation)
+
+**Further recovery (prompt 35, technical continuation):** `BlueExteriorEdges` verifies equality of the integer endpoint sets for all unchanged exterior edges (115 black, 30 red), promotes this equality to their entire real segments, and proves that these segments avoid the open comparison rectangle. `BlueLocalLegExhaustion` verifies that the two complete physical survivor legs are exactly the seven corresponding mesh arcs, including endpoints and ramp breakpoints. Both files were rebuilt locally with the pinned Lean/Mathlib toolchain, with all 16 named axiom checks passing. Exact retained-source arcs, target arc exhaustion, full-link composition and peripheral identification remain open.
+
+- `BlueExteriorEdges.lean`: `afe6255c9eb43fda42ef2fa192eaac6c71c6b5c8` (10 named axiom checks).
+- `BlueLocalLegExhaustion.lean`: `0b67bd2f474524fac4badd3b43f1c2eb62f54960` (6 named axiom checks).
+
+Total for prompt 35: 32 locally verified named declarations in six modules. No additional human prompt counted. Dependent-coordinate elaboration in the retained-source proof has not yet been resolved. P6/P8/P9 remain open. Aggregate CI for the new checkpoint is pending.

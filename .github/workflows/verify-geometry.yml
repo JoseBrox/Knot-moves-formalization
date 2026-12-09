@@ -308,6 +308,7 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueTargetExhaustion.olean KnotGeometry/BlueTargetExhaustion.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueActualSpliceComparison.olean KnotGeometry/BlueActualSpliceComparison.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueSpliceCancellation.olean KnotGeometry/BlueSpliceCancellation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BluePanelBTransport.olean KnotGeometry/BluePanelBTransport.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -520,6 +521,7 @@ jobs:
                        "BlueTargetExhaustion.pairs_cert", "BlueTargetExhaustion.target_arc", "BlueTargetExhaustion.path_coverage", "BlueTargetExhaustion.target_local", "BlueTargetExhaustion.half_component_edges", "BlueTargetExhaustion.target_black", "BlueTargetExhaustion.target_red",
                        "BlueActualSpliceComparison.relative_comparison", "BlueActualSpliceComparison.undo_half", "BlueActualSpliceComparison.spatial_comparison",
                        "BlueSpliceCancellation.push_core", "BlueSpliceCancellation.push_coefficient", "BlueSpliceCancellation.blueSphere_image", "BlueSpliceCancellation.sphere_comparison", "BlueSpliceCancellation.actual_splice_cancellation_exists",
+                       "BluePanelBTransport.marked_component", "BluePanelBTransport.component_image", "BluePanelBTransport.from_marked", "BluePanelBTransport.from_exists",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
@@ -621,6 +623,7 @@ jobs:
             echo BlueMeshArcBase
             cat KnotGeometry/blue_mesh_arc_modules.txt
             echo BlueMeshAmbient
+            echo BluePanelBAssembly
           } > "$RUNNER_TEMP/blue-mesh-build.txt"
           while IFS= read -r m; do
             echo "Checking $m"
@@ -633,7 +636,7 @@ jobs:
           for name in ("BlueMeshData.balance", "BlueMeshSource.meshCertificate",
                        "BlueMeshTarget.meshCertificate", "BlueMeshArc.subarc",
                        "BlueMeshArc.all_arcs", "BlueMeshAmbient.fixed_boundary",
-                       "BlueMeshAmbient.planar_comparison", "BlueMeshAmbient.spatial_comparison"):
+                       "BlueMeshAmbient.planar_comparison", "BlueMeshAmbient.spatial_comparison", "BluePanelBAssembly.actual_B_transported_exists"):
               pattern = r"^'KnotGeometry\." + re.escape(name) + r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
               matches = list(re.finditer(pattern, report, re.MULTILINE))
               assert len(matches) == 1, (name, len(matches))

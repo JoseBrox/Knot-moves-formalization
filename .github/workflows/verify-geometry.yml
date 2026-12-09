@@ -320,6 +320,9 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueTwistBox.olean KnotGeometry/BlueTwistBox.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueTwistProduct.olean KnotGeometry/BlueTwistProduct.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueTwistInsertion.olean KnotGeometry/BlueTwistInsertion.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/SmoothThreeLane.olean KnotGeometry/SmoothThreeLane.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/IndependentBStrip.olean KnotGeometry/IndependentBStrip.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueSmoothBoxes.olean KnotGeometry/BlueSmoothBoxes.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -544,6 +547,9 @@ jobs:
                        "BlueTwistBox.strip_slot", "BlueTwistBox.physical_formula", "BlueTwistBox.strip_parameter", "BlueTwistBox.strip_exhaustion",
                        "BlueTwistProduct.chart", "BlueTwistProduct.physical_chart", "BlueTwistProduct.source_box", "BlueTwistProduct.compatible_boxes", "BlueTwistProduct.braid_in_box",
                        "BlueTwistInsertion.braided_inside", "BlueTwistInsertion.inserted_image", "BlueTwistInsertion.compatible_insertions",
+                       "SmoothThreeLane.chart", "SmoothThreeLane.forward_smooth", "SmoothThreeLane.backward_smooth", "SmoothThreeLane.box_domain", "SmoothThreeLane.y_bounds", "SmoothThreeLane.lane_forward", "SmoothThreeLane.braid_inside",
+                       "IndependentBStrip.edge_certificate", "IndependentBStrip.strip_slot", "IndependentBStrip.physical_formula", "IndependentBStrip.strip_exhaustion",
+                       "BlueSmoothBoxes.A_original_exact", "BlueSmoothBoxes.braid_injective", "BlueSmoothBoxes.collar_values", "BlueSmoothBoxes.A_exact", "BlueSmoothBoxes.B_exact", "BlueSmoothBoxes.A_inv_smooth", "BlueSmoothBoxes.B_inv_smooth", "BlueSmoothBoxes.compare_smooth", "BlueSmoothBoxes.compare_inv_smooth", "BlueSmoothBoxes.compare_domain", "BlueSmoothBoxes.compare_image", "BlueSmoothBoxes.compare_braid", "BlueSmoothBoxes.smooth_braid",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

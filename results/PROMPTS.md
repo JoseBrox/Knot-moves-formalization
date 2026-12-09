@@ -41,6 +41,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 33 | Figure 2 | Extend planarization to the sphere and finish P7 comparison/peripheral transport; continue P6, P8 and P9. | 33 | 33 |
 | 34 | Figure 2 | Compare standardized survivor with certified splice and independent B; continue P6, P8 and P9. | 34 | 34 |
 | 35 | Figure 2 | Complete exact local arc exhaustion, spatial comparison and framed identification with B; continue P6, P8 and P9. | 35 | 35 |
+| 36 | Figure 2 | Verify concrete B composition, relative box markings and independent peripheral identification; continue P6, P8 and P9. | 36 | 36 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

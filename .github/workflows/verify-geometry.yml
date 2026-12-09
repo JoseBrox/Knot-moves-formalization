@@ -303,6 +303,11 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalArcAmbient.olean KnotGeometry/BlueLocalArcAmbient.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueExteriorEdges.olean KnotGeometry/BlueExteriorEdges.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalLegExhaustion.olean KnotGeometry/BlueLocalLegExhaustion.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalRetainedArcs.olean KnotGeometry/BlueLocalRetainedArcs.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueSourceExhaustion.olean KnotGeometry/BlueSourceExhaustion.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueTargetExhaustion.olean KnotGeometry/BlueTargetExhaustion.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueActualSpliceComparison.olean KnotGeometry/BlueActualSpliceComparison.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueSpliceCancellation.olean KnotGeometry/BlueSpliceCancellation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -510,6 +515,11 @@ jobs:
                        "BlueLocalArcAmbient.interior", "BlueLocalArcAmbient.boundary", "BlueLocalArcAmbient.planar_paths", "BlueLocalArcAmbient.spatial_paths",
                        "BlueExteriorEdges.arc_source", "BlueExteriorEdges.arc_target", "BlueExteriorEdges.mem_rows", "BlueExteriorEdges.black_equal", "BlueExteriorEdges.red_equal", "BlueExteriorEdges.black_geom", "BlueExteriorEdges.red_geom", "BlueExteriorEdges.off_sound", "BlueExteriorEdges.black_off", "BlueExteriorEdges.red_off",
                        "BlueLocalLegExhaustion.top_formula", "BlueLocalLegExhaustion.middle_formula", "BlueLocalLegExhaustion.bottom_formula", "BlueLocalLegExhaustion.piece_eq", "BlueLocalLegExhaustion.left_leg", "BlueLocalLegExhaustion.right_leg",
+                       "BlueLocalRetainedArcs.flat_upper", "BlueLocalRetainedArcs.flat_lower", "BlueLocalRetainedArcs.flat_horiz", "BlueLocalRetainedArcs.arc_path", "BlueLocalRetainedArcs.upper_left", "BlueLocalRetainedArcs.upper_right", "BlueLocalRetainedArcs.lower_left", "BlueLocalRetainedArcs.lower_right", "BlueLocalRetainedArcs.lower_horiz", "BlueLocalRetainedArcs.upper_cut", "BlueLocalRetainedArcs.lower_cut",
+                       "BlueSourceExhaustion.component_iff", "BlueSourceExhaustion.original_component", "BlueSourceExhaustion.upper_inside", "BlueSourceExhaustion.lower_inside", "BlueSourceExhaustion.upper_exhaust", "BlueSourceExhaustion.lower_exhaust", "BlueSourceExhaustion.exterior_subset", "BlueSourceExhaustion.lower_endpoint_left", "BlueSourceExhaustion.lower_endpoint_right", "BlueSourceExhaustion.local_subset", "BlueSourceExhaustion.black_exhaustion", "BlueSourceExhaustion.red_exhaustion",
+                       "BlueTargetExhaustion.pairs_cert", "BlueTargetExhaustion.target_arc", "BlueTargetExhaustion.path_coverage", "BlueTargetExhaustion.target_local", "BlueTargetExhaustion.half_component_edges", "BlueTargetExhaustion.target_black", "BlueTargetExhaustion.target_red",
+                       "BlueActualSpliceComparison.relative_comparison", "BlueActualSpliceComparison.undo_half", "BlueActualSpliceComparison.spatial_comparison",
+                       "BlueSpliceCancellation.push_core", "BlueSpliceCancellation.push_coefficient", "BlueSpliceCancellation.blueSphere_image", "BlueSpliceCancellation.sphere_comparison", "BlueSpliceCancellation.actual_splice_cancellation_exists",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

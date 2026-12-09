@@ -1314,3 +1314,10 @@ Next reconstruct the actual full source and target arc exhaustion, exterior corr
 - `BlueLocalLegExhaustion.lean`: `0b67bd2f474524fac4badd3b43f1c2eb62f54960` (6 named axiom checks).
 
 Total for prompt 35: 32 locally verified named declarations in six modules. No additional human prompt counted. Dependent-coordinate elaboration in the retained-source proof has not yet been resolved. P6/P8/P9 remain open. Aggregate CI for the new checkpoint is pending.
+
+### Prompt 35 — complete actual band-sum-to-splice comparison
+
+`BlueLocalRetainedArcs` checks all five retained local source arcs and the exact attaching cuts. `BlueSourceExhaustion` and `BlueTargetExhaustion` identify both complete physical black cores as the union of the corresponding twelve local mesh arcs and the same unchanged exterior, and both red cores with the unchanged red edges. The closed lower attaching endpoints and the split target vertical edge are accounted for. `BlueActualSpliceComparison.spatial_comparison` constructs an actual ambient spatial comparison carrying both complete physical survivor cores to the two independently defined splice components. `BlueSpliceCancellation.actual_splice_cancellation_exists` lifts this comparison to the sphere and proves actual A surgery at m=0 is homeomorphic to surgery on a genuine transported full tube system with exactly the certified splice cores and intrinsic coefficients 0,+1.
+
+Five new locally compiled modules, all 38 named axiom checks using only propext, Classical.choice and Quot.sound; see [active handoff](../docs/HANDOFF.md#prompt-35--complete-actual-band-sum-to-splice-comparison) for exact hashes and verification. Prompt 35 total: 70 named audits, eleven modules; no new human task prompt. All five prompt-34 aggregate CI workflows passed; fresh aggregate CI pending. No source transcription changed. Next compose with the independently verified splice-to-B spatial theorem, establish the relative markings and independent B peripheral equivalence, then P6/P8/P9. Figure 2 incomplete.
+

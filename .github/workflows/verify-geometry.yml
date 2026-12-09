@@ -297,6 +297,10 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalMeshSource.olean KnotGeometry/BlueLocalMeshSource.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalMeshTarget.olean KnotGeometry/BlueLocalMeshTarget.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalMeshAmbient.olean KnotGeometry/BlueLocalMeshAmbient.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/RelativeHeightLift.olean KnotGeometry/RelativeHeightLift.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/MeshVertexHeight.olean KnotGeometry/MeshVertexHeight.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalArcPaths.olean KnotGeometry/BlueLocalArcPaths.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueLocalArcAmbient.olean KnotGeometry/BlueLocalArcAmbient.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -498,6 +502,10 @@ jobs:
                        "BlueLocalMeshSource.wf_full", "BlueLocalMeshSource.det_check", "BlueLocalMeshSource.bounds", "BlueLocalMeshSource.sep_full",
                        "BlueLocalMeshTarget.wf_full", "BlueLocalMeshTarget.det_check", "BlueLocalMeshTarget.bounds", "BlueLocalMeshTarget.sep_full",
                        "BlueLocalMeshAmbient.source_boundary", "BlueLocalMeshAmbient.target_boundary", "BlueLocalMeshAmbient.geom_degree", "BlueLocalMeshAmbient.source_cover", "BlueLocalMeshAmbient.target_cover", "BlueLocalMeshAmbient.fixed_boundary", "BlueLocalMeshAmbient.local_planar_comparison",
+                       "RelativeHeightLift.extend_zero", "RelativeHeightLift.ambient",
+                       "MeshVertexHeight.edge_value", "MeshVertexHeight.interpolation",
+                       "BlueLocalArcPaths.edge_mem", "BlueLocalArcPaths.source_point", "BlueLocalArcPaths.target_point", "BlueLocalArcPaths.projection_compact", "BlueLocalArcPaths.source_height", "BlueLocalArcPaths.target_height", "BlueLocalArcPaths.source_graph", "BlueLocalArcPaths.target_graph",
+                       "BlueLocalArcAmbient.interior", "BlueLocalArcAmbient.boundary", "BlueLocalArcAmbient.planar_paths", "BlueLocalArcAmbient.spatial_paths",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

@@ -241,3 +241,5 @@ import KnotGeometry.BlueSeparatedLegs
 import KnotGeometry.BlueSeparatedCore
 import KnotGeometry.PlanarMeshSubdividedBoundary
 import KnotGeometry.PlanarMeshLocalCertificate
+import KnotGeometry.RelativeHeightLift
+import KnotGeometry.MeshVertexHeight

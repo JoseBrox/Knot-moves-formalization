@@ -323,6 +323,10 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/SmoothThreeLane.olean KnotGeometry/SmoothThreeLane.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/IndependentBStrip.olean KnotGeometry/IndependentBStrip.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueSmoothBoxes.olean KnotGeometry/BlueSmoothBoxes.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/SmoothThreeLaneGlobal.olean KnotGeometry/SmoothThreeLaneGlobal.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueGlobalSmoothBoxes.olean KnotGeometry/BlueGlobalSmoothBoxes.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/IndependentBraidEmbedding.olean KnotGeometry/IndependentBraidEmbedding.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/IndependentPanelBraids.olean KnotGeometry/IndependentPanelBraids.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -550,6 +554,10 @@ jobs:
                        "SmoothThreeLane.chart", "SmoothThreeLane.forward_smooth", "SmoothThreeLane.backward_smooth", "SmoothThreeLane.box_domain", "SmoothThreeLane.y_bounds", "SmoothThreeLane.lane_forward", "SmoothThreeLane.braid_inside",
                        "IndependentBStrip.edge_certificate", "IndependentBStrip.strip_slot", "IndependentBStrip.physical_formula", "IndependentBStrip.strip_exhaustion",
                        "BlueSmoothBoxes.A_original_exact", "BlueSmoothBoxes.braid_injective", "BlueSmoothBoxes.collar_values", "BlueSmoothBoxes.A_exact", "BlueSmoothBoxes.B_exact", "BlueSmoothBoxes.A_inv_smooth", "BlueSmoothBoxes.B_inv_smooth", "BlueSmoothBoxes.compare_smooth", "BlueSmoothBoxes.compare_inv_smooth", "BlueSmoothBoxes.compare_domain", "BlueSmoothBoxes.compare_image", "BlueSmoothBoxes.compare_braid", "BlueSmoothBoxes.smooth_braid",
+                       "SmoothThreeLaneGlobal.V_Y", "SmoothThreeLaneGlobal.Y_V", "SmoothThreeLaneGlobal.chart", "SmoothThreeLaneGlobal.box_germ", "SmoothThreeLaneGlobal.chart_agrees", "SmoothThreeLaneGlobal.chart_smoothOn", "SmoothThreeLaneGlobal.chart_inv_smoothOn",
+                       "BlueGlobalSmoothBoxes.germ_open", "BlueGlobalSmoothBoxes.box_germ", "BlueGlobalSmoothBoxes.globalA_image", "BlueGlobalSmoothBoxes.globalB_image", "BlueGlobalSmoothBoxes.germ_agreement", "BlueGlobalSmoothBoxes.germ_source", "BlueGlobalSmoothBoxes.germ_target", "BlueGlobalSmoothBoxes.global_smooth", "BlueGlobalSmoothBoxes.global_inv_smooth", "BlueGlobalSmoothBoxes.compare_image", "BlueGlobalSmoothBoxes.compare_braid",
+                       "IndependentBraidEmbedding.braidMap_continuous", "IndependentBraidEmbedding.braidMap_injective", "IndependentBraidEmbedding.braidMap_fixed", "IndependentBraidEmbedding.replace_fixed", "IndependentBraidEmbedding.replace_range", "IndependentBraidEmbedding.replace_embedding",
+                       "IndependentPanelBraids.normalized_exact", "IndependentPanelBraids.physical_embedding", "IndependentPanelBraids.B_range", "IndependentPanelBraids.A_embedding", "IndependentPanelBraids.B_embedding",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

@@ -45,6 +45,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 37 | Figure 2 | Reuse existing code and simplify; extend product-box/collar markings, independent orientation and filling comparison, then P6, P8 and P9. | 37 | 37 |
 | 38 | Figure 2 | Extend independent box comparison globally, prove red orientation and independent exterior/filling equivalence; complete P6, reuse smooth charts in P8, perform P9 and improve formalization efficiency. | 38 | 38 |
 | 39 | Figure 2 | Prioritize generic relative ambient extension and peripheral identification; export a compact verified dependency cache, compact handoff and bounded context, batch locally checked results, continue P7/P6/P8/P9. | 39 | 39 |
+| 40 | Figure 2 | Continue with next steps; always enumerate next steps. | 40 | 40 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

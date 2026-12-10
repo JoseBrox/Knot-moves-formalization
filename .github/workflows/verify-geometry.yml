@@ -340,6 +340,9 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/CirclePhaseIsotopy.olean KnotGeometry/CirclePhaseIsotopy.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/FibrePeripheralIsotopy.olean KnotGeometry/FibrePeripheralIsotopy.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/AnnularAmbientExtension.olean KnotGeometry/AnnularAmbientExtension.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/StraightArcTransport.olean KnotGeometry/StraightArcTransport.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PolygonArcTransport.olean KnotGeometry/PolygonArcTransport.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueIndependentMarks.olean KnotGeometry/BlueIndependentMarks.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -371,7 +374,7 @@ jobs:
                        "turnHomotopy_fixed", "turnHomotopy_start", "turnHomotopy_end", "GraphDisks.graphHomeo", "graph_range", "flatten", "flatten_graph", "height_affine",
                        "Piece.sound", "edge_sound", "panelA_disk_check", "panelC_disk_check",
                        "panelA_intersections", "panelC_intersections", "panelA_disk_boundary", "panelC_disk_boundary",
-                       "radial_inverse", "radialTorus", "extend", "extend_core", "extend_boundary",
+                       "radial_inverse", "radialTorus", "SolidTorusExtension.extend", "SolidTorusExtension.extend_core", "SolidTorusExtension.extend_boundary",
                        "meridianParam_coord", "circleFactor_value", "continuous_circleFactor", "circleFactor_nonzero",
                        "circleFactor_start", "circleFactor_end", "torusTurn", "torusTurn_end",
                        "rotation_add", "rotation_minus_one", "reframe", "reframe_removed",
@@ -577,6 +580,9 @@ jobs:
                        "CirclePhaseIsotopy.lift_strict", "CirclePhaseIsotopy.value_injective", "CirclePhaseIsotopy.value_surjective", "CirclePhaseIsotopy.positive", "CirclePhaseIsotopy.signed_value",
                        "FibrePeripheralIsotopy.move_bijective", "FibrePeripheralIsotopy.isotopy", "FibrePeripheralIsotopy.from_character",
                        "AnnularAmbientExtension.localAmbient", "AnnularAmbientExtension.local_inner", "AnnularAmbientExtension.local_fixed", "AnnularAmbientExtension.ambient", "AnnularAmbientExtension.ambient_fixed", "AnnularAmbientExtension.ambient_inner", "AnnularAmbientExtension.ambient_tube",
+                       "StraightArcTransport.clearance", "StraightArcTransport.motion_axis", "StraightArcTransport.motion_interval", "StraightArcTransport.exists_motion",
+                       "PolygonArcTransport.other_compact", "PolygonArcTransport.interior_unique", "PolygonArcTransport.chart_clear", "PolygonArcTransport.chart_edge", "PolygonArcTransport.exists_transport",
+                       "BlueIndependentMarks.chartB_value", "BlueIndependentMarks.orders", "BlueIndependentMarks.timeA", "BlueIndependentMarks.timeB", "BlueIndependentMarks.one_slot", "BlueIndependentMarks.all_slots", "BlueIndependentMarks.from_marked", "BlueIndependentMarks.complementary_cores",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
@@ -682,6 +688,7 @@ jobs:
             echo BluePanelBPeripheralAssembly
             echo BlueTwistSlotAssembly
             echo BlueTwistProductAssembly
+            echo BlueIndependentMarksAssembly
           } > "$RUNNER_TEMP/blue-mesh-build.txt"
           while IFS= read -r m; do
             echo "Checking $m"
@@ -694,7 +701,7 @@ jobs:
           for name in ("BlueMeshData.balance", "BlueMeshSource.meshCertificate",
                        "BlueMeshTarget.meshCertificate", "BlueMeshArc.subarc",
                        "BlueMeshArc.all_arcs", "BlueMeshAmbient.fixed_boundary",
-                       "BlueMeshAmbient.planar_comparison", "BlueMeshAmbient.spatial_comparison", "BluePanelBAssembly.actual_B_transported_exists", "BluePanelBPeripheralAssembly.actual_B_peripheral_exists", "BlueTwistSlotAssembly.actual_marked_cores", "BlueTwistProductAssembly.actual_compatible_boxes", "BlueTwistProductAssembly.actual_compatible_insertions"):
+                       "BlueMeshAmbient.planar_comparison", "BlueMeshAmbient.spatial_comparison", "BluePanelBAssembly.actual_B_transported_exists", "BluePanelBPeripheralAssembly.actual_B_peripheral_exists", "BlueTwistSlotAssembly.actual_marked_cores", "BlueTwistProductAssembly.actual_compatible_boxes", "BlueTwistProductAssembly.actual_compatible_insertions", "BlueIndependentMarksAssembly.actual_independent_marks"):
               pattern = r"^'KnotGeometry\." + re.escape(name) + r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
               matches = list(re.finditer(pattern, report, re.MULTILINE))
               assert len(matches) == 1, (name, len(matches))

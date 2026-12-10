@@ -8,6 +8,7 @@ Run: python3 code/check_blue_mesh.py [--output path.json]
 import argparse
 import hashlib
 import json
+from functools import cmp_to_key
 from check_blue_splice import B, black, red
 from fractions import Fraction as Q
 from collections import defaultdict, Counter
@@ -18,9 +19,28 @@ def dot(a,b,c):return (b[0]-a[0])*(c[0]-a[0])+(b[1]-a[1])*(c[1]-a[1])
 def between(a,b,x): return cross(a,b,x)==0 and dot(x,a,b)<=0
 def lerp(a,b,t):return tuple(x+(y-x)*t for x,y in zip(a,b))
 def area(poly): return sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(poly,poly[1:]+poly[:1]))
-def refine():
+# Separate mode: include the independent smooth-box footprints strictly
+# inside a common longitudinal strip.  In each selected predecessor edge
+# reparametrize the two cut points independently, in the same order.
+STRIP_S = (Q(-1,40), Q(41,40))
+STRIP_V = ((Q(39),Q(57)), (Q(79,2),Q(61)))
+SLOT_MARKS = (75,14,46)
+SLOT_A_TIMES = ((Q(8,15),Q(-1,15)), (Q(2,25),Q(1,25)), (Q(8,25),Q(-1,25)))
+SLOT_B_TIMES = ((Q(9,20),Q(-1,10)), (Q(1,20),Q(1,10)), (Q(9,20),Q(-1,10)))
+
+
+def strip_coord(side,p):
+    x,y=p[:2]
+    return ((5*x-3*y-734)/2,y) if side==0 else ((159-x-2*y)/2,x)
+
+
+def strip_point(side,s,v):
+    return ((734+2*s+3*v)/5,v) if side==0 else (v,(159-2*s-v)/2)
+
+
+def refine(independent_box=False):
     S=[black,red]; T=B
-    ps,pt={},{}; edges=[]; arcs=[]
+    ps,pt={},{}; edges=[]; arcs=[]; cuts={}
     for i,(s,t) in enumerate(zip(S,T)):
         u,v=[j for j,x in enumerate(s) if x[3]],[j for j,x in enumerate(t) if x[3]]
         assert [s[j][3] for j in u]==[t[j][3] for j in v] and u[0]==v[0]==0
@@ -31,25 +51,63 @@ def refine():
             def point(p,j,l,x):
                 y=x*l; a=y.numerator//y.denominator
                 return lerp(p[(j+a)%len(p)][:2],p[(j+a+1)%len(p)][:2],y-a)
+            pairs=[(x,x) for x in ts]
+            slot=None
+            if independent_box and i==0 and k in SLOT_MARKS:
+                slot=SLOT_MARKS.index(k)
+                assert ns==nt==1
+                a,b=SLOT_A_TIMES[slot]; c,d=SLOT_B_TIMES[slot]
+                pairs=sorted([(Q(0),Q(0)),(Q(1),Q(1))]+[(a+b*z,c+d*z) for z in STRIP_S])
+                assert all(x<y and u<v for (x,u),(y,v) in zip(pairs,pairs[1:]))
             ids=[]
-            for x in ts:
+            for x,y in pairs:
                 key=(0,abs(s[(u[k] if x==0 else u[k+1])%len(s)][3])) if x in (0,1) else (1,i,k,x)
-                for d,z in ((ps,point(s,u[k],ns,x)),(pt,point(t,v[k],nt,x))):
+                for d,z in ((ps,point(s,u[k],ns,x)),(pt,point(t,v[k],nt,y))):
                     if key in d: assert d[key]==z
                     d[key]=z
                 ids.append(key)
             edges.extend(zip(ids,ids[1:]))
-            arcs.append((i,k,list(zip(ts,ids))))
-    return ps,pt,edges,arcs
+            arcs.append((i,k,list(zip([x for x,y in pairs],ids))))
+            if independent_box:
+                # Preserve both time lists for the separate marked-arc proof.
+                arcs[-1]=(i,k,[(x,y,j) for (x,y),j in zip(pairs,ids)])
+            if slot is not None:
+                for z in STRIP_S:
+                    j=next(j for (x,y),j in zip(pairs,ids) if x==a+b*z)
+                    cuts[z,slot]=j
+    strip_faces=[]
+    if independent_box:
+        for n,z in enumerate(STRIP_S):
+            ids=[]
+            for j in range(5):
+                if j in (0,4):
+                    key=(4,n,j)
+                    for side,p in enumerate((ps,pt)):
+                        p[key]=strip_point(side,z,STRIP_V[side][j==4])
+                else:
+                    key=cuts[z,(1,2,0)[j-1]]
+                    for side,p in enumerate((ps,pt)):
+                        assert strip_coord(side,p[key])[0]==z,(side,j,z,key,p[key],strip_coord(side,p[key]))
+                ids.append(key)
+            edges.extend(zip(ids,ids[1:]))
+            strip_faces.append(ids)
+        edges.extend([(strip_faces[0][j],strip_faces[1][j]) for j in (0,4)])
+    return ps,pt,edges,arcs,strip_faces
 
 def facecycles(p,edges):
     adj=defaultdict(list)
     for a,b in edges:
         assert a!=b and b not in adj[a] and a not in adj[b];adj[a].append(b);adj[b].append(a)
-    def dr(a,b):
-        x,y=p[a];u,v=p[b]; assert (x==u)!=(y==v)
-        return 0 if u>x else 1 if v>y else 2 if u<x else 3
-    for a,ns in adj.items():ns.sort(key=lambda b:dr(a,b))
+    def compare(a,b,c):
+        x,y=p[a];u,v=p[b];w,z=p[c]
+        v1=(u-x,v-y); v2=(w-x,z-y)
+        def half(d): return 0 if d[1]>0 or d[1]==0 and d[0]>0 else 1
+        h1,h2=half(v1),half(v2)
+        if h1!=h2: return -1 if h1<h2 else 1
+        d=v1[0]*v2[1]-v1[1]*v2[0]
+        assert d!=0,(a,b,c,'coincident rays')
+        return -1 if d>0 else 1
+    for a,ns in adj.items():ns.sort(key=cmp_to_key(lambda b,c:compare(a,b,c)))
     remaining={(a,b) for a,ns in adj.items() for b in ns};res={}
     while remaining:
         start=h=min(remaining);seq=[]
@@ -72,7 +130,11 @@ def visible(p,edge,outer,a,b):
         elif segments_intersect(A,B,p[c],p[d]):return False
     return True
 
-s,t,edges,arcs=refine(); fs,ft=facecycles(s,edges),facecycles(t,edges)
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output",type=str,help="write the deterministic rational certificate JSON")
+parser.add_argument("--independent-box",action="store_true",help="add independent A/B strip faces and distinct marked times")
+args=parser.parse_args()
+s,t,edges,arcs,strip_faces=refine(args.independent_box); fs,ft=facecycles(s,edges),facecycles(t,edges)
 assert fs.keys()==ft.keys(); outer=next(k for k,a in fs.items() if a<0);assert ft[outer]<0
 print('refined',len(s),'edges',len(edges),'faces',len(fs),'outer len',len(outer))
 R=[(2,j) for j in range(4)]
@@ -133,7 +195,7 @@ def affine(P,tri,x,p):
     return tuple(u*p[tri[0]][i]+v*p[tri[1]][i]+w*p[tri[2]][i] for i in range(2))
 
 faces=[list(x) for x in sorted(fs) if x!=outer]+[f1,f2]
-assert len(faces)==52
+assert len(faces)==(58 if args.independent_box else 52)
 tris=[]
 for j,face in enumerate(faces):
     P={a:(Q(i),Q(i*i)) for i,a in enumerate(face)}
@@ -245,14 +307,28 @@ certificate={
     "target":[list(map(str,t[k])) for k in keys],
     "triangles":[[ids[k] for k in tri] for tri in tris],
     "corners":[ids[k] for k in R],
-    "marked_arcs":[[i,j,[[str(x),ids[k]] for x,k in a]] for i,j,a in arcs],
+    "marked_arcs":([[i,j,[[str(x),str(y),ids[k]] for x,y,k in a]] for i,j,a in arcs]
+                   if args.independent_box else [[i,j,[[str(x),ids[k]] for x,k in a]] for i,j,a in arcs]),
 }
+if args.independent_box:
+    # The four full quadrilateral bands must be unions of exactly two
+    # triangles, and every vertex of their mesh has the same longitudinal
+    # coordinate on both sides.  This verifies the actual PL fibre property.
+    bands=[]
+    for i in range(4):
+        vs={strip_faces[n][j] for n in range(2) for j in (i,i+1)}
+        fids=[j for j,f in enumerate(tris) if set(f)<=vs]
+        assert len(fids)==2 and set().union(*(set(tris[j]) for j in fids))==vs
+        for k in vs: assert strip_coord(0,s[k])[0]==strip_coord(1,t[k])[0]
+        for p in (s,t):
+            corners=[strip_faces[0][i],strip_faces[0][i+1],strip_faces[1][i+1],strip_faces[1][i]]
+            assert abs(area([p[k] for k in corners]))==sum(abs(area([p[k] for k in tris[j]])) for j in fids)
+        bands.append(fids)
+    certificate['independent_strip']={'sides':[[ids[k] for k in row] for row in strip_faces],
+                                      'bands':bands}
 raw=json.dumps(certificate,separators=(",",":"),sort_keys=True).encode()
 print("Compatible rational meshes verified:",len(keys),"vertices,",len(tris),"triangles")
 print("Exact separation, oriented boundary balance, fixed outer square and marked edges passed.")
 print("Certificate SHA-256:",hashlib.sha256(raw).hexdigest())
-parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--output",type=str,help="write the deterministic rational certificate JSON")
-args=parser.parse_args()
 if args.output:
     with open(args.output,"wb") as f:f.write(raw)

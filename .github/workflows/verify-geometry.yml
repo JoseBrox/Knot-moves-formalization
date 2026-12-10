@@ -358,6 +358,9 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PrescribedHeightShear.olean KnotGeometry/PrescribedHeightShear.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/RationalPolygonRefinement.olean KnotGeometry/RationalPolygonRefinement.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PlanarMeshStripCover.olean KnotGeometry/PlanarMeshStripCover.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/MarkedCircleOrientation.olean KnotGeometry/MarkedCircleOrientation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PositiveCoreLongitude.olean KnotGeometry/PositiveCoreLongitude.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/RadialGraphCollar.olean KnotGeometry/RadialGraphCollar.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -608,6 +611,9 @@ jobs:
                        "PrescribedHeightShear.extend_prescribed", "PrescribedHeightShear.ambient_prescribed",
                        "RationalPolygonRefinement.Data.times", "RationalPolygonRefinement.Data.projected_arc", "RationalPolygonRefinement.Data.vertex_value", "RationalPolygonRefinement.param",
                        "PlanarMeshStripCover.strip_degree", "PlanarMeshStripCover.region_square", "PlanarMeshStripCover.affine_region_image",
+                       "MarkedCircleOrientation.phase", "MarkedCircleOrientation.phase_continuous", "MarkedCircleOrientation.phase_formula", "MarkedCircleOrientation.paired_degree",
+                       "PositiveCoreLongitude.positive",
+                       "RadialGraphCollar.markedCollar", "RadialGraphCollar.radialFilling", "RadialGraphCollar.ray_removed", "RadialGraphCollar.annulusChart", "RadialGraphCollar.chart_outer", "RadialGraphCollar.chart_inner",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
@@ -907,8 +913,11 @@ jobs:
             echo BlueBoxMeshPlanar
             echo BlueBoxSpatialComparison
             echo BlueBoxPhysicalComparison
+            echo BlueRedCoreMarks
+            echo BlueMarkedRedTransport
             cat KnotGeometry/blue_box_membership_modules.txt
             echo BlueBoxMeshAssembly
+            echo BlueMarkedRedAssembly
           } > "$RUNNER_TEMP/blue-box-mesh-build.txt"
           while IFS= read -r m; do
             echo "Checking $m"
@@ -953,6 +962,15 @@ jobs:
               "BlueBoxPhysicalComparison.comparison",
               "BlueBoxPhysicalComparison.box_model",
               "BlueBoxPhysicalComparison.independent_insertions",
+              "BlueBoxPhysicalComparison.comparison_marked",
+              "BlueRedCoreMarks.edge_order",
+              "BlueRedCoreMarks.original_red",
+              "BlueRedCoreMarks.src_value",
+              "BlueRedCoreMarks.tgt_value",
+              "BlueRedCoreMarks.changeCircle_value",
+              "BlueRedCoreMarks.changeCircle_degree",
+              "BlueMarkedRedTransport.transported",
+              "BlueMarkedRedTransport.red_degrees",
               "BlueBoxMeshData.balance",
               "BlueBoxMeshSource.meshCertificate",
               "BlueBoxMeshTarget.meshCertificate",
@@ -961,6 +979,7 @@ jobs:
               "BlueBoxMeshAssembly.fixed_boundary",
               "BlueBoxMeshAssembly.actual_planar",
               "BlueBoxMeshAssembly.actual_independent_insertions",
+              "BlueMarkedRedTransport.actual_red_degrees",
           ):
               pattern = r"^'KnotGeometry\." + re.escape(name) + r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
               matches = list(re.finditer(pattern, report, re.MULTILINE))

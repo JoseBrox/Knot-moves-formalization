@@ -37,10 +37,11 @@ variable (hP : ∀ x : K,P (MarkedProjectionMatching.projected splice A x)=Marke
 variable (hchart : ∀ q : Rect,q.1.val∈Icc (-1/80:ℝ) (81/80) → P (chartA.map q)=chartB.map q)
 
 include hP hchart in
-theorem comparison : ∃ G : R3 ≃ₜ R3,
+theorem comparison_marked : ∃ G : R3 ≃ₜ R3,
     G '' physicalBlack=component panelB ⟨0,by decide +kernel⟩ ∧
     G '' original 2=component panelB ⟨1,by decide +kernel⟩ ∧
-    ∀ q : Rect,∀ w : ℝ,q∈central → G (BlueSmoothBoxes.A (model q w))=BlueSmoothBoxes.B (model q w) := by
+    (∀ q : Rect,∀ w : ℝ,q∈central → G (BlueSmoothBoxes.A (model q w))=BlueSmoothBoxes.B (model q w)) ∧
+    ∀ q : Domain (count (1:Fin 2)),G (half (linkMap splice (A ⟨1,q⟩)))=linkMap panelB (B ⟨1,q⟩) := by
   obtain ⟨H,hH,hC⟩ := spatial_lift P hP hchart
   let E := productCoordinates.trans (H.trans productCoordinates.symm)
   have he (x : K) : E (half (linkMap splice (A x)))=linkMap panelB (B x) := by
@@ -51,7 +52,7 @@ theorem comparison : ∃ G : R3 ≃ₜ R3,
     rw [← component_param splice c count source,← component_param panelB c count target,← range_comp,← range_comp]
     exact congrArg range (funext (fun q => he ⟨c,q⟩))
   obtain ⟨F,hF,hb,hr⟩ := BlueActualSpliceComparison.relative_comparison
-  refine ⟨F.trans E,?_,?_,?_⟩
+  refine ⟨F.trans E,?_,?_,?_,?_⟩
   · change (fun x => E (F x)) '' physicalBlack=_; rw [← image_image,hb,hc]
   · change (fun x => E (F x)) '' original 2=_; rw [← image_image,hr,hc]
   · intro q w hq
@@ -69,6 +70,22 @@ theorem comparison : ∃ G : R3 ≃ₜ R3,
     rw [← ha,← hb,hC _ _ hq]
     congr 1
     unfold dz; ring
+
+  · intro q
+    have hm : half (linkMap splice (A ⟨1,q⟩))∈half '' component splice ⟨1,by decide +kernel⟩ :=
+      ⟨_,⟨(source ⟨1,by decide +kernel⟩).curve q,rfl⟩,rfl⟩
+    rw [BlueTargetExhaustion.target_red] at hm
+    change E (F (half (linkMap splice (A ⟨1,q⟩))))=_
+    rw [hF _ (red_off _ hm)]
+    exact he ⟨1,q⟩
+
+include hP hchart in
+theorem comparison : ∃ G : R3 ≃ₜ R3,
+    G '' physicalBlack=component panelB ⟨0,by decide +kernel⟩ ∧
+    G '' original 2=component panelB ⟨1,by decide +kernel⟩ ∧
+    ∀ q : Rect,∀ w : ℝ,q∈central → G (BlueSmoothBoxes.A (model q w))=BlueSmoothBoxes.B (model q w) := by
+  obtain ⟨G,hb,hr,h,_⟩ := comparison_marked P hP hchart
+  exact ⟨G,hb,hr,h⟩
 
 /-- The full original model box has an open collar inside the matched
 germ. In particular every all-integer braid is compared pointwise. -/
@@ -100,6 +117,7 @@ theorem independent_insertions : ∃ G : R3 ≃ₜ R3,
   have hbr : BlueTwistInsertion.braided m⊆box := by rintro _ ⟨q,rfl⟩; exact braid_inside m q.1 q.2
   rw [image_union,image_diff G.injective,hs,he Subset.rfl,he hbr]
 
+#print axioms comparison_marked
 #print axioms comparison
 #print axioms box_model
 #print axioms independent_insertions

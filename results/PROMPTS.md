@@ -48,6 +48,7 @@ Count each human task prompt in this project once, including follow-up instructi
 | 40 | Figure 2 | Continue with next steps; always enumerate next steps. | 40 | 40 |
 | 41 | Figure 2 | Extend independent product-box comparison; red orientation, annular products and filling; P6, P8, P9. | 41 | 41 |
 | 42 | Figure 2 | Estimate completion; instantiate augmented mesh and actual spatial box comparison; red orientation, annular products, independent filling, P6, P8, P9. | 42 | 42 |
+| 43 | Figure 2 | Recover augmented-mesh audit; red orientation, annular products, independent filling, P6, P8, P9. | 43 | 43 |
 
 **Counting note:** the technical continuation of the interrupted fifth answer is not an additional challenge prompt. That continuation left the cumulative counts unchanged at five; prompt 6 then advanced them to six.
 

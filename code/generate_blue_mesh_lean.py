@@ -8,8 +8,13 @@ from collections import Counter
 from functools import lru_cache
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('json',type=Path);parser.add_argument('--out',type=Path,required=True)
+parser.add_argument('--independent-box',action='store_true')
 args=parser.parse_args();m=json.loads(args.json.read_text());fs=m['triangles']; nv=len(m['source']); L=m['square_side']; corner=m['corners']; out=args.out;out.mkdir(parents=True,exist_ok=True)
-assert nv==550 and len(fs)==1094 and L==250
+if args.independent_box:
+ import tempfile
+ scratch=tempfile.TemporaryDirectory(); out=Path(scratch.name)
+assert (nv,len(fs)) == ((560,1114) if args.independent_box else (550,1094)) and L==250
+assert args.independent_box == ('independent_strip' in m)
 qs=[[tuple(map(Q,p)) for p in m[side]] for side in ('source','target')]
 den=[math.lcm(*(x.denominator for p in side for x in p)) for side in qs]
 ps=[[tuple(int(x*d) for x in p) for p in side] for side,d in zip(qs,den)]
@@ -154,3 +159,16 @@ end {ns}''']
 print('nodes',len(coarse),'root',root.i,'largest residual',max(map(len,res.values())))
 
 (out/'blue_mesh_modules.txt').write_text('\n'.join(modules)+'\n')
+
+# Keep both independent certificates in distinct namespaces; the original
+# generated files and build list are byte-identical in default mode.
+if args.independent_box:
+ for mod in modules:
+  p=out/(mod+'.lean')
+  text=p.read_text().replace('BlueMesh','BlueBoxMesh')
+  if mod.endswith('Points'):
+   text=text.replace('import KnotGeometry.BlueBoxMeshData','import KnotGeometry.BlueBoxMeshLabels',1)
+  elif mod in ('BlueMeshSourceTree00','BlueMeshTargetTree00'):
+   text='import KnotGeometry.BlueBoxMeshData\n'+text
+  (args.out/(mod.replace('BlueMesh','BlueBoxMesh')+'.lean')).write_text(text)
+ (args.out/'blue_box_mesh_modules.txt').write_text('\n'.join(mod.replace('BlueMesh','BlueBoxMesh') for mod in modules)+'\n')

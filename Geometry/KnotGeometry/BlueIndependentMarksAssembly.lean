@@ -6,7 +6,7 @@ comparison using the separately generated global mesh certificate. -/
 noncomputable section
 namespace KnotGeometry.BlueIndependentMarksAssembly
 open Set PolygonCycle PolygonRealization Figure2Realizations
-open BlueSeparatedCore BlueTwistSlotMarks BlueTwistBox GeometricBraid
+open BlueSourceExhaustion BlueSeparatedCore BlueTwistSlotMarks BlueTwistBox GeometricBraid
 open BlueIndependentMarks
 
 theorem actual_independent_marks :
@@ -17,7 +17,7 @@ theorem actual_independent_marks :
       G '' (allSource \ (BlueSmoothBoxes.A '' SmoothThreeLane.box))=
         IndependentBStrip.allB \ (BlueSmoothBoxes.B '' SmoothThreeLane.box) := by
   obtain ⟨H,hH⟩ := BlueMeshAmbient.spatial_comparison
-  obtain ⟨G,hb,hr,hm⟩ := from_marked H hH
+  obtain ⟨G,hb,hr,hm⟩ := BlueIndependentMarks.from_marked H hH
   exact ⟨G,hb,hr,hm,complementary_cores G hb hr hm⟩
 
 #print axioms actual_independent_marks

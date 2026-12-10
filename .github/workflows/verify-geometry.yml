@@ -10,6 +10,8 @@ on:
       - 'code/check_blue_mesh.py'
       - 'code/check_blue_local_mesh.py'
       - 'code/generate_blue_mesh_lean.py'
+      - 'code/generate_blue_box_refinement.py'
+      - 'code/generate_blue_box_membership.py'
       - 'code/generate_blue_mesh_arcs.py'
       - 'code/lean_cache_imports.lean'
       - 'code/export_lean_import_cache.py'
@@ -25,7 +27,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Check realized crossing-disk controls
@@ -354,6 +356,8 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PlanarMeshMarkedRegion.olean KnotGeometry/PlanarMeshMarkedRegion.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PairedMeshArcs.olean KnotGeometry/PairedMeshArcs.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PrescribedHeightShear.olean KnotGeometry/PrescribedHeightShear.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/RationalPolygonRefinement.olean KnotGeometry/RationalPolygonRefinement.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PlanarMeshStripCover.olean KnotGeometry/PlanarMeshStripCover.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -602,6 +606,8 @@ jobs:
                        "PlanarMeshMarkedRegion.domain_mono", "PlanarMeshMarkedRegion.region_image", "PlanarMeshMarkedRegion.affine_eval", "PlanarMeshMarkedRegion.affine_region",
                        "PairedMeshArcs.paired_arc",
                        "PrescribedHeightShear.extend_prescribed", "PrescribedHeightShear.ambient_prescribed",
+                       "RationalPolygonRefinement.Data.times", "RationalPolygonRefinement.Data.projected_arc", "RationalPolygonRefinement.Data.vertex_value", "RationalPolygonRefinement.param",
+                       "PlanarMeshStripCover.strip_degree", "PlanarMeshStripCover.region_square", "PlanarMeshStripCover.affine_region_image",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
@@ -881,3 +887,84 @@ jobs:
           path: ${{ runner.temp }}/import-cache/import-cache-015
           retention-days: 90
           compression-level: 0
+
+      - name: Verify augmented independent box mesh and spatial assembly
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 code/generate_blue_mesh_lean.py "$RUNNER_TEMP/blue_independent_box_mesh.json" --independent-box --out Geometry/KnotGeometry
+          python3 code/generate_blue_box_refinement.py "$RUNNER_TEMP/blue_independent_box_mesh.json" --out Geometry/KnotGeometry
+          python3 code/generate_blue_box_membership.py "$RUNNER_TEMP/blue_independent_box_mesh.json" --out Geometry/KnotGeometry
+          cd Geometry
+          {
+            cat KnotGeometry/blue_box_mesh_modules.txt
+            echo BlueBoxRefinedParameters
+            echo BlueBoxRefinedEdges
+            echo BlueBoxMeshArcs
+            echo BlueBoxRefinedHeight
+            echo BlueBoxMeshStrip
+            echo BlueBoxMeshMarks
+            echo BlueBoxMeshPlanar
+            echo BlueBoxSpatialComparison
+            echo BlueBoxPhysicalComparison
+            cat KnotGeometry/blue_box_membership_modules.txt
+            echo BlueBoxMeshAssembly
+          } > "$RUNNER_TEMP/blue-box-mesh-build.txt"
+          while IFS= read -r m; do
+            echo "Checking $m"
+            lake env lean -j 1 -o ".lake/build/lib/lean/KnotGeometry/$m.olean" "KnotGeometry/$m.lean" 2>&1
+          done < "$RUNNER_TEMP/blue-box-mesh-build.txt" | tee "$RUNNER_TEMP/blue-box-mesh-audit.txt"
+          python3 - "$RUNNER_TEMP/blue-box-mesh-audit.txt" <<'PY'
+          import re, sys
+          report = open(sys.argv[1], encoding="utf-8").read()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in (
+              "BlueBoxRefinedParameters.A",
+              "BlueBoxRefinedParameters.B",
+              "BlueBoxRefinedParameters.crossBlackCertificate",
+              "BlueBoxRefinedParameters.crossRedCertificate",
+              "BlueBoxMeshArcs.source_points",
+              "BlueBoxMeshArcs.target_points",
+              "BlueBoxMeshArcs.source_arc",
+              "BlueBoxMeshArcs.target_arc",
+              "BlueBoxMeshArcs.graph_comparison",
+              "BlueBoxRefinedHeight.cross_times",
+              "BlueBoxRefinedHeight.visit_height",
+              "BlueBoxRefinedHeight.difference_fibres",
+              "BlueBoxMeshStrip.stripBalance",
+              "BlueBoxMeshStrip.regionA",
+              "BlueBoxMeshStrip.regionB",
+              "BlueBoxMeshStrip.strip_image",
+              "BlueBoxMeshStrip.strip_base",
+              "BlueBoxMeshMarks.edge_in_strip",
+              "BlueBoxMeshMarks.laneA",
+              "BlueBoxMeshMarks.laneB",
+              "BlueBoxMeshMarks.sides",
+              "BlueBoxMeshMarks.marks",
+              "BlueBoxMeshPlanar.paired_graph",
+              "BlueBoxMeshPlanar.marked_strip",
+              "BlueBoxMeshPlanar.comparison",
+              "BlueBoxSpatialComparison.region_closed",
+              "BlueBoxSpatialComparison.difference_value",
+              "BlueBoxSpatialComparison.lane_heightA",
+              "BlueBoxSpatialComparison.lane_heightB",
+              "BlueBoxSpatialComparison.prescribed_agreement",
+              "BlueBoxSpatialComparison.spatial_lift",
+              "BlueBoxPhysicalComparison.comparison",
+              "BlueBoxPhysicalComparison.box_model",
+              "BlueBoxPhysicalComparison.independent_insertions",
+              "BlueBoxMeshData.balance",
+              "BlueBoxMeshSource.meshCertificate",
+              "BlueBoxMeshTarget.meshCertificate",
+              "BlueBoxMeshMembership.marked_membership",
+              "BlueBoxMeshMembership.strip_membership",
+              "BlueBoxMeshAssembly.fixed_boundary",
+              "BlueBoxMeshAssembly.actual_planar",
+              "BlueBoxMeshAssembly.actual_independent_insertions",
+          ):
+              pattern = r"^'KnotGeometry\." + re.escape(name) + r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
+              matches = list(re.finditer(pattern, report, re.MULTILINE))
+              assert len(matches) == 1, (name, len(matches))
+              if matches[0].group(2) is not None:
+                  assert {x.strip() for x in matches[0].group(2).split(",")} <= allowed, matches[0].group(0)
+          PY

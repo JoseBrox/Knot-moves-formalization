@@ -363,6 +363,12 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/RadialGraphCollar.olean KnotGeometry/RadialGraphCollar.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/MeridianSliceDegree.olean KnotGeometry/MeridianSliceDegree.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueRedTubeGerm.olean KnotGeometry/BlueRedTubeGerm.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/MultiTubeComparison.olean KnotGeometry/MultiTubeComparison.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/MultiAnnularFilling.olean KnotGeometry/MultiAnnularFilling.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/SkewPeripheralIsotopy.olean KnotGeometry/SkewPeripheralIsotopy.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/FiniteSphereMotion.olean KnotGeometry/FiniteSphereMotion.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/RedCheckerPhysical.olean KnotGeometry/RedCheckerPhysical.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/NestedAngularCollar.olean KnotGeometry/NestedAngularCollar.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -622,6 +628,12 @@ jobs:
                        "BlueStripPlanarComparison.planar_comparison_off",
                        "MeridianSliceDegree.positive_normal", "MeridianSliceDegree.degree_of_slice", "MeridianSliceDegree.rotated_slice", "MeridianSliceDegree.transition_positive",
                        "BlueRedTubeGerm.red_x", "BlueRedTubeGerm.raw_red_halfspace", "BlueRedTubeGerm.straight_off", "BlueRedTubeGerm.standard_red_fixed", "BlueRedTubeGerm.cleared_red_value", "BlueRedTubeGerm.exact_cancellation",
+                       "MultiTubeComparison.preserves_interior", "MultiTubeComparison.removed_eq", "MultiTubeComparison.exterior", "MultiTubeComparison.filling", "MultiTubeComparison.filling_exterior", "MultiTubeComparison.ambient", "MultiTubeComparison.ambient_tube", "MultiTubeComparison.ambient_outside",
+                       "MultiAnnularFilling.restricted_filling", "MultiAnnularFilling.ambient_inner", "MultiAnnularFilling.ambient_fixed", "MultiAnnularFilling.exterior", "MultiAnnularFilling.actual_filling",
+                       "SkewPeripheralIsotopy.move_bijective", "SkewPeripheralIsotopy.residual_formula", "SkewPeripheralIsotopy.isotopy", "SkewPeripheralIsotopy.from_characters",
+                       "FiniteSphereMotion.restrict_value", "FiniteSphereMotion.restrict_joint",
+                       "RedCheckerPhysical.sphere_fixed", "RedCheckerPhysical.north_fixed", "RedCheckerPhysical.finiteMotion_joint", "RedCheckerPhysical.finiteMotion_start", "RedCheckerPhysical.finiteMotion_fixed", "RedCheckerPhysical.finiteMotion_output", "RedCheckerPhysical.checkerTarget_outside",
+                       "NestedAngularCollar.pullback", "NestedAngularCollar.pullback_core", "NestedAngularCollar.actual_boundary", "NestedAngularCollar.collar",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +

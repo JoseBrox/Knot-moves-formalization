@@ -122,6 +122,28 @@ theorem spatial_lift : ∃ H : (R2×ℝ) ≃ₜ (R2×ℝ),
   · intro q w hq
     rw [hC _ _ ⟨q,hq,rfl⟩,hchart _ hq.1,difference_value q hq]
 
+include hP hchart in
+theorem spatial_lift_shear : ∃ (H : (R2×ℝ) ≃ₜ (R2×ℝ)) (D : R2 → ℝ),
+    Continuous D ∧
+    (∀ x : K,H (MarkedProjectionMatching.projected splice A x,oldHeight x)=(MarkedProjectionMatching.projected panelB B x,newHeight x)) ∧
+    (∀ q : Rect,∀ w : ℝ,q∈central → H (chartA.map q,w)=(chartB.map q,w+dz q.1.val (q.2.val+SmoothStripChart.center))) ∧
+    ∀ p : R2,∀ w : ℝ,H (p,w)=(P p,w+D p) := by
+  obtain ⟨D,hD,hDK,hDC⟩ := PrescribedHeightShear.extend_prescribed (MarkedProjectionMatching.projected splice A)
+    (MarkedProjectionMatching.projected_continuous splice A) (fun x => newHeight x-oldHeight x)
+    (newHeight_continuous.sub oldHeight_continuous)
+    (fun x y h => difference_fibres x y (by rw [← hP x,← hP y,h])) region region_closed difference difference_cont
+    (prescribed_agreement P hP hchart)
+  let H := (VerticalHeightShear.shear D hD).trans (P.prodCongr (Homeomorph.refl ℝ))
+  refine ⟨H,D,hD,?_,?_,fun p w => rfl⟩
+  · intro x
+    change (P (MarkedProjectionMatching.projected splice A x),oldHeight x+D (MarkedProjectionMatching.projected splice A x))=_
+    rw [hP,hDK]; congr 1; ring
+  · intro q w hq
+    change (P (chartA.map q),w+D (chartA.map q))=_
+    rw [hchart _ hq.1,hDC _ ⟨q,hq,rfl⟩,difference_value q hq]
+
+#print axioms spatial_lift_shear
+
 #print axioms region_closed
 #print axioms difference_value
 #print axioms lane_heightA

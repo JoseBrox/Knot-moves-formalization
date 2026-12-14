@@ -229,6 +229,44 @@ theorem compare_character (F : Comp L → Circle) (hF : Continuous F) :
   rw [mul_assoc,← unitExp_add] at he
   rw [he,mul_assoc,← unitExp_add,add_neg_cancel,show unitExp 0=1 by simp [unitExp],mul_one]
 
+include hcore in
+theorem fit_below (δ : ℝ) (hδ : 0<δ) : ∃ r : ℝ, ∃ hr : 0<r, ∃ hr' : r<1,
+    r<δ ∧ ∀ x : Torus,Q.tube () (coreMap r hr hr' x)∈L.removed := by
+  let F (p : ℝ × Torus) := Q.tube () (shrink (clamp p.1) p.2)
+  have hF : Continuous F := (Q.continuous_tube ()).comp
+    (shrink_continuous.comp ((clamp_continuous.comp continuous_fst).prodMk continuous_snd))
+  let bad := F ⁻¹' L.removedᶜ
+  have hbad : IsClosed bad := L.removed_open.isClosed_compl.preimage hF
+  have hzero (x : Torus) : (0,x)∉bad := by
+    change ¬¬ F (0,x)∈L.removed
+    apply not_not.mpr
+    unfold F
+    change Q.tube () (shrink (clamp 0) x)∈L.removed
+    rw [clamp_lo,show shrink lo x=(zeroDisk,x.2) from shrink_zero x]
+    apply core_removed L
+    rw [hcore]
+    exact ⟨x.2,rfl⟩
+  obtain ⟨e,he,hfit⟩ := MiterTube.small_parameter bad hbad hzero
+  let r := min (min (e/2) (1/2)) (δ/2)
+  have hr : 0<r := lt_min (lt_min (by positivity) (by norm_num)) (by positivity)
+  have hr' : r<1 := (min_le_left _ _).trans_lt ((min_le_right _ _).trans_lt (by norm_num))
+  refine ⟨r,hr,hr',(min_le_right _ _).trans_lt (by linarith),?_⟩
+  intro x
+  have h := hfit r (by rw [abs_of_pos hr]; exact (min_le_left _ _).trans_lt ((min_le_left _ _).trans_lt (by linarith))) x
+  change ¬¬ F (r,x)∈L.removed at h
+  have h := Classical.not_not.mp h
+  unfold F at h
+  have heq : shrink (clamp r) x=coreMap r hr hr' x := by
+    apply Prod.ext
+    · apply Subtype.ext
+      change (clamp r).val • x.1.val=r • x.1.val
+      rw [clamp_mem r ⟨hr.le,hr'.le⟩]
+    · rfl
+  rw [heq] at h
+  exact h
+
+#print axioms fit_below
+
 #print axioms fit
 #print axioms transition_continuous
 #print axioms compare_character

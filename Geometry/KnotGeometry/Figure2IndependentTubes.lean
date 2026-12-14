@@ -94,6 +94,18 @@ theorem independentD (H : R3 ≃ₜ Space) :
   have he : single M ()=M := by apply tubes_eq_of_map; funext i; cases i; rfl
   exact ⟨ρ,Q,M,hρ,hq (),hm (),hcore (),he ▸ hc ()⟩
 
+theorem independentB_exact (H : R3 ≃ₜ Space) :
+    ∃ (ρ : ℝ) (Q : FramedTubes R3 J) (M : FramedTubes Sphere3 J),0<ρ ∧
+      (∀ i t,Q.tube i t=LinkReferenceTubes.eval idxB goodB i ρ t) ∧
+      (∀ i,range (M.tube i)=embed H '' range (Q.tube i)) ∧
+      (∀ i w,M.tube i (zeroDisk,w)=embed H (LinkReferenceTubes.core idxB i w)) ∧
+      (∀ i,HasCoefficient (single M i) (coeffB i)) ∧
+      ∃ j : J → ℤ,∀ i t,M.tube i t=embed H (MiterTube.tube (frames idxB goodB i) ρ (adjust (j i) t)) := by
+  obtain ⟨ρ,Q,M,hρ,hq,_,hm,hcore,hc,j,hj⟩ := prescribed_exact H idxB idxB_injective panelB_realized.good goodB testB flatB coeffB univ isOpen_univ (fun _ _ => mem_univ _)
+  exact ⟨ρ,Q,M,hρ,hq,hm,hcore,hc,j,hj⟩
+
+#print axioms independentB_exact
+
 #print axioms idxB_injective
 #print axioms flatB
 #print axioms independentB

@@ -45,6 +45,20 @@ theorem comparison : ∃ P : R2 ≃ₜ R2,
   rw [hlink _ hp]
   exact paired_graph fs hmarked G hG x
 
+include hmarked hG hfs in
+theorem comparison_off : ∃ P : R2 ≃ₜ R2,
+    (∀ x : K,P (MarkedProjectionMatching.projected splice A x)=MarkedProjectionMatching.projected panelB B x) ∧
+    (∀ q : Rect,q.1.val∈Icc (-1/80:ℝ) (81/80) → P (chartA.map q)=chartB.map q) ∧
+    (∀ p,G p∉stripB → P p=G p) := by
+  obtain ⟨P,_,hlink,hchart,hoff⟩ := BlueStripPlanarComparison.planar_comparison_off G (marked_strip fs hfs hmarked G hG)
+  refine ⟨P,?_,hchart,hoff⟩
+  intro x
+  have hp : MarkedProjectionMatching.projected splice A x∈IndependentWideStrips.projected splice := ⟨A x,rfl⟩
+  rw [hlink _ hp]
+  exact paired_graph fs hmarked G hG x
+
+#print axioms comparison_off
+
 #print axioms paired_graph
 #print axioms marked_strip
 #print axioms comparison

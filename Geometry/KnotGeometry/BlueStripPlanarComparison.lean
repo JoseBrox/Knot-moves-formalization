@@ -116,6 +116,28 @@ theorem planar_comparison : ∃ P : R2 ≃ₜ R2,
     (projected splice) (projected panelB) hG.link (fixes_link_marks G hG)
   exact ⟨P,hP,hlink,fun q hq => hval q (weight_plateau q.1 hq)⟩
 
+include hG in
+theorem planar_comparison_off : ∃ P : R2 ≃ₜ R2,
+    P '' projected splice=projected panelB ∧
+    (∀ p∈projected splice,P p=G p) ∧
+    (∀ q : Rect,q.1.val∈Icc (-1/80:ℝ) (81/80) → P (chartA.map q)=chartB.map q) ∧
+    (∀ p,G p∉stripB → P p=G p) := by
+  let F := normalized G hG
+  have hlow (s : Base) : F (s,RelativeFibreBlend.lo (-b) b (by norm_num))=(s,RelativeFibreBlend.lo (-b) b (by norm_num)) := normalized_side G hG _ (Or.inl rfl)
+  have hhigh (s : Base) : F (s,RelativeFibreBlend.hi (-b) b (by norm_num))=(s,RelativeFibreBlend.hi (-b) b (by norm_num)) := normalized_side G hG _ (Or.inr rfl)
+  obtain ⟨P,hP,hval,hoff,hlink⟩ := RelativeFibreBlend.relative_comparison (-b) b (by norm_num) F
+    (normalized_base G hG) hlow hhigh weight weight_cont weight_bounds chartA chartB G
+    (fun p => (normalized_value G hG p).symm) (boundary_fix G hG) (inverse_boundary G hG)
+    (projected splice) (projected panelB) hG.link (fixes_link_marks G hG)
+  refine ⟨P,hP,hlink,fun q hq => hval q (weight_plateau q.1 hq),?_⟩
+  intro p hp
+  apply hoff
+  intro h
+  obtain ⟨q,_,he⟩ := h
+  exact hp (rangeB ▸ ⟨q,he⟩)
+
+#print axioms planar_comparison_off
+
 #print axioms normalized_value
 #print axioms normalized_base
 #print axioms normalized_side

@@ -361,6 +361,8 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/MarkedCircleOrientation.olean KnotGeometry/MarkedCircleOrientation.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PositiveCoreLongitude.olean KnotGeometry/PositiveCoreLongitude.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/RadialGraphCollar.olean KnotGeometry/RadialGraphCollar.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/MeridianSliceDegree.olean KnotGeometry/MeridianSliceDegree.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueRedTubeGerm.olean KnotGeometry/BlueRedTubeGerm.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -614,6 +616,12 @@ jobs:
                        "MarkedCircleOrientation.phase", "MarkedCircleOrientation.phase_continuous", "MarkedCircleOrientation.phase_formula", "MarkedCircleOrientation.paired_degree",
                        "PositiveCoreLongitude.positive",
                        "RadialGraphCollar.markedCollar", "RadialGraphCollar.radialFilling", "RadialGraphCollar.ray_removed", "RadialGraphCollar.annulusChart", "RadialGraphCollar.chart_outer", "RadialGraphCollar.chart_inner",
+                       "NestedPeripheralComparison.fit_below",
+                       "PolygonFramedSystem.prescribed_exact",
+                       "Figure2IndependentTubes.independentB_exact",
+                       "BlueStripPlanarComparison.planar_comparison_off",
+                       "MeridianSliceDegree.positive_normal", "MeridianSliceDegree.degree_of_slice", "MeridianSliceDegree.rotated_slice", "MeridianSliceDegree.transition_positive",
+                       "BlueRedTubeGerm.red_x", "BlueRedTubeGerm.raw_red_halfspace", "BlueRedTubeGerm.straight_off", "BlueRedTubeGerm.standard_red_fixed", "BlueRedTubeGerm.cleared_red_value", "BlueRedTubeGerm.exact_cancellation",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
@@ -915,9 +923,14 @@ jobs:
             echo BlueBoxPhysicalComparison
             echo BlueRedCoreMarks
             echo BlueMarkedRedTransport
+            echo BlueRedMeshSlice
+            echo BlueRedNormalGeometry
+            echo BlueRedSliceTransition
+            echo BlueRedPositiveTransport
             cat KnotGeometry/blue_box_membership_modules.txt
             echo BlueBoxMeshAssembly
             echo BlueMarkedRedAssembly
+            echo BlueRedPositiveAssembly
           } > "$RUNNER_TEMP/blue-box-mesh-build.txt"
           while IFS= read -r m; do
             echo "Checking $m"
@@ -980,6 +993,22 @@ jobs:
               "BlueBoxMeshAssembly.actual_planar",
               "BlueBoxMeshAssembly.actual_independent_insertions",
               "BlueMarkedRedTransport.actual_red_degrees",
+              "BlueBoxMeshPlanar.comparison_off",
+              "BlueBoxSpatialComparison.spatial_lift_shear",
+              "BlueBoxPhysicalComparison.comparison_shear",
+              "BlueRedMeshSlice.bend_sign",
+              "BlueRedMeshSlice.bend_continuous",
+              "BlueRedMeshSlice.normal_line",
+              "BlueRedMeshSlice.amended_normal_line",
+              "BlueRedNormalGeometry.midpoint_mark",
+              "BlueRedNormalGeometry.core_midpoints",
+              "BlueRedNormalGeometry.source_mid",
+              "BlueRedNormalGeometry.target_mid",
+              "BlueRedSliceTransition.normal_small",
+              "BlueRedSliceTransition.positive",
+              "BlueRedPositiveTransport.transported_exact",
+              "BlueRedPositiveTransport.red_degrees_positive",
+              "BlueRedPositiveAssembly.actual_red_degrees_positive",
           ):
               pattern = r"^'KnotGeometry\." + re.escape(name) + r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
               matches = list(re.finditer(pattern, report, re.MULTILINE))
@@ -987,3 +1016,112 @@ jobs:
               if matches[0].group(2) is not None:
                   assert {x.strip() for x in matches[0].group(2).split(",")} <= allowed, matches[0].group(0)
           PY
+      - name: Prepare offline post-mesh delta
+        id: mesh_checkpoint
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          cache="$RUNNER_TEMP/mesh-checkpoint"
+          mkdir -p "$cache"
+          git rev-parse HEAD > "$cache/revision.txt"
+          git -C Geometry/.lake/packages/mathlib rev-parse HEAD > "$cache/mathlib-revision.txt"
+          lean --version > "$cache/lean-version.txt"
+          cp "$RUNNER_TEMP/blue-mesh-audit.txt" "$cache/blue-mesh-audit.txt"
+          cp "$RUNNER_TEMP/blue-box-mesh-audit.txt" "$cache/blue-box-mesh-audit.txt"
+          sha256sum "$RUNNER_TEMP/blue_mesh.json" "$RUNNER_TEMP/blue_independent_box_mesh.json" > "$cache/mesh-certificates.txt"
+          cat "$RUNNER_TEMP/blue-mesh-build.txt" "$RUNNER_TEMP/blue-box-mesh-build.txt" | sort -u > "$cache/build-modules.txt"
+          while IFS= read -r m; do
+            printf 'KnotGeometry/%s.lean\n.lake/build/lib/lean/KnotGeometry/%s.olean\n' "$m" "$m"
+          done < "$cache/build-modules.txt" > "$cache/archive-files.txt"
+          tar -C Geometry -I 'zstd -T1 -3' -cf "$cache/mesh-delta.tar.zst" -T "$cache/archive-files.txt"
+          cd "$cache"
+          sha256sum mesh-delta.tar.zst *.txt > SHA256SUMS
+          split -b 60M -d -a 3 mesh-delta.tar.zst mesh-delta-
+          test ! -f mesh-delta-008
+          for n in {000..007}; do
+            if test -f "mesh-delta-$n"; then echo "part$n=true" >> "$GITHUB_OUTPUT"; fi
+          done
+      - name: Upload post-mesh delta metadata
+        if: steps.mesh_checkpoint.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-checkpoint-metadata
+          path: |
+            ${{ runner.temp }}/mesh-checkpoint/*.txt
+            ${{ runner.temp }}/mesh-checkpoint/SHA256SUMS
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload post-mesh delta 000
+        if: steps.mesh_checkpoint.outcome == 'success' && steps.mesh_checkpoint.outputs.part000 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-checkpoint-000
+          path: ${{ runner.temp }}/mesh-checkpoint/mesh-delta-000
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload post-mesh delta 001
+        if: steps.mesh_checkpoint.outcome == 'success' && steps.mesh_checkpoint.outputs.part001 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-checkpoint-001
+          path: ${{ runner.temp }}/mesh-checkpoint/mesh-delta-001
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload post-mesh delta 002
+        if: steps.mesh_checkpoint.outcome == 'success' && steps.mesh_checkpoint.outputs.part002 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-checkpoint-002
+          path: ${{ runner.temp }}/mesh-checkpoint/mesh-delta-002
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload post-mesh delta 003
+        if: steps.mesh_checkpoint.outcome == 'success' && steps.mesh_checkpoint.outputs.part003 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-checkpoint-003
+          path: ${{ runner.temp }}/mesh-checkpoint/mesh-delta-003
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload post-mesh delta 004
+        if: steps.mesh_checkpoint.outcome == 'success' && steps.mesh_checkpoint.outputs.part004 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-checkpoint-004
+          path: ${{ runner.temp }}/mesh-checkpoint/mesh-delta-004
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload post-mesh delta 005
+        if: steps.mesh_checkpoint.outcome == 'success' && steps.mesh_checkpoint.outputs.part005 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-checkpoint-005
+          path: ${{ runner.temp }}/mesh-checkpoint/mesh-delta-005
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload post-mesh delta 006
+        if: steps.mesh_checkpoint.outcome == 'success' && steps.mesh_checkpoint.outputs.part006 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-checkpoint-006
+          path: ${{ runner.temp }}/mesh-checkpoint/mesh-delta-006
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload post-mesh delta 007
+        if: steps.mesh_checkpoint.outcome == 'success' && steps.mesh_checkpoint.outputs.part007 == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-checkpoint-007
+          path: ${{ runner.temp }}/mesh-checkpoint/mesh-delta-007
+          compression-level: 0
+          if-no-files-found: error

@@ -133,8 +133,18 @@ def visible(p,edge,outer,a,b):
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--output",type=str,help="write the deterministic rational certificate JSON")
 parser.add_argument("--independent-box",action="store_true",help="add independent A/B strip faces and distinct marked times")
+parser.add_argument("--red-ribbon",action="store_true",help="also include the independent red miter ribbons")
 args=parser.parse_args()
-s,t,edges,arcs,strip_faces=refine(args.independent_box); fs,ft=facecycles(s,edges),facecycles(t,edges)
+s,t,edges,arcs,strip_faces=refine(args.independent_box)
+red_quads=[]
+if args.red_ribbon:
+    assert args.independent_box
+    from refine_blue_red_ribbon import refine_red_ribbon
+    edges,arcs,red_quads=refine_red_ribbon(s,t,edges,arcs,red,B[1])
+fs,ft=facecycles(s,edges),facecycles(t,edges)
+if args.red_ribbon:
+    for q in red_quads:
+        assert any(set(f)==set(q) and a>0 for f,a in fs.items()),q
 assert fs.keys()==ft.keys(); outer=next(k for k,a in fs.items() if a<0);assert ft[outer]<0
 print('refined',len(s),'edges',len(edges),'faces',len(fs),'outer len',len(outer))
 R=[(2,j) for j in range(4)]
@@ -195,7 +205,7 @@ def affine(P,tri,x,p):
     return tuple(u*p[tri[0]][i]+v*p[tri[1]][i]+w*p[tri[2]][i] for i in range(2))
 
 faces=[list(x) for x in sorted(fs) if x!=outer]+[f1,f2]
-assert len(faces)==(58 if args.independent_box else 52)
+assert len(faces)==(58 if args.independent_box else 52)+len(red_quads)
 tris=[]
 for j,face in enumerate(faces):
     P={a:(Q(i),Q(i*i)) for i,a in enumerate(face)}
@@ -326,6 +336,16 @@ if args.independent_box:
         bands.append(fids)
     certificate['independent_strip']={'sides':[[ids[k] for k in row] for row in strip_faces],
                                       'bands':bands}
+if args.red_ribbon:
+    bands=[]
+    for q in red_quads:
+        vs=set(q)
+        fids=[j for j,f in enumerate(tris) if set(f)<=vs]
+        assert len(fids)==2 and set().union(*(set(tris[j]) for j in fids))==vs
+        for p in (s,t):
+            assert abs(area([p[k] for k in q]))==sum(abs(area([p[k] for k in tris[j]])) for j in fids)
+        bands.append(fids)
+    certificate['red_ribbon']={'width':'1/10','quads':[[ids[k] for k in q] for q in red_quads], 'bands':bands}
 raw=json.dumps(certificate,separators=(",",":"),sort_keys=True).encode()
 print("Compatible rational meshes verified:",len(keys),"vertices,",len(tris),"triangles")
 print("Exact separation, oriented boundary balance, fixed outer square and marked edges passed.")

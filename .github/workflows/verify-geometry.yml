@@ -8,6 +8,7 @@ on:
       - 'code/check_blue_splice.py'
       - 'code/check_blue_faces.py'
       - 'code/check_blue_mesh.py'
+      - 'code/refine_blue_red_ribbon.py'
       - 'code/check_blue_local_mesh.py'
       - 'code/generate_blue_mesh_lean.py'
       - 'code/generate_blue_box_refinement.py'
@@ -38,6 +39,8 @@ jobs:
           python3 code/check_blue_mesh.py --independent-box --output "$RUNNER_TEMP/blue_independent_box_mesh.json"
           echo "b332c78a275d0851e278a391ecfcb1fdb73f14a967d7ac8633c130f881ec167c  $RUNNER_TEMP/blue_mesh.json" | sha256sum -c -
           echo "0c7d736c471a926fdd286209d71998b81f75ac330de6ae138eca0b37643c8b25  $RUNNER_TEMP/blue_independent_box_mesh.json" | sha256sum -c -
+          python3 code/check_blue_mesh.py --independent-box --red-ribbon --output "$RUNNER_TEMP/blue_red_ribbon_mesh.json"
+          echo "973659565df77cccb9e41a82ef38c076fcd53591a343263fee70ee5ceea952c3  $RUNNER_TEMP/blue_red_ribbon_mesh.json" | sha256sum -c -
           python3 code/check_blue_local_mesh.py --out Geometry/KnotGeometry
       - name: Install pinned Lean
         shell: bash
@@ -369,6 +372,13 @@ jobs:
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/FiniteSphereMotion.olean KnotGeometry/FiniteSphereMotion.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/RedCheckerPhysical.olean KnotGeometry/RedCheckerPhysical.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/NestedAngularCollar.olean KnotGeometry/NestedAngularCollar.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PlanarMiterRibbon.olean KnotGeometry/PlanarMiterRibbon.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/BlueRedRibbons.olean KnotGeometry/BlueRedRibbons.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/MiterRibbonHeight.olean KnotGeometry/MiterRibbonHeight.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/RibbonHeightAlignment.olean KnotGeometry/RibbonHeightAlignment.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/RibbonAlignmentExistence.olean KnotGeometry/RibbonAlignmentExistence.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/RelativeRibbonComparison.olean KnotGeometry/RelativeRibbonComparison.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
+          lake env lean -j 1 -o .lake/build/lib/lean/KnotGeometry/PairedRibbonCenters.olean KnotGeometry/PairedRibbonCenters.lean 2>&1 | tee -a "$RUNNER_TEMP/geometry-report.txt"
           python3 - "$RUNNER_TEMP/geometry-report.txt" <<'PY'
           import re, sys
           report = open(sys.argv[1], encoding="utf-8").read()
@@ -634,6 +644,13 @@ jobs:
                        "FiniteSphereMotion.restrict_value", "FiniteSphereMotion.restrict_joint",
                        "RedCheckerPhysical.sphere_fixed", "RedCheckerPhysical.north_fixed", "RedCheckerPhysical.finiteMotion_joint", "RedCheckerPhysical.finiteMotion_start", "RedCheckerPhysical.finiteMotion_fixed", "RedCheckerPhysical.finiteMotion_output", "RedCheckerPhysical.checkerTarget_outside",
                        "NestedAngularCollar.pullback", "NestedAngularCollar.pullback_core", "NestedAngularCollar.actual_boundary", "NestedAngularCollar.collar",
+                       "PlanarMiterRibbon.tube_projection", "PlanarMiterRibbon.tube_height", "PlanarMiterRibbon.separate_projection", "PlanarMiterRibbon.ribbon_injective", "PlanarMiterRibbon.ribbon_open", "PlanarMiterRibbon.ribbon_exists", "PlanarMiterRibbon.chart",
+                       "BlueRedRibbons.projection_injective", "BlueRedRibbons.source_vertices", "BlueRedRibbons.target_vertices", "BlueRedRibbons.source_simple", "BlueRedRibbons.target_simple", "BlueRedRibbons.source_ribbons", "BlueRedRibbons.target_ribbons",
+                       "MiterRibbonHeight.ribbon_joint", "MiterRibbonHeight.scaled_ribbon", "MiterRibbonHeight.height_extension", "MiterRibbonHeight.tube_graph", "MiterRibbonHeight.scale_tube",
+                       "RibbonHeightAlignment.slab_image", "RibbonHeightAlignment.chart", "RibbonHeightAlignment.local_fixed", "RibbonHeightAlignment.ambient_off", "RibbonHeightAlignment.ambient_translate", "RibbonHeightAlignment.ambient_fixed_centre",
+                       "RibbonAlignmentExistence.vertical_clearance", "RibbonAlignmentExistence.ribbon_clearance", "RibbonAlignmentExistence.exists_alignment",
+                       "RelativeRibbonComparison.normalized_value", "RelativeRibbonComparison.comparison",
+                       "PairedRibbonCenters.moved_joint", "PairedRibbonCenters.align",
                        "BluePolarCompression.polar_motion_profile_exists",
                        "BlueCorrectedMeridian.longitude_exp", "BlueCorrectedMeridian.corrected_profile_exists"):
               pattern = (r"^'[^'\n]+\." + re.escape(name) +
@@ -939,6 +956,7 @@ jobs:
             echo BlueRedNormalGeometry
             echo BlueRedSliceTransition
             echo BlueRedPositiveTransport
+            echo BlueRedHeightAlignment
             cat KnotGeometry/blue_box_membership_modules.txt
             echo BlueBoxMeshAssembly
             echo BlueMarkedRedAssembly
@@ -1020,6 +1038,7 @@ jobs:
               "BlueRedSliceTransition.positive",
               "BlueRedPositiveTransport.transported_exact",
               "BlueRedPositiveTransport.red_degrees_positive",
+              "BlueRedHeightAlignment.actual_alignment",
               "BlueRedPositiveAssembly.actual_red_degrees_positive",
           ):
               pattern = r"^'KnotGeometry\." + re.escape(name) + r"' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
